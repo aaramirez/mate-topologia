@@ -261,19 +261,19 @@ Funciones como puntos de un espacio: convergencia puntual y uniforme, C[a, b] co
 - Convergencia puntual y convergencia uniforme: la topología importa (las series de funciones están en Sucesiones y series)
 - La métrica del supremo y la completitud de C[a, b]
 - La topología de la convergencia puntual como topología producto
-- El teorema de aproximación de Weierstrass, con la demostración por los polinomios de Bernstein
+- El teorema de aproximación de Weierstrass: los polinomios son densos en C[a, b] (la demostración con los polinomios de Bernstein está en Sucesiones y series)
 - La topología compacto-abierta, en una sección
 - Lo que sigue: Arzelà-Ascoli, Stone-Weierstrass y el teorema de Baire están en Análisis funcional
 
 **Laboratorios**
 
-- Polinomios de Bernstein: dibuja una función continua con el dedo y sube el grado n para ver cómo el polinomio la alcanza en norma del supremo
+- Densidad en C[a, b]: dibuja una función continua con el dedo, achica el radio ε de su bola en la métrica del supremo y mira que siempre cabe un polinomio dentro
 - La sucesión xⁿ en [0, 1]: converge puntualmente a una función discontinua; mira la franja del supremo que nunca se cierra
 - La convergencia puntual como producto: elige finitos puntos x₁, …, xₖ y mira el abierto básico, una franja solo sobre esos puntos, y las funciones muy distintas que caben dentro
 - Puntual o uniforme: para xⁿ en [0, 1/2], n·x·e^(−nx) y sen(x/n), predice el tipo de convergencia y luego mira la franja del supremo cerrarse o no
 
 **Prácticas**
 
-- Con NumPy, calcula los polinomios de Bernstein de |x − 1/2| para n = 10, 100 y 1000 y grafica el error máximo contra n en escala logarítmica. Qué observar: que el error baja, pero despacio (del orden de 1/√n), y que el peor punto es el pico
+- Con NumPy, ajusta a |x − 1/2| en [0, 1] polinomios de grado n con `numpy.polynomial.Chebyshev.fit` y mide su distancia del supremo para n = 5, 20 y 80; repite con sen x en [0, 100]. Qué observar: que en [0, 1] la distancia baja hacia cero, como dice la densidad, y que con sen x en [0, 100] los grados 5 y 20 no bajan del error 1 y el 80 ya la copia: cuanto más largo el intervalo, más grado hace falta, y en ℝ entero ningún polinomio no constante queda a distancia finita de sen x
 
 **La idea clave:** Las funciones también son puntos: con la métrica del supremo, C[a, b] es un espacio completo donde los polinomios son densos.

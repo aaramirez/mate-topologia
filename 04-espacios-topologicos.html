@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espacios topológicos · Topología · Topología</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Espacios métricos y topológicos, de la topología de Rⁿ a los axiomas de separación, la conexidad, la compacidad, los grupos topológicos y los espacios de funciones, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="espacios-topologicos">
+<header class="topbar"><a class="brand" href="index.html"><b>Topología</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 10</span><h1>Espacios topológicos y funciones continuas</h1><p class="lede">En los tres primeros capítulos todo se definió con bolas: abiertos, convergencia, continuidad, compacidad. Pero las demostraciones casi nunca usaron el número d(x, y); usaron qué conjuntos eran abiertos. Este capítulo se queda solo con eso: una familia de abiertos que cumple tres axiomas. Con ella vuelven la clausura, el interior y la frontera, aparecen topologías que ninguna métrica produce (la cofinita, la de Sorgenfrey, la de Zariski, el espacio de Sierpinski) y la continuidad se define sin ε ni δ: la preimagen de un abierto es abierta. Al final, el homeomorfismo dice cuándo dos espacios son el mismo, y por qué la taza y la rosquilla lo son y el círculo y el segmento no.</p><p class="descargas"><a href="04-espacios-topologicos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="01-espacios-metricos.html">cap. 1</a> definió los abiertos de un espacio métrico con bolas, el <a href="02-convergencia-y-completitud.html">cap. 2</a> la continuidad con ε y δ, y el <a href="03-compacidad-en-rn.html">cap. 3</a> la compacidad con cubrimientos por abiertos. La distancia sirvió para decidir qué es abierto y después casi no se usó: este capítulo se queda solo con los abiertos.</p></div></section>
+<section><h2>Los axiomas de los abiertos y por qué son esos</h2><div class="analogia"><b>Imagínalo así</b><p>Un mapa sin escala no sirve para medir distancias, pero dice qué calle está junto a qué plaza. La topología es ese mapa: dice qué está <b>cerca</b> de qué, sin decir a cuántos metros, y lo que guarda son las «zonas», los abiertos.</p></div><div class="prose"><p>En un espacio métrico <span class="math">(X,d)</span>, los abiertos del <a href="01-espacios-metricos.html">cap. 1</a> cumplen tres propiedades: <span class="math">\varnothing</span> y <span class="math">X</span> son abiertos; la unión de cualquier familia de abiertos es abierta; la intersección de dos abiertos (y por inducción, de finitos) es abierta. La tercera exige finitos: los intervalos <span class="math">(-1/n,1/n)</span> son abiertos de <span class="math">\mathbb R</span> y su intersección es <span class="math">\{0\}</span>, que no lo es.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Seis intervalos abiertos menos uno sobre n, uno sobre n, para n de 1 a 6, apilados y cada vez más cortos alrededor de 0. Abajo, su intersección, que es solo el punto 0, marcado en naranja. A la derecha, un recuadro explica que la intersección de infinitos abiertos encajados es el punto 0, que no es abierto porque ningún intervalo menos épsilon, épsilon cabe en él.">
+<defs><marker id="top04-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<line x1="100.0" y1="40" x2="500.0" y2="40" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="100.0" cy="40.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="500.0" cy="40.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="40.0" y="44.0" class="t t-s t-mono" text-anchor="middle">n = 1</text>
+<text x="514.0" y="44.0" class="t t-s t-mono" text-anchor="start">(−1, 1)</text>
+<line x1="200.0" y1="82" x2="400.0" y2="82" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="200.0" cy="82.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="400.0" cy="82.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="40.0" y="86.0" class="t t-s t-mono" text-anchor="middle">n = 2</text>
+<text x="414.0" y="86.0" class="t t-s t-mono" text-anchor="start">(−1/2, 1/2)</text>
+<line x1="233.3" y1="124" x2="366.7" y2="124" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="233.3" cy="124.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="366.7" cy="124.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="40.0" y="128.0" class="t t-s t-mono" text-anchor="middle">n = 3</text>
+<text x="380.7" y="128.0" class="t t-s t-mono" text-anchor="start">(−1/3, 1/3)</text>
+<line x1="250.0" y1="166" x2="350.0" y2="166" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="250.0" cy="166.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="350.0" cy="166.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="40.0" y="170.0" class="t t-s t-mono" text-anchor="middle">n = 4</text>
+<text x="364.0" y="170.0" class="t t-s t-mono" text-anchor="start">(−1/4, 1/4)</text>
+<line x1="260.0" y1="208" x2="340.0" y2="208" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="260.0" cy="208.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="340.0" cy="208.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="40.0" y="212.0" class="t t-s t-mono" text-anchor="middle">n = 5</text>
+<text x="354.0" y="212.0" class="t t-s t-mono" text-anchor="start">(−1/5, 1/5)</text>
+<line x1="266.7" y1="250" x2="333.3" y2="250" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="266.7" cy="250.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="333.3" cy="250.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="40.0" y="254.0" class="t t-s t-mono" text-anchor="middle">n = 6</text>
+<text x="347.3" y="254.0" class="t t-s t-mono" text-anchor="start">(−1/6, 1/6)</text>
+<path d="M80.0 300.0 L520.0 300.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<circle cx="300.0" cy="300.0" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:2"/>
+<text x="300.0" y="326.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">la intersección de todos: {0}</text>
+<path d="M300.0 270.0 L300.0 290.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none" marker-end="url(#top04-warm)"/>
+<rect x="560.0" y="70.0" width="185.0" height="200.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="652.0" y="102.0" class="t t-b" text-anchor="middle">infinitos abiertos</text>
+<text x="652.0" y="124.0" class="t t-b" text-anchor="middle">encajados</text>
+<text x="652.0" y="146.0" class="t t-s" text-anchor="middle"></text>
+<text x="652.0" y="168.0" class="t t-s" text-anchor="middle">su intersección {0}</text>
+<text x="652.0" y="190.0" class="t t-s" text-anchor="middle">no es abierta:</text>
+<text x="652.0" y="212.0" class="t t-s" text-anchor="middle">ningún (−ε, ε)</text>
+<text x="652.0" y="234.0" class="t t-s" text-anchor="middle">cabe en {0}</text>
+<text x="400.0" y="345.0" class="t t-s t-m" text-anchor="middle">por eso los axiomas piden intersecciones finitas y uniones arbitrarias</text>
+</svg></div><figcaption><b>Por qué solo intersecciones finitas.</b> Los intervalos <span class="math">(-1/n,1/n)</span> para <span class="math">n=1,\dots,6</span>, apilados y cada vez más cortos alrededor de <span class="math">0</span>. Su intersección, abajo en naranja, es el punto <span class="math">0</span>: no contiene ningún <span class="math">(-\varepsilon,\varepsilon)</span>, así que no es abierto.</figcaption></figure><div class="enunciado enunciado-definicion" id="top04-topologia"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(espacio topológico)</span></p><p>Una <b>topología</b> (<i>topology</i>) sobre un conjunto <span class="math">X</span> es una familia <span class="math">\mathcal T</span> de subconjuntos de <span class="math">X</span> tal que</p><ol class="steps"><li><span><span class="math">\varnothing\in\mathcal T</span> y <span class="math">X\in\mathcal T</span>;</span></li><li><span>si <span class="math">U_i\in\mathcal T</span> para todo <span class="math">i</span> de un conjunto de índices <span class="math">I</span> cualquiera, entonces <span class="math">\bigcup_{i\in I}U_i\in\mathcal T</span>;</span></li><li><span>si <span class="math">U,V\in\mathcal T</span>, entonces <span class="math">U\cap V\in\mathcal T</span>.</span></li></ol><p>El par <span class="math">(X,\mathcal T)</span> es un <b>espacio topológico</b> (<i>topological space</i>), y los elementos de <span class="math">\mathcal T</span> son sus <b>abiertos</b> (<i>open sets</i>). Una <b>vecindad</b> (<i>neighborhood</i>) de <span class="math">x</span> es un abierto que contiene a <span class="math">x</span>.</p></div><div class="prose"><p>Son los axiomas que usan las demostraciones del análisis. La unión arbitraria permite decir «es abierto si cada punto tiene una vecindad adentro»: el conjunto es la unión de esas vecindades. La intersección finita es el «tomar el menor de dos δ» de las pruebas con ε.</p></div><div class="enunciado enunciado-proposicion" id="top04-metrica"><p class="enunciado-t"><b>Proposición 4.2</b> <span class="nombre">(la topología de una métrica)</span></p><p>Si <span class="math">(X,d)</span> es un espacio métrico, la familia <span class="math">\mathcal T_d</span> de los <span class="math">U\subseteq X</span> tales que para cada <span class="math">x\in U</span> hay <span class="math">r&gt;0</span> con <span class="math">B(x,r)\subseteq U</span> es una topología, la <b>topología métrica</b> (<i>metric topology</i>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-metrica">Proposición 4.2</a></summary><p><span class="math">\varnothing</span> cumple la condición porque no tiene puntos, y <span class="math">X</span> porque toda bola está en <span class="math">X</span>. Si <span class="math">x\in\bigcup_iU_i</span>, entonces <span class="math">x\in U_j</span> para algún <span class="math">j</span> y hay <span class="math">B(x,r)\subseteq U_j\subseteq\bigcup_iU_i</span>. Si <span class="math">x\in U\cap V</span>, hay <span class="math">B(x,r_1)\subseteq U</span> y <span class="math">B(x,r_2)\subseteq V</span>, y con <span class="math">r=\min(r_1,r_2)</span> se tiene <span class="math">B(x,r)\subseteq U\cap V</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos métricas equivalentes (<a href="01-espacios-metricos.html">cap. 1</a>) dan la misma topología. Un espacio topológico es <b>metrizable</b> (<i>metrizable</i>) si su topología es <span class="math">\mathcal T_d</span> para alguna métrica <span class="math">d</span>; cuándo pasa eso es una pregunta del <a href="06-axiomas-de-separacion.html">cap. 6</a>.</p></div><div class="enunciado enunciado-definicion" id="top04-finura"><p class="enunciado-t"><b>Definición 4.3</b> <span class="nombre">(más fina y más gruesa)</span></p><p>Si <span class="math">\mathcal T_1\subseteq\mathcal T_2</span> son topologías sobre <span class="math">X</span>, se dice que <span class="math">\mathcal T_2</span> es <b>más fina</b> (<i>finer</i>) que <span class="math">\mathcal T_1</span>, y <span class="math">\mathcal T_1</span> <b>más gruesa</b> (<i>coarser</i>) que <span class="math">\mathcal T_2</span>.</p></div><div class="enunciado enunciado-observacion" id="top04-zoo-sierpinski"><p class="enunciado-t"><b>Observación 4.4</b> <span class="nombre">(Zoológico de espacios (entra en el cap. 4): el espacio de Sierpinski)</span></p><p>Sobre <span class="math">X=\{0,1\}</span>, la familia <span class="math">\mathcal T=\{\varnothing,\{1\},\{0,1\}\}</span> es una topología: es el <b>espacio de Sierpinski</b> (<i>Sierpiński space</i>). No viene de ninguna métrica: en un métrico, si <span class="math">d(0,1)=r</span>, la bola <span class="math">B(0,r)=\{0\}</span> sería abierta. Aquí toda vecindad de <span class="math">0</span> contiene a <span class="math">1</span>, pero <span class="math">1</span> tiene una vecindad sin <span class="math">0</span>: la cercanía no es simétrica. Vuelve en el <a href="06-axiomas-de-separacion.html">cap. 6</a> (cumple el axioma T₀ y no el T₁), en el <a href="07-conexidad.html">cap. 7</a> (es conexo) y en el <a href="08-compacidad.html">cap. 8</a> (es compacto, como todo espacio finito).</p></div><div class="enunciado enunciado-observacion" id="top04-zoo-cuatro"><p class="enunciado-t"><b>Observación 4.5</b> <span class="nombre">(Zoológico de espacios (entra en el cap. 4): el espacio de cuatro puntos)</span></p><p>Sobre <span class="math">X=\{a,b,c,d\}</span> tomamos</p><div class="math-display" id="eq:top04-cuatro">\mathcal T=\{\varnothing,\{a\},\{a,b\},\{c\},\{a,c\},\{a,b,c\},X\}.\tag{4.1}</div><p>Es una topología: las uniones de dos abiertos que no dan uno de los dos son <span class="math">\{a,c\}</span> y <span class="math">\{a,b,c\}</span>, que están; las intersecciones, <span class="math">\{a\}</span> y <span class="math">\varnothing</span>. El punto <span class="math">d</span> solo está en <span class="math">X</span>. Es el ejemplo de partida del laboratorio de abajo y vuelve en el <a href="06-axiomas-de-separacion.html">cap. 6</a>, donde no es T₁.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 390" role="img" aria-label="El espacio de cuatro puntos. Los puntos b, a, c y d en fila dentro de un rectángulo punteado que es X. Un círculo rodea solo a a y otro solo a c. Una elipse rodea a b y a a, otra a a y a c, y una elipse grande rodea a b, a y c. El punto d no está en ningún abierto salvo X. Abajo, la lista de los siete abiertos y de los siete cerrados, sus complementos.">
+<rect x="40" y="40" width="680" height="280" rx="16" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 4"/>
+<text x="70.0" y="66.0" class="t t-b" text-anchor="start">X</text>
+<ellipse cx="290" cy="175" rx="215" ry="105" style="fill:none;stroke:var(--accent);stroke-width:1.6"/>
+<text x="290.0" y="86.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">{a, b, c}</text>
+<ellipse cx="220" cy="185" rx="115" ry="60" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;fill-opacity:.5"/>
+<text x="200.0" y="262.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">{a, b}</text>
+<ellipse cx="360" cy="165" rx="115" ry="55" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;fill-opacity:.5"/>
+<text x="380.0" y="102.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">{a, c}</text>
+<circle cx="290" cy="175" r="26" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<circle cx="430" cy="175" r="26" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<circle cx="150.0" cy="175.0" r="6" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="150.0" y="163.0" class="t t-b" text-anchor="middle">b</text>
+<circle cx="290.0" cy="175.0" r="6" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="290.0" y="221.0" class="t t-b" text-anchor="middle">a</text>
+<circle cx="430.0" cy="175.0" r="6" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="430.0" y="221.0" class="t t-b" text-anchor="middle">c</text>
+<circle cx="610.0" cy="175.0" r="6" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="610.0" y="163.0" class="t t-b" text-anchor="middle">d</text>
+<text x="610.0" y="220.0" class="t t-s t-m" text-anchor="middle">d solo está en X</text>
+<text x="380.0" y="348.0" class="t t-mono" text-anchor="middle">abiertos: ∅, {a}, {c}, {a, b}, {a, c}, {a, b, c}, X</text>
+<text x="380.0" y="374.0" class="t t-mono" text-anchor="middle">cerrados: X, {b, c, d}, {a, b, d}, {c, d}, {b, d}, {d}, ∅</text>
+</svg></div><figcaption><b>El espacio de cuatro puntos.</b> Los puntos <span class="math">b</span>, <span class="math">a</span>, <span class="math">c</span> y <span class="math">d</span> dentro del rectángulo punteado <span class="math">X</span>. Los abiertos son óvalos: <span class="math">\{a,b\}</span> y <span class="math">\{a,c\}</span> se cruzan en <span class="math">\{a\}</span>, y <span class="math">d</span> no está en ninguno. Abajo, los siete abiertos y sus complementos, los siete cerrados.</figcaption></figure><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un espacio finito de cuatro puntos: marca los abiertos y la página dice si cumplen los axiomas, y calcula la clausura de cualquier conjunto</h3></div><p class="hint">Los 16 subconjuntos de <span class="math">X=\{a,b,c,d\}</span>, ordenados por tamaño, con el espacio de cuatro puntos marcado. Toca nodos para agregar o quitar abiertos: la unión o intersección que falte se marca en naranja. Cuando es topología, elige <span class="math">A</span> y mira su clausura (anillo verde), su interior (anillo azul) y su frontera, que se definen en la sección 3.</p><style>
+[id="04-lab-1"] canvas{max-width:620px;margin:0 auto;cursor:pointer;touch-action:manipulation}
+[id="04-lab-1"] .t4a-fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[id="04-lab-1"] .t4a-fila label{display:flex;gap:4px;align-items:center;font-family:var(--f-mono)}
+</style>
+<div class="opciones">
+  <label>Familia de partida
+    <select id="t4a-pre">
+      <option value="curso" selected>Espacio de cuatro puntos (el del curso)</option>
+      <option value="discreta">La discreta (los 16 subconjuntos)</option>
+      <option value="indiscreta">La indiscreta (solo ∅ y X)</option>
+      <option value="cadena">Una cadena: ∅, {a}, {a, b}, {a, b, c}, X</option>
+      <option value="falla">Una que falla: ∅, {a}, {b}, X</option>
+      <option value="vacia">Empezar de cero (sin abiertos)</option>
+    </select></label>
+</div>
+<div class="t4a-fila" role="group" aria-label="El conjunto A">
+  <span>Conjunto A:</span>
+  <label><input type="checkbox" id="t4a-a" checked> a</label>
+  <label><input type="checkbox" id="t4a-b"> b</label>
+  <label><input type="checkbox" id="t4a-c"> c</label>
+  <label><input type="checkbox" id="t4a-d"> d</label>
+</div>
+<div class="btns"><button type="button" id="t4a-arreglar" class="primary">Completar hasta una topología</button></div>
+<canvas id="t4a-cv" role="img" aria-label="Los 16 subconjuntos de X = {a, b, c, d} ordenados por tamaño en cinco filas, de ∅ abajo a X arriba, unidos por líneas cuando uno se obtiene del otro agregando un punto. Los subconjuntos marcados como abiertos están rellenos de azul; los cerrados llevan borde verde. El conjunto A elegido tiene un anillo negro, su clausura un anillo verde grueso y su interior un anillo azul grueso. Tocar un nodo lo marca o desmarca como abierto."></canvas>
+<p class="hint">Toca un nodo para marcarlo o desmarcarlo como abierto. Elige A con las casillas. «Completar» agrega las uniones e intersecciones que falten hasta que la familia sea una topología.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>abierto</span><span><i style="background:var(--good)"></i>borde: cerrado</span><span><i style="background:var(--warm)"></i>falta (unión o intersección)</span></div>
+<div class="readout texto" id="t4a-out" aria-live="polite"></div></div></section>
+<section><h2>Ejemplos: la discreta, la indiscreta, la cofinita, la recta de Sorgenfrey y la topología de Zariski</h2><div class="enunciado enunciado-ejemplo" id="top04-ej-extremas"><p class="enunciado-t"><b>Ejemplo 4.6</b> <span class="nombre">(la discreta y la indiscreta)</span></p><p>La <b>topología discreta</b> (<i>discrete topology</i>) es <span class="math">\mathcal P(X)</span>: todo subconjunto es abierto. La <b>indiscreta</b> (<i>indiscrete</i> o <i>trivial topology</i>) es <span class="math">\{\varnothing,X\}</span>. Toda topología está entre las dos.</p></div><div class="enunciado enunciado-observacion" id="top04-zoo-discreta"><p class="enunciado-t"><b>Observación 4.7</b> <span class="nombre">(Zoológico de espacios (vuelve en el cap. 4): la métrica discreta da la topología discreta)</span></p><p>La métrica discreta del <a href="01-espacios-metricos.html">cap. 1</a>, <span class="math">d(x,y)=1</span> si <span class="math">x\ne y</span>, tiene <span class="math">B(x,1/2)=\{x\}</span>: cada punto es abierto, y todo conjunto, unión de sus puntos, también. La indiscreta, con dos puntos o más, no es metrizable: <span class="math">B(x,d(x,y))</span> sería un abierto con <span class="math">x</span> y sin <span class="math">y</span>.</p></div><div class="enunciado enunciado-proposicion" id="top04-cofinita"><p class="enunciado-t"><b>Proposición 4.8</b> <span class="nombre">(la topología cofinita)</span></p><p>Sobre un conjunto <span class="math">X</span>, la familia <span class="math">\mathcal T_{cf}=\{\varnothing\}\cup\{U\subseteq X:\ X\setminus U\text{ es finito}\}</span> es una topología, la <b>topología cofinita</b> (<i>cofinite topology</i>). Sus cerrados son <span class="math">X</span> y los conjuntos finitos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-cofinita">Proposición 4.8</a></summary><p><span class="math">X\setminus X=\varnothing</span> es finito. Si algún <span class="math">U_j\ne\varnothing</span>, entonces <span class="math">X\setminus\bigcup_iU_i\subseteq X\setminus U_j</span> es finito (si todos son vacíos, la unión es <span class="math">\varnothing</span>). Si <span class="math">U,V\in\mathcal T_{cf}</span> y uno es vacío, <span class="math">U\cap V=\varnothing</span>; si no, <span class="math">X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)</span> es unión de dos finitos, finito. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="top04-zoo-cofinita"><p class="enunciado-t"><b>Observación 4.9</b> <span class="nombre">(Zoológico de espacios (entra en el cap. 4): la topología cofinita en ℝ)</span></p><p>En <span class="math">\mathbb R</span> con la cofinita, dos abiertos no vacíos siempre se cortan, porque <span class="math">\mathbb R</span> no es unión de dos finitos; es más gruesa que la usual y no es metrizable. Vuelve en el <a href="06-axiomas-de-separacion.html">cap. 6</a>, donde es T₁ y no Hausdorff y la sucesión <span class="math">x_n=n</span> converge a todos los puntos a la vez; en el <a href="07-conexidad.html">cap. 7</a>, donde es conexa, y en el <a href="08-compacidad.html">cap. 8</a>, donde es compacta.</p></div><div class="enunciado enunciado-definicion" id="top04-sorgenfrey"><p class="enunciado-t"><b>Definición 4.10</b> <span class="nombre">(la recta de Sorgenfrey)</span></p><p>La <b>recta de Sorgenfrey</b> <span class="math">\mathbb R_\ell</span> (<i>Sorgenfrey line</i> o <i>lower limit topology</i>) es <span class="math">\mathbb R</span> con la topología cuyos abiertos son las uniones de intervalos <span class="math">[a,b)</span>, con <span class="math">a&lt;b</span>.</p></div><div class="prose"><p>Que sea una topología lo da el <a class="ref" href="#top04-criterio-base">Teorema 4.23</a> de la sección 5.</p></div><div class="enunciado enunciado-proposicion" id="top04-sorg-fina"><p class="enunciado-t"><b>Proposición 4.11</b> <span class="nombre">(Sorgenfrey es más fina que la usual)</span></p><p>Todo abierto usual de <span class="math">\mathbb R</span> es abierto en <span class="math">\mathbb R_\ell</span>, pero <span class="math">[a,b)</span> es abierto en <span class="math">\mathbb R_\ell</span> y no en la usual. Además, <span class="math">[a,b)</span> es cerrado en <span class="math">\mathbb R_\ell</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-sorg-fina">Proposición 4.11</a></summary><p>Cada intervalo abierto es unión de intervalos de Sorgenfrey:</p><div class="math-display" id="eq:top04-ab-union">(a,b)=\bigcup_{n\ge n_0}\Big[a+\tfrac1n,\ b\Big),\tag{4.2}</div><p>con <span class="math">n_0</span> tal que <span class="math">1/n_0&lt;b-a</span>. El intervalo <span class="math">[a,b)</span> no es abierto usual porque ningún <span class="math">(a-\varepsilon,a+\varepsilon)</span> cabe en él. Por último, el complemento de <span class="math">[a,b)</span> es</p><div class="math-display">(-\infty,a)\cup[b,\infty)=\bigcup_{n\ge1}[a-n,\ a-n+1)\ \cup\ \bigcup_{n\ge0}[b+n,\ b+n+1),</div><p>una unión de abiertos de <span class="math">\mathbb R_\ell</span>; así <span class="math">[a,b)</span> es cerrado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 356" role="img" aria-label="La recta de Sorgenfrey en tres renglones. Arriba, el intervalo a b, cerrado a la izquierda y abierto a la derecha, en azul: es un abierto básico. En medio, su complemento, menos infinito a, unión b infinito, cubierto por intervalos verdes del mismo tipo: por eso a b también es cerrado. Abajo, el intervalo abierto a b escrito como unión de intervalos a más uno sobre n, b: todo abierto usual es abierto de Sorgenfrey.">
+<text x="60.0" y="36.0" class="t t-b" text-anchor="start">[a, b) es abierto: es un básico</text>
+<line x1="273.3" y1="62" x2="486.7" y2="62" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="273.3" cy="62.0" r="5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<circle cx="486.7" cy="62.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="273.3" y="86.0" class="t t-mono" text-anchor="middle">a</text>
+<text x="486.7" y="86.0" class="t t-mono" text-anchor="middle">b</text>
+<text x="60.0" y="126.0" class="t t-b" text-anchor="start">y es cerrado: su complemento es unión de básicos</text>
+<line x1="166.7" y1="156" x2="273.3" y2="156" style="stroke:var(--good);stroke-width:4"/>
+<circle cx="166.7" cy="156.0" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="273.3" cy="156.0" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<line x1="60.0" y1="170" x2="166.7" y2="170" style="stroke:var(--good);stroke-width:4"/>
+<circle cx="166.7" cy="170.0" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<line x1="113.3" y1="184" x2="220.0" y2="184" style="stroke:var(--good);stroke-width:4"/>
+<circle cx="113.3" cy="184.0" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="220.0" cy="184.0" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<line x1="486.7" y1="156" x2="593.3" y2="156" style="stroke:var(--good);stroke-width:4"/>
+<circle cx="486.7" cy="156.0" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="593.3" cy="156.0" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<line x1="593.3" y1="170" x2="700.0" y2="170" style="stroke:var(--good);stroke-width:4"/>
+<circle cx="593.3" cy="170.0" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<line x1="540.0" y1="184" x2="646.7" y2="184" style="stroke:var(--good);stroke-width:4"/>
+<circle cx="540.0" cy="184.0" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="646.7" cy="184.0" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="166.7" y="214.0" class="t t-s t-mono" text-anchor="middle">(−∞, a) = ⋃ [a − n, a − n + 1)</text>
+<text x="593.3" y="214.0" class="t t-s t-mono" text-anchor="middle">[b, ∞) = ⋃ [b + n, b + n + 1)</text>
+<text x="60.0" y="256.0" class="t t-b" text-anchor="start">más fina que la usual: (a, b) = ⋃ [a + 1/n, b)</text>
+<line x1="273.3" y1="284" x2="486.7" y2="284" style="stroke:var(--ink);stroke-width:4"/>
+<circle cx="273.3" cy="284.0" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+<circle cx="486.7" cy="284.0" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+<line x1="380.0" y1="302" x2="486.7" y2="302" style="stroke:var(--accent);stroke-width:4"/>
+<circle cx="380.0" cy="302.0" r="5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<circle cx="486.7" cy="302.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<line x1="344.4" y1="314" x2="486.7" y2="314" style="stroke:var(--accent);stroke-width:4"/>
+<circle cx="344.4" cy="314.0" r="5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<circle cx="486.7" cy="314.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<line x1="316.0" y1="326" x2="486.7" y2="326" style="stroke:var(--accent);stroke-width:4"/>
+<circle cx="316.0" cy="326.0" r="5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<circle cx="486.7" cy="326.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<line x1="297.0" y1="338" x2="486.7" y2="338" style="stroke:var(--accent);stroke-width:4"/>
+<circle cx="297.0" cy="338.0" r="5" style="fill:var(--accent);stroke:var(--accent);stroke-width:2"/>
+<circle cx="486.7" cy="338.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="520.0" y="330.0" class="t t-s t-m" text-anchor="start">pero [0, 1) no es abierto en la usual</text>
+</svg></div><figcaption><b>Los intervalos <span class="math">[a,b)</span> son abiertos y cerrados en <span class="math">\mathbb R_\ell</span>.</b> Arriba, <span class="math">[a,b)</span>, un básico. En medio, su complemento cubierto por básicos verdes. Abajo, <span class="math">(a,b)</span> como unión de los <span class="math">[a+1/n,b)</span>.</figcaption></figure><div class="enunciado enunciado-observacion" id="top04-zoo-sorgenfrey"><p class="enunciado-t"><b>Observación 4.12</b> <span class="nombre">(Zoológico de espacios (entra en el cap. 4): la recta de Sorgenfrey)</span></p><p>En <span class="math">\mathbb R_\ell</span> hay abiertos y cerrados distintos de <span class="math">\varnothing</span> y <span class="math">\mathbb R</span>, cosa que en la recta usual no pasa (<a href="https://aaramirez.github.io/mate-analisis-real/04-compactos-y-conexos.html" target="_blank" rel="noopener">Análisis real, cap. 4</a>). La sucesión <span class="math">1/n</span> converge a <span class="math">0</span>, pero <span class="math">-1/n</span> no: <span class="math">[0,1)</span> no contiene ningún término. Vuelve en el <a href="05-productos-y-cocientes.html">cap. 5</a> (primer numerable y separable, no segundo numerable), en el <a href="06-axiomas-de-separacion.html">cap. 6</a> (normal, aunque su cuadrado no), en el <a href="07-conexidad.html">cap. 7</a> (totalmente disconexa) y en el <a href="08-compacidad.html">cap. 8</a> (<span class="math">[0,1]</span> no es compacto en <span class="math">\mathbb R_\ell</span>).</p></div><div class="enunciado enunciado-definicion" id="top04-zariski"><p class="enunciado-t"><b>Definición 4.13</b> <span class="nombre">(la topología de Zariski)</span></p><p>En <span class="math">\mathbb R^n</span>, un conjunto es <b>cerrado de Zariski</b> (<i>Zariski closed</i>) si es el conjunto de ceros comunes <span class="math">Z(S)=\{x\in\mathbb R^n:\ p(x)=0\ \text{para todo }p\in S\}</span> de alguna familia <span class="math">S</span> de polinomios en <span class="math">n</span> variables. La <b>topología de Zariski</b> (<i>Zariski topology</i>) tiene por abiertos los complementos de esos conjuntos.</p></div><div class="prose"><p>Es una topología: <span class="math">Z(\{1\})=\varnothing</span>, <span class="math">Z(\{0\})=\mathbb R^n</span>, <span class="math">\bigcap_iZ(S_i)=Z(\bigcup_iS_i)</span> y <span class="math">Z(S)\cup Z(S')=Z(\{pq:\ p\in S,\ q\in S'\})</span>, porque <span class="math">p(x)q(x)=0</span> si y solo si alguno se anula.</p></div><div class="enunciado enunciado-proposicion" id="top04-zariski-r"><p class="enunciado-t"><b>Proposición 4.14</b> <span class="nombre">(Zariski en ℝ y en ℝ²)</span></p><p>En <span class="math">\mathbb R</span> la topología de Zariski coincide con la cofinita. En <span class="math">\mathbb R^2</span> no: hay cerrados de Zariski infinitos y distintos de <span class="math">\mathbb R^2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-zariski-r">Proposición 4.14</a></summary><p>En <span class="math">\mathbb R</span>, un polinomio no nulo de grado <span class="math">m</span> tiene a lo sumo <span class="math">m</span> raíces. Si <span class="math">S</span> tiene algún polinomio no nulo, <span class="math">Z(S)</span> está dentro de sus raíces y es finito; si no, <span class="math">Z(S)=\mathbb R</span>. Recíprocamente, un finito <span class="math">\{a_1,\dots,a_k\}</span> es <span class="math">Z(\{(x-a_1)\cdots(x-a_k)\})</span>, y <span class="math">\varnothing=Z(\{1\})</span>. Los cerrados de Zariski son, entonces, <span class="math">\mathbb R</span> y los finitos: los de la cofinita. En <span class="math">\mathbb R^2</span>, el eje <span class="math">\{y=0\}=Z(\{y\})</span> es cerrado de Zariski, infinito y distinto de <span class="math">\mathbb R^2</span>; en la cofinita de <span class="math">\mathbb R^2</span> no sería cerrado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="top04-zoo-zariski"><p class="enunciado-t"><b>Observación 4.15</b> <span class="nombre">(Zoológico de espacios (entra en el cap. 4): la topología de Zariski)</span></p><p>En <span class="math">\mathbb R</span> hereda las rarezas de la cofinita. Vuelve en el <a href="06-axiomas-de-separacion.html">cap. 6</a> como ejemplo, nacido de la geometría algebraica, de un espacio que no es Hausdorff.</p></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Tabla del zoológico de topologías en la recta. Filas, de la más fina a la más gruesa: discreta, Sorgenfrey, usual, cofinita igual a Zariski e indiscreta. Columnas: si el intervalo abierto 0 1 es abierto, si 0 1 cerrado a la izquierda es abierto, si el punto 0 es abierto y si el punto 0 es cerrado. Discreta: sí, sí, sí, sí. Sorgenfrey: sí, sí, no, sí. Usual: sí, no, no, sí. Cofinita: no, no, no, sí. Indiscreta: no, no, no, no. Una flecha a la izquierda dice más fina hacia arriba.">
+<defs><marker id="top04-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="70.0" y="14.0" width="676.0" height="40.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="86.0" y="39.0" class="t t-b" text-anchor="start">topología en ℝ</text>
+<text x="330.0" y="39.0" class="t t-s t-b" text-anchor="middle">(0, 1) abierto</text>
+<text x="440.0" y="39.0" class="t t-s t-b" text-anchor="middle">[0, 1) abierto</text>
+<text x="550.0" y="39.0" class="t t-s t-b" text-anchor="middle">{0} abierto</text>
+<text x="660.0" y="39.0" class="t t-s t-b" text-anchor="middle">{0} cerrado</text>
+<rect x="70" y="64" width="676" height="44" rx="4" style="fill:var(--card);stroke:none"/>
+<text x="86.0" y="91.0" class="t t-mono" text-anchor="start">discreta</text>
+<text x="330.0" y="91.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="91.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="550.0" y="91.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="660.0" y="91.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="86.0" y="141.0" class="t t-mono" text-anchor="start">Sorgenfrey</text>
+<text x="330.0" y="141.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="141.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="550.0" y="141.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="660.0" y="141.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="70" y="164" width="676" height="44" rx="4" style="fill:var(--card);stroke:none"/>
+<text x="86.0" y="191.0" class="t t-mono" text-anchor="start">usual</text>
+<text x="330.0" y="191.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="191.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="550.0" y="191.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="660.0" y="191.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="86.0" y="241.0" class="t t-mono" text-anchor="start">cofinita = Zariski</text>
+<text x="330.0" y="241.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="440.0" y="241.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="550.0" y="241.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="660.0" y="241.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="70" y="264" width="676" height="44" rx="4" style="fill:var(--card);stroke:none"/>
+<text x="86.0" y="291.0" class="t t-mono" text-anchor="start">indiscreta</text>
+<text x="330.0" y="291.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="440.0" y="291.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="550.0" y="291.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="660.0" y="291.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<path d="M36.0 300.0 L36.0 70.0" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#top04-acc)"/>
+<text x="24" y="185" class="t t-s" text-anchor="middle" transform="rotate(-90 24 185)" style="fill:var(--accent)">más fina</text>
+<text x="408.0" y="335.0" class="t t-s t-m" text-anchor="middle">cada fila tiene todos los abiertos de la de abajo y alguno más: el orden de finura</text>
+</svg></div><figcaption><b>Cinco topologías sobre ℝ, de la más fina a la más gruesa.</b> Filas: discreta, Sorgenfrey, usual, cofinita (que en ℝ es la de Zariski) e indiscreta. Columnas: si <span class="math">(0,1)</span>, <span class="math">[0,1)</span> y <span class="math">\{0\}</span> son abiertos y si <span class="math">\{0\}</span> es cerrado. La flecha marca el orden de finura.</figcaption></figure></section>
+<section><h2>Puntos de acumulación, cerrados, interior, exterior y frontera</h2><div class="prose"><p>El vocabulario del <a href="01-espacios-metricos.html">cap. 1</a> se traslada palabra por palabra si «bola alrededor de <span class="math">x</span>» se cambia por «vecindad de <span class="math">x</span>».</p></div><div class="enunciado enunciado-definicion" id="top04-cerrado"><p class="enunciado-t"><b>Definición 4.16</b> <span class="nombre">(cerrado, interior, clausura, frontera)</span></p><p>Sea <span class="math">(X,\mathcal T)</span> un espacio topológico y <span class="math">A\subseteq X</span>.</p><ul><li><span class="math">A</span> es <b>cerrado</b> (<i>closed</i>) si <span class="math">X\setminus A</span> es abierto.</li><li>El <b>interior</b> <span class="math">A^\circ</span> (<i>interior</i>) es la unión de todos los abiertos contenidos en <span class="math">A</span>; el <b>exterior</b> (<i>exterior</i>) es el interior de <span class="math">X\setminus A</span>.</li><li>La <b>clausura</b> <span class="math">\overline A</span> (<i>closure</i>) es la intersección de todos los cerrados que contienen a <span class="math">A</span>.</li><li>La <b>frontera</b> <span class="math">\partial A</span> (<i>boundary</i>) es <span class="math">\overline A\setminus A^\circ</span>.</li><li><span class="math">x</span> es <b>punto de acumulación</b> (<i>limit point</i>) de <span class="math">A</span> si toda vecindad de <span class="math">x</span> contiene un punto de <span class="math">A</span> distinto de <span class="math">x</span>; <span class="math">A'</span> es el conjunto de esos puntos.</li></ul></div><div class="prose"><p><span class="math">A^\circ</span> es el mayor abierto dentro de <span class="math">A</span>, y <span class="math">\overline A</span>, el menor cerrado que contiene a <span class="math">A</span> (los cerrados son estables por intersecciones arbitrarias).</p></div><div class="enunciado enunciado-proposicion" id="top04-clausura-vecindades"><p class="enunciado-t"><b>Proposición 4.17</b> <span class="nombre">(la clausura con vecindades)</span></p><p>Para <span class="math">A\subseteq X</span> y <span class="math">x\in X</span>:</p><ol class="steps"><li><span><span class="math">x\in\overline A</span> si y solo si toda vecindad de <span class="math">x</span> corta a <span class="math">A</span>;</span></li><li><span><span class="math">\overline A=A\cup A'</span>, y <span class="math">A</span> es cerrado si y solo si <span class="math">A'\subseteq A</span>;</span></li><li><span><span class="math">A^\circ=X\setminus\overline{X\setminus A}</span>, y <span class="math">\partial A=\overline A\cap\overline{X\setminus A}</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-clausura-vecindades">Proposición 4.17</a></summary><p>(1) Si una vecindad <span class="math">U</span> de <span class="math">x</span> no corta a <span class="math">A</span>, entonces <span class="math">X\setminus U</span> es un cerrado que contiene a <span class="math">A</span> y no a <span class="math">x</span>, así que <span class="math">x\notin\overline A</span>. Recíprocamente, si <span class="math">x\notin\overline A</span>, hay un cerrado <span class="math">F\supseteq A</span> con <span class="math">x\notin F</span>, y <span class="math">X\setminus F</span> es una vecindad de <span class="math">x</span> que no corta a <span class="math">A</span>.</p><p>(2) Si <span class="math">x\in\overline A\setminus A</span>, toda vecindad de <span class="math">x</span> corta a <span class="math">A</span> por (1), y el punto de corte no es <span class="math">x</span>, porque <span class="math">x\notin A</span>: <span class="math">x\in A'</span>. Así <span class="math">\overline A\subseteq A\cup A'</span>. Al revés, <span class="math">A\subseteq\overline A</span>, y si <span class="math">x\in A'</span> toda vecindad corta a <span class="math">A</span>, así que <span class="math">x\in\overline A</span> por (1). Entonces <span class="math">A</span> es cerrado si y solo si <span class="math">A=\overline A=A\cup A'</span>, es decir, si <span class="math">A'\subseteq A</span>.</p><p>(3) <span class="math">x\in A^\circ</span> si y solo si alguna vecindad de <span class="math">x</span> está dentro de <span class="math">A</span>, es decir, alguna vecindad no corta a <span class="math">X\setminus A</span>, que por (1) es <span class="math">x\notin\overline{X\setminus A}</span>. Luego <span class="math">\partial A=\overline A\setminus A^\circ=\overline A\cap\overline{X\setminus A}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Un conjunto A del plano, sombreado en azul, con parte del borde continua (pertenece a A) y parte punteada (no pertenece). Tres puntos con un círculo punteado alrededor: p, adentro, con su círculo dentro de A, es interior; q, sobre el borde, con su círculo que toca A y su complemento, es de la frontera; r, afuera, con su círculo fuera de A, es exterior. A la derecha, las definiciones y la partición del espacio en interior, frontera y exterior.">
+<path d="M120 200 C 110 110, 230 60, 320 90 C 400 115, 420 200, 360 250 C 300 300, 140 290, 120 200 Z" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M120 200 C 110 110, 230 60, 320 90 C 400 115, 420 200, 360 250" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M360 250 C 300 300, 140 290, 120 200" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:7 5"/>
+<text x="250.0" y="170.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="220" cy="210" r="30" style="fill:none;stroke:var(--good);stroke-width:1.6;stroke-dasharray:4 3"/>
+<circle cx="220.0" cy="210.0" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<text x="220.0" y="258.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">p ∈ A°</text>
+<circle cx="397" cy="160" r="26" style="fill:none;stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 3"/>
+<circle cx="397.0" cy="160.0" r="5" style="fill:var(--warm);stroke:var(--warm);stroke-width:2"/>
+<text x="440.0" y="136.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--warm)">q ∈ ∂A</text>
+<circle cx="470" cy="270" r="26" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3"/>
+<circle cx="470.0" cy="270.0" r="5" style="fill:var(--muted);stroke:var(--muted);stroke-width:2"/>
+<text x="510.0" y="300.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--muted)">r ∈ ext A</text>
+<text x="510.0" y="60.0" class="t t-s" text-anchor="start">interior A°: tiene un abierto adentro de A</text>
+<text x="510.0" y="84.0" class="t t-s" text-anchor="start">frontera ∂A: todo abierto toca A y Aᶜ</text>
+<text x="510.0" y="108.0" class="t t-s" text-anchor="start">exterior: tiene un abierto adentro de Aᶜ</text>
+<text x="510.0" y="132.0" class="t t-s" text-anchor="start"></text>
+<text x="510.0" y="156.0" class="t t-s" text-anchor="start">X = A° ∪ ∂A ∪ ext A, sin puntos comunes</text>
+<text x="510.0" y="180.0" class="t t-s" text-anchor="start">clausura: A° ∪ ∂A</text>
+<text x="510.0" y="204.0" class="t t-s" text-anchor="start">borde continuo: está en A</text>
+</svg></div><figcaption><b>Interior, frontera y exterior.</b> Un conjunto <span class="math">A</span> del plano; el borde continuo pertenece a <span class="math">A</span> y el punteado no. El punto <span class="math">p</span> tiene una vecindad dentro de <span class="math">A</span>; toda vecindad de <span class="math">q</span> toca a <span class="math">A</span> y a su complemento; <span class="math">r</span> tiene una vecindad fuera de <span class="math">A</span>. Los tres pedazos reparten el plano.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="top04-ej-clausuras"><p class="enunciado-t"><b>Ejemplo 4.18</b> <span class="nombre">(la misma A en tres topologías)</span></p><p>Sea <span class="math">A=(0,1)\subseteq\mathbb R</span>.</p><ul><li>En la usual, <span class="math">\overline A=[0,1]</span>, <span class="math">A^\circ=(0,1)</span> y <span class="math">\partial A=\{0,1\}</span>.</li><li>En <span class="math">\mathbb R_\ell</span>, la vecindad <span class="math">[1,2)</span> de <span class="math">1</span> no corta a <span class="math">A</span>, así que <span class="math">1\notin\overline A</span>; en cambio, todo <span class="math">[0,\varepsilon)</span> corta a <span class="math">(0,1)</span>, así que <span class="math">0\in\overline A</span>. Como <span class="math">A</span> es abierto, <span class="math">A^\circ=A</span>. Resulta <span class="math">\overline A=[0,1)</span> y <span class="math">\partial A=\{0\}</span>.</li><li>En la cofinita, todo abierto no vacío es complemento de un finito y corta al infinito <span class="math">A</span>: <span class="math">\overline A=\mathbb R</span>. Y <span class="math">A</span> no contiene ningún abierto no vacío: <span class="math">A^\circ=\varnothing</span> y <span class="math">\partial A=\mathbb R</span>.</li></ul></div><div class="prose"><p>En el espacio de cuatro puntos <a class="ref" href="#eq:top04-cuatro">(4.1)</a>, la clausura de <span class="math">\{a\}</span> es <span class="math">\{a,b,d\}</span>, el menor cerrado que contiene a <span class="math">a</span>, y <span class="math">d</span> está en la clausura de todo conjunto no vacío. En los métricos la clausura se describe con sucesiones (<a href="02-convergencia-y-completitud.html">cap. 2</a>); en general no alcanzan, como muestra la cofinita en el <a href="06-axiomas-de-separacion.html">cap. 6</a>.</p></div></section>
+<section><h2>Los operadores de clausura e interior y los axiomas de Kuratowski</h2><div class="prose"><p>Una topología también se puede dar por su operador de clausura, como observó Kazimierz Kuratowski en 1922.</p></div><div class="enunciado enunciado-teorema" id="top04-kuratowski-1"><p class="enunciado-t"><b>Teorema 4.19</b> <span class="nombre">(propiedades de la clausura)</span></p><p>En todo espacio topológico, la clausura cumple, para <span class="math">A,B\subseteq X</span>:</p><ul><li>(K1) <span class="math">\overline\varnothing=\varnothing</span>;</li><li>(K2) <span class="math">A\subseteq\overline A</span>;</li><li>(K3) <span class="math">\overline{\overline A}=\overline A</span>;</li><li>(K4) <span class="math">\overline{A\cup B}=\overline A\cup\overline B</span>.</li></ul></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-kuratowski-1">Teorema 4.19</a></summary><p>(K1) <span class="math">\varnothing</span> es cerrado, porque su complemento <span class="math">X</span> es abierto, y es el menor cerrado que contiene a <span class="math">\varnothing</span>. (K2) <span class="math">\overline A</span> es intersección de conjuntos que contienen a <span class="math">A</span>. (K3) <span class="math">\overline A</span> es cerrado, así que es el menor cerrado que lo contiene: <span class="math">\overline{\overline A}=\overline A</span>.</p><p>(K4) Si <span class="math">A\subseteq B</span>, todo cerrado que contiene a <span class="math">B</span> contiene a <span class="math">A</span>, así que <span class="math">\overline A\subseteq\overline B</span>: la clausura es monótona. Como <span class="math">A</span> y <span class="math">B</span> están en <span class="math">A\cup B</span>, la monotonía da <span class="math">\overline A\cup\overline B\subseteq\overline{A\cup B}</span>. Al revés, <span class="math">\overline A\cup\overline B</span> es cerrado (unión de dos cerrados: su complemento es la intersección de dos abiertos) y contiene a <span class="math">A\cup B</span>; como <span class="math">\overline{A\cup B}</span> es el menor cerrado con esa propiedad, <span class="math">\overline{A\cup B}\subseteq\overline A\cup\overline B</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Y vale la vuelta: cuatro propiedades así determinan una única topología.</p></div><div class="enunciado enunciado-definicion" id="top04-op-kuratowski"><p class="enunciado-t"><b>Definición 4.20</b> <span class="nombre">(operador de clausura de Kuratowski)</span></p><p>Un <b>operador de clausura de Kuratowski</b> (<i>Kuratowski closure operator</i>) sobre <span class="math">X</span> es una función <span class="math">c:\mathcal P(X)\to\mathcal P(X)</span> que cumple (K1)–(K4) con <span class="math">c(A)</span> en lugar de <span class="math">\overline A</span>.</p></div><div class="enunciado enunciado-teorema" id="top04-kuratowski-2"><p class="enunciado-t"><b>Teorema 4.21</b> <span class="nombre">(Kuratowski)</span></p><p>Sea <span class="math">c</span> un operador de clausura de Kuratowski sobre <span class="math">X</span>. Entonces</p><div class="math-display" id="eq:top04-tc">\mathcal T_c=\{X\setminus A:\ A\subseteq X,\ c(A)=A\}\tag{4.3}</div><p>es una topología sobre <span class="math">X</span>, y la clausura de cada <span class="math">A</span> en <span class="math">(X,\mathcal T_c)</span> es <span class="math">c(A)</span>. Además, si se parte de una topología <span class="math">\mathcal T</span> y <span class="math">c</span> es su clausura, entonces <span class="math">\mathcal T_c=\mathcal T</span>.</p></div><div class="prose"><p>La idea: los conjuntos con <span class="math">c(A)=A</span> hacen de cerrados; K4 da las uniones finitas, la monotonía las intersecciones, y K2 y K3 que <span class="math">c(A)</span> es el menor que contiene a <span class="math">A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-kuratowski-2">Teorema 4.21</a></summary><p>Llamemos <b><span class="math">c</span>-cerrados</b> a los <span class="math">A</span> con <span class="math">c(A)=A</span>; <span class="math">\mathcal T_c</span> es la familia de sus complementos.</p><p><i>Monotonía.</i> Si <span class="math">A\subseteq B</span>, entonces <span class="math">B=A\cup B</span> y por (K4) <span class="math">c(B)=c(A)\cup c(B)\supseteq c(A)</span>.</p><p><i>Los extremos.</i> Por (K1), <span class="math">\varnothing</span> es <span class="math">c</span>-cerrado, así que <span class="math">X\in\mathcal T_c</span>. Por (K2), <span class="math">X\subseteq c(X)\subseteq X</span>, así que <span class="math">X</span> es <span class="math">c</span>-cerrado y <span class="math">\varnothing\in\mathcal T_c</span>.</p><p><i>Uniones finitas de <span class="math">c</span>-cerrados.</i> Si <span class="math">A</span> y <span class="math">B</span> son <span class="math">c</span>-cerrados, (K4) da <span class="math">c(A\cup B)=c(A)\cup c(B)=A\cup B</span>. Pasando a complementos, la intersección de dos elementos de <span class="math">\mathcal T_c</span> está en <span class="math">\mathcal T_c</span>.</p><p><i>Intersecciones arbitrarias de <span class="math">c</span>-cerrados.</i> Sean <span class="math">A_i</span> <span class="math">c</span>-cerrados y <span class="math">A=\bigcap_iA_i</span>. Para cada <span class="math">i</span>, <span class="math">A\subseteq A_i</span>, y por monotonía <span class="math">c(A)\subseteq c(A_i)=A_i</span>. Entonces <span class="math">c(A)\subseteq\bigcap_iA_i=A</span>, y por (K2) <span class="math">c(A)=A</span>. Pasando a complementos, la unión de cualquier familia de <span class="math">\mathcal T_c</span> está en <span class="math">\mathcal T_c</span>. Así <span class="math">\mathcal T_c</span> es una topología, y sus cerrados son los <span class="math">c</span>-cerrados.</p><p><i>La clausura es <span class="math">c</span>.</i> Por (K3), <span class="math">c(A)</span> es <span class="math">c</span>-cerrado, y por (K2) contiene a <span class="math">A</span>: es un cerrado de <span class="math">\mathcal T_c</span> que contiene a <span class="math">A</span>, así que <span class="math">\overline A\subseteq c(A)</span>. Si <span class="math">F</span> es cualquier cerrado de <span class="math">\mathcal T_c</span> con <span class="math">A\subseteq F</span>, la monotonía da <span class="math">c(A)\subseteq c(F)=F</span>. Luego <span class="math">c(A)</span> está en todos los cerrados que contienen a <span class="math">A</span>, y <span class="math">c(A)\subseteq\overline A</span>.</p><p><i>De ida y vuelta.</i> Si <span class="math">c</span> es la clausura de <span class="math">\mathcal T</span>, los <span class="math">c</span>-cerrados son los <span class="math">A</span> con <span class="math">\overline A=A</span>, que son exactamente los cerrados de <span class="math">\mathcal T</span> por la <a class="ref" href="#top04-clausura-vecindades">Proposición 4.17</a>. Sus complementos son los abiertos de <span class="math">\mathcal T</span>: <span class="math">\mathcal T_c=\mathcal T</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="A la izquierda, la caja topología T; a la derecha, la caja operador c. Una flecha de arriba lleva de T a c: c de A es la intersección de los cerrados que contienen a A. Una flecha de abajo vuelve: T está formada por los complementos de los conjuntos A con c de A igual a A. En el centro, los cuatro axiomas de Kuratowski: c del vacío es vacío, A contenido en c de A, c de c de A igual a c de A, y c de A unión B igual a c de A unión c de B.">
+<defs><marker id="top04-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="top04-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="30.0" y="120.0" width="190.0" height="90.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="125.0" y="158.0" class="t t-b" text-anchor="middle">topología T</text>
+<text x="125.0" y="180.0" class="t t-s" text-anchor="middle">una familia de abiertos</text>
+<rect x="540.0" y="120.0" width="190.0" height="90.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="635.0" y="158.0" class="t t-b" text-anchor="middle">operador c</text>
+<text x="635.0" y="180.0" class="t t-s" text-anchor="middle">A ↦ c(A), de P(X) en P(X)</text>
+<path d="M220 140 C 320 60, 440 60, 540 140" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#top04-acc)"/>
+<text x="380.0" y="58.0" class="t t-s" text-anchor="middle">c(A) = intersección de los cerrados que contienen a A</text>
+<path d="M540 195 C 440 275, 320 275, 220 195" class="ln" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#top04-good)"/>
+<text x="380.0" y="290.0" class="t t-s t-mono" text-anchor="middle">T = { X ∖ A : c(A) = A }</text>
+<rect x="270.0" y="118.0" width="220.0" height="96.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="286.0" y="140.0" class="t t-s t-mono" text-anchor="start">K1  c(∅) = ∅</text>
+<text x="286.0" y="161.0" class="t t-s t-mono" text-anchor="start">K2  A ⊆ c(A)</text>
+<text x="286.0" y="182.0" class="t t-s t-mono" text-anchor="start">K3  c(c(A)) = c(A)</text>
+<text x="286.0" y="203.0" class="t t-s t-mono" text-anchor="start">K4  c(A ∪ B) = c(A) ∪ c(B)</text>
+<text x="380.0" y="325.0" class="t t-s t-m" text-anchor="middle">las dos flechas son inversas: dar los abiertos o dar la clausura es lo mismo</text>
+</svg></div><figcaption><b>Dar los abiertos o dar la clausura es lo mismo.</b> La flecha de arriba lleva la topología <span class="math">\mathcal T</span> a su clausura; la de abajo lleva el operador <span class="math">c</span> a los complementos de los conjuntos con <span class="math">c(A)=A</span>. En el centro, los axiomas (K1)–(K4), que hacen inversas a las dos flechas.</figcaption></figure><div class="prose"><p>Con el interior pasa lo mismo, cambiando uniones por intersecciones, y <span class="math">A^\circ=X\setminus\overline{X\setminus A}</span> traduce un sistema en el otro. En el espacio de Sierpinski, <span class="math">c(\{1\})=\{0,1\}</span> y <span class="math">c(\{0\})=\{0\}</span> lo dicen todo.</p></div></section>
+<section><h2>Bases y subbases: generar una topología con pocos abiertos</h2><div class="prose"><p>La topología de <span class="math">\mathbb R^2</span> se describe como «las uniones de bolas». Esa es la idea de base.</p></div><div class="enunciado enunciado-definicion" id="top04-base"><p class="enunciado-t"><b>Definición 4.22</b> <span class="nombre">(base de una topología)</span></p><p>Una <b>base</b> (<i>basis</i>) de una topología <span class="math">\mathcal T</span> es una familia <span class="math">\mathcal B\subseteq\mathcal T</span> tal que todo abierto es una unión de elementos de <span class="math">\mathcal B</span>. Sus elementos se llaman <b>básicos</b>.</p></div><div class="prose"><p>Equivalentemente, para cada abierto <span class="math">U</span> y cada <span class="math">x\in U</span> hay un básico <span class="math">B</span> con <span class="math">x\in B\subseteq U</span>.</p><p>No toda familia es base de alguna topología: los <span class="math">(n,n+2)</span> con <span class="math">n</span> entero cubren <span class="math">\mathbb R</span>, pero <span class="math">(0,2)\cap(1,3)=(1,2)</span> no es unión de ellos.</p></div><div class="enunciado enunciado-teorema" id="top04-criterio-base"><p class="enunciado-t"><b>Teorema 4.23</b> <span class="nombre">(criterio de base)</span></p><p>Sea <span class="math">\mathcal B</span> una familia de subconjuntos de <span class="math">X</span> tal que</p><ul><li>(B1) todo <span class="math">x\in X</span> está en algún <span class="math">B\in\mathcal B</span>;</li><li>(B2) si <span class="math">x\in B_1\cap B_2</span> con <span class="math">B_1,B_2\in\mathcal B</span>, hay un <span class="math">B_3\in\mathcal B</span> con <span class="math">x\in B_3\subseteq B_1\cap B_2</span>.</li></ul><p>Entonces la familia <span class="math">\mathcal T_{\mathcal B}</span> de las uniones de elementos de <span class="math">\mathcal B</span> (incluida la unión vacía) es una topología, y <span class="math">\mathcal B</span> es una base de ella. Es la menor topología que contiene a <span class="math">\mathcal B</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-criterio-base">Teorema 4.23</a></summary><p>La unión vacía da <span class="math">\varnothing\in\mathcal T_{\mathcal B}</span>, y por (B1) <span class="math">X</span> es la unión de todos los básicos. Una unión de uniones de básicos es una unión de básicos. Queda la intersección: sean <span class="math">U=\bigcup_iB_i</span> y <span class="math">V=\bigcup_jB'_j</span> en <span class="math">\mathcal T_{\mathcal B}</span> y <span class="math">x\in U\cap V</span>. Entonces <span class="math">x\in B_i\cap B'_j</span> para algún <span class="math">i</span> y algún <span class="math">j</span>, y (B2) da un <span class="math">B_x\in\mathcal B</span> con <span class="math">x\in B_x\subseteq B_i\cap B'_j\subseteq U\cap V</span>. Así <span class="math">U\cap V=\bigcup_{x\in U\cap V}B_x</span> es una unión de básicos. Por último, toda topología que contiene a <span class="math">\mathcal B</span> contiene sus uniones, es decir, contiene a <span class="math">\mathcal T_{\mathcal B}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="Dos rectángulos redondeados que se cruzan, B1 en azul y B2 en verde. En la zona común, un punto x rodeado por un disco naranja B3 que cabe entero en la intersección. A la derecha, las dos condiciones de base: B1, la familia cubre a X; B2, si x está en la intersección de dos básicos, hay un básico B3 que contiene a x y está dentro de la intersección.">
+<rect x="30" y="70" width="260" height="180" rx="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;fill-opacity:.55"/>
+<rect x="180" y="130" width="260" height="170" rx="14" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;fill-opacity:.55"/>
+<text x="50.0" y="96.0" class="t t-b" text-anchor="start" style="fill:var(--accent)">B₁</text>
+<text x="420.0" y="290.0" class="t t-b" text-anchor="end" style="fill:var(--good)">B₂</text>
+<circle cx="235" cy="192" r="34" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<circle cx="235.0" cy="192.0" r="4" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<text x="247.0" y="188.0" class="t t-b" text-anchor="start">x</text>
+<text x="235.0" y="246.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">B₃</text>
+<text x="470.0" y="80.0" class="t t-b" text-anchor="start">B es base de una topología si:</text>
+<text x="470.0" y="104.0" class="t t-s" text-anchor="start"></text>
+<text x="470.0" y="128.0" class="t t-s" text-anchor="start">(B1) cubre X: todo x está en algún B ∈ B</text>
+<text x="470.0" y="152.0" class="t t-s" text-anchor="start"></text>
+<text x="470.0" y="176.0" class="t t-s" text-anchor="start">(B2) si x ∈ B₁ ∩ B₂, hay un B₃ ∈ B</text>
+<text x="470.0" y="200.0" class="t t-s" text-anchor="start">      con x ∈ B₃ ⊆ B₁ ∩ B₂</text>
+<text x="470.0" y="224.0" class="t t-s" text-anchor="start"></text>
+<text x="470.0" y="248.0" class="t t-s" text-anchor="start">Los abiertos son las uniones de básicos.</text>
+</svg></div><figcaption><b>La condición (B2) del criterio de base.</b> En la zona común de dos básicos <span class="math">B_1</span> y <span class="math">B_2</span>, el punto <span class="math">x</span> tiene un básico <span class="math">B_3</span> (naranja) que cabe en <span class="math">B_1\cap B_2</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="top04-ej-bases"><p class="enunciado-t"><b>Ejemplo 4.24</b> <span class="nombre">(tres bases conocidas)</span></p><p>(a) Los intervalos <span class="math">(a,b)</span> cumplen (B1) y (B2) y generan la usual. (b) Los <span class="math">[a,b)</span> también, porque <span class="math">[a,b)\cap[c,d)</span> es vacío o es <span class="math">[\max(a,c),\min(b,d))</span>: generan <span class="math">\mathbb R_\ell</span>, y queda justificada la <a class="ref" href="#top04-sorgenfrey">Definición 4.10</a>. (c) Los <span class="math">(p,q)</span> con <span class="math">p,q\in\mathbb Q</span> son una base numerable de la usual, punto de partida del <a href="05-productos-y-cocientes.html">cap. 5</a>.</p></div><div class="enunciado enunciado-proposicion" id="top04-comparar"><p class="enunciado-t"><b>Proposición 4.25</b> <span class="nombre">(comparar topologías con bases)</span></p><p>Sean <span class="math">\mathcal B</span> y <span class="math">\mathcal B'</span> bases de <span class="math">\mathcal T</span> y <span class="math">\mathcal T'</span> sobre <span class="math">X</span>. Entonces <span class="math">\mathcal T\subseteq\mathcal T'</span> si y solo si para cada <span class="math">B\in\mathcal B</span> y cada <span class="math">x\in B</span> hay un <span class="math">B'\in\mathcal B'</span> con <span class="math">x\in B'\subseteq B</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-comparar">Proposición 4.25</a></summary><p>Si <span class="math">\mathcal T\subseteq\mathcal T'</span>, cada <span class="math">B\in\mathcal B</span> es abierto de <span class="math">\mathcal T'</span>, y como <span class="math">\mathcal B'</span> es base de <span class="math">\mathcal T'</span>, hay <span class="math">B'</span> con <span class="math">x\in B'\subseteq B</span>. Recíprocamente, si <span class="math">U\in\mathcal T</span> y <span class="math">x\in U</span>, hay <span class="math">B\in\mathcal B</span> con <span class="math">x\in B\subseteq U</span> y, por hipótesis, <span class="math">B'\in\mathcal B'</span> con <span class="math">x\in B'\subseteq B\subseteq U</span>. Entonces <span class="math">U</span> es unión de elementos de <span class="math">\mathcal B'</span> y está en <span class="math">\mathcal T'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con ella, la <a class="ref" href="#top04-sorg-fina">Proposición 4.11</a> se lee en una línea: en <span class="math">(a,b)</span> y alrededor de <span class="math">x</span> cabe <span class="math">[x,b)</span>, pero en <span class="math">[0,1)</span> alrededor de <span class="math">0</span> no cabe ningún <span class="math">(c,d)</span>.</p></div><div class="enunciado enunciado-definicion" id="top04-subbase"><p class="enunciado-t"><b>Definición 4.26</b> <span class="nombre">(subbase)</span></p><p>Una <b>subbase</b> (<i>subbasis</i>) sobre <span class="math">X</span> es una familia <span class="math">\mathcal S</span> de subconjuntos cuya unión es <span class="math">X</span>. La topología <b>generada</b> por <span class="math">\mathcal S</span> es la formada por las uniones de intersecciones finitas de elementos de <span class="math">\mathcal S</span>.</p></div><div class="enunciado enunciado-proposicion" id="top04-subbase-base"><p class="enunciado-t"><b>Proposición 4.27</b> <span class="nombre">(de la subbase a la base)</span></p><p>Si <span class="math">\mathcal S</span> es una subbase, la familia <span class="math">\mathcal B</span> de las intersecciones finitas <span class="math">S_1\cap\cdots\cap S_k</span> de elementos de <span class="math">\mathcal S</span> es base de una topología, la menor que contiene a <span class="math">\mathcal S</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-subbase-base">Proposición 4.27</a></summary><p>(B1): todo <span class="math">x</span> está en algún <span class="math">S\in\mathcal S</span>, que es una intersección de un solo elemento. (B2): la intersección de dos intersecciones finitas, <span class="math">(S_1\cap\cdots\cap S_k)\cap(S'_1\cap\cdots\cap S'_m)</span>, es otra intersección finita, así que se puede tomar <span class="math">B_3=B_1\cap B_2</span>. Por el <a class="ref" href="#top04-criterio-base">Teorema 4.23</a>, las uniones de elementos de <span class="math">\mathcal B</span> forman una topología. Toda topología que contiene a <span class="math">\mathcal S</span> contiene sus intersecciones finitas y las uniones de estas: es la menor. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 345" role="img" aria-label="Arriba, tres cajas con flechas: subbase, cualquier familia que cubra X; base, sus intersecciones finitas; topología, las uniones de básicos. Debajo, tres ejemplos en filas. Las semirrectas abiertas dan los intervalos abiertos y la topología usual. Las semirrectas menos infinito b y a infinito cerrado a la izquierda dan los intervalos a b cerrados a la izquierda y la recta de Sorgenfrey. Las bolas de un espacio métrico ya son una base y dan la topología métrica.">
+<defs><marker id="top04-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="top04-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="30.0" width="210.0" height="66.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="125.0" y="58.0" class="t t-b" text-anchor="middle">subbase S</text>
+<text x="125.0" y="80.0" class="t t-s" text-anchor="middle">cualquier familia que cubra X</text>
+<rect x="275.0" y="30.0" width="210.0" height="66.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="58.0" class="t t-b" text-anchor="middle">base B</text>
+<text x="380.0" y="80.0" class="t t-s" text-anchor="middle">intersecciones finitas de S</text>
+<rect x="530.0" y="30.0" width="210.0" height="66.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="635.0" y="58.0" class="t t-b" text-anchor="middle">topología T</text>
+<text x="635.0" y="80.0" class="t t-s" text-anchor="middle">uniones de elementos de B</text>
+<path d="M230.0 63.0 L271.0 63.0" class="ln" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#top04-acc)"/>
+<path d="M485.0 63.0 L526.0 63.0" class="ln" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#top04-acc)"/>
+<rect x="40.0" y="132.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="155.0" class="t t-s t-mono" text-anchor="middle">(−∞, b), (a, ∞)</text>
+<rect x="295.0" y="132.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="155.0" class="t t-s t-mono" text-anchor="middle">(a, b)</text>
+<rect x="550.0" y="132.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="635.0" y="155.0" class="t t-s t-mono" text-anchor="middle">la usual</text>
+<path d="M210.0 150.0 L291.0 150.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#top04-mut)"/>
+<path d="M465.0 150.0 L546.0 150.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#top04-mut)"/>
+<rect x="40.0" y="190.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="213.0" class="t t-s t-mono" text-anchor="middle">(−∞, b), [a, ∞)</text>
+<rect x="295.0" y="190.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="213.0" class="t t-s t-mono" text-anchor="middle">[a, b)</text>
+<rect x="550.0" y="190.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="635.0" y="213.0" class="t t-s t-mono" text-anchor="middle">Sorgenfrey</text>
+<path d="M210.0 208.0 L291.0 208.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#top04-mut)"/>
+<path d="M465.0 208.0 L546.0 208.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#top04-mut)"/>
+<rect x="40.0" y="248.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="271.0" class="t t-s t-mono" text-anchor="middle">las bolas B(x, r)</text>
+<rect x="295.0" y="248.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="271.0" class="t t-s t-mono" text-anchor="middle">las mismas bolas</text>
+<rect x="550.0" y="248.0" width="170.0" height="36.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="635.0" y="271.0" class="t t-s t-mono" text-anchor="middle">la métrica</text>
+<path d="M210.0 266.0 L291.0 266.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#top04-mut)"/>
+<path d="M465.0 266.0 L546.0 266.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none" marker-end="url(#top04-mut)"/>
+<text x="380.0" y="330.0" class="t t-s t-m" text-anchor="middle">la topología generada es la menor que contiene a la subbase</text>
+</svg></div><figcaption><b>De la subbase a la topología, en dos pasos.</b> Subbase, intersecciones finitas (base), uniones (topología), con tres ejemplos: las semirrectas abiertas dan la usual, las semirrectas <span class="math">(-\infty,b)</span> y <span class="math">[a,\infty)</span> dan <span class="math">\mathbb R_\ell</span>, y las bolas ya son base.</figcaption></figure><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Bases y subbases: elige unos intervalos de la recta como subbase y mira cómo las intersecciones finitas y las uniones generan la topología; cambia a intervalos [a, b) y mira aparecer la recta de Sorgenfrey</h3></div><p class="hint">La subbase son semirrectas, <span class="math">(a,\infty)</span> o <span class="math">[a,\infty)</span>, y <span class="math">(-\infty,b)</span>; su intersección es un básico alrededor de <span class="math">x</span>. Elige <span class="math">U</span>, mueve <span class="math">x</span> dentro de él y achica <span class="math">\delta</span>: <span class="math">U</span> es abierto si en cada punto cabe un básico. Con la primera subbase, <span class="math">[0,1)</span> falla en <span class="math">0</span>; con la segunda pasa.</p><style>
+[id="04-lab-3"] canvas{max-width:640px;margin:0 auto}
+[id="04-lab-3"] .t4c-chk{display:flex;gap:8px;align-items:center}
+</style>
+<div class="opciones">
+  <label>Subbase
+    <select id="t4c-sub">
+      <option value="usual" selected>Semirrectas abiertas (−∞, b) y (a, ∞)</option>
+      <option value="sorg">Semirrectas [a, ∞) y (−∞, b)</option>
+    </select></label>
+  <label>Conjunto U que pones a prueba
+    <select id="t4c-u">
+      <option value="co" selected>[0, 1)</option>
+      <option value="oo">(0, 1)</option>
+      <option value="cc">[0, 1]</option>
+      <option value="oc">(0, 1]</option>
+      <option value="pt">{0}</option>
+      <option value="un">(−0,5; 0) ∪ [0,5; 1)</option>
+    </select></label>
+  <label class="t4c-chk"><span><input type="checkbox" id="t4c-union"> mostrar U como unión de básicos</span></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Punto x = <output id="t4c-x-o"></output>
+    <input id="t4c-x" type="range" min="-60" max="160" step="1" value="0"></label>
+  <label class="ctl">Tamaño del básico δ = <output id="t4c-d-o"></output>
+    <input id="t4c-d" type="range" min="2" max="60" step="1" value="20"></label>
+</div>
+<canvas id="t4c-cv" role="img" aria-label="Cuatro filas sobre la recta de −0,6 a 1,6. Arriba, las dos semirrectas de la subbase que contienen al punto x. Debajo, su intersección, que es un elemento de la base: un intervalo abierto (a, b) con la subbase usual, o un intervalo [a, b) con la otra. Más abajo, el conjunto U que se pone a prueba, con sus extremos rellenos o vacíos según pertenezcan. Abajo, el veredicto: verde si el básico cabe dentro de U, naranja si se sale."></canvas>
+<p class="hint">Mueve x por la recta y achica δ. Para que U sea abierto, en cada punto x de U tiene que caber un básico que contenga a x. Cambia la subbase y mira qué conjuntos pasan a ser abiertos.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>semirrectas de la subbase</span><span><i style="background:var(--accent)"></i>intersección: un básico</span><span><i style="background:var(--good)"></i>cabe en U</span><span><i style="background:var(--warm)"></i>se sale de U</span></div>
+<div class="readout texto" id="t4c-out" aria-live="polite"></div></div></section>
+<section><h2>La topología relativa de un subconjunto</h2><div class="prose"><p>Los abiertos del círculo <span class="math">S^1</span> son sus cortes con los abiertos del plano. Así hereda su topología todo subconjunto.</p></div><div class="enunciado enunciado-definicion" id="top04-relativa"><p class="enunciado-t"><b>Definición 4.28</b> <span class="nombre">(topología relativa)</span></p><p>Si <span class="math">(X,\mathcal T)</span> es un espacio topológico e <span class="math">Y\subseteq X</span>, la <b>topología relativa</b> (<i>subspace topology</i>) es</p><div class="math-display" id="eq:top04-relativa">\mathcal T_Y=\{U\cap Y:\ U\in\mathcal T\}.\tag{4.4}</div><p>Con ella, <span class="math">Y</span> es un <b>subespacio</b> (<i>subspace</i>) de <span class="math">X</span>.</p></div><div class="enunciado enunciado-proposicion" id="top04-relativa-prop"><p class="enunciado-t"><b>Proposición 4.29</b> <span class="nombre">(propiedades de la topología relativa)</span></p><p>Sea <span class="math">Y\subseteq X</span>.</p><ol class="steps"><li><span><span class="math">\mathcal T_Y</span> es una topología sobre <span class="math">Y</span>.</span></li><li><span>Los cerrados de <span class="math">Y</span> son los <span class="math">F\cap Y</span> con <span class="math">F</span> cerrado en <span class="math">X</span>.</span></li><li><span>Si <span class="math">Y</span> es abierto en <span class="math">X</span>, todo abierto de <span class="math">Y</span> es abierto de <span class="math">X</span>; si <span class="math">Y</span> es cerrado en <span class="math">X</span>, todo cerrado de <span class="math">Y</span> es cerrado de <span class="math">X</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-relativa-prop">Proposición 4.29</a></summary><p>(1) <span class="math">\varnothing=\varnothing\cap Y</span> e <span class="math">Y=X\cap Y</span>. Las operaciones se distribuyen: <span class="math">\bigcup_i(U_i\cap Y)=(\bigcup_iU_i)\cap Y</span> y <span class="math">(U\cap Y)\cap(V\cap Y)=(U\cap V)\cap Y</span>.</p><p>(2) <span class="math">A\subseteq Y</span> es cerrado en <span class="math">Y</span> si y solo si <span class="math">Y\setminus A=U\cap Y</span> con <span class="math">U</span> abierto en <span class="math">X</span>, si y solo si <span class="math">A=Y\setminus(U\cap Y)=(X\setminus U)\cap Y</span>, con <span class="math">X\setminus U</span> cerrado en <span class="math">X</span>.</p><p>(3) Si <span class="math">Y</span> es abierto, <span class="math">U\cap Y</span> es intersección de dos abiertos de <span class="math">X</span>. Si <span class="math">Y</span> es cerrado, <span class="math">F\cap Y</span> es intersección de dos cerrados de <span class="math">X</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="top04-ej-relativa"><p class="enunciado-t"><b>Ejemplo 4.30</b> <span class="nombre">(abiertos y cerrados relativos)</span></p><p>(a) En <span class="math">Y=[0,1)\subseteq\mathbb R</span>, el conjunto <span class="math">[0,1/2)=(-1,1/2)\cap Y</span> es abierto en <span class="math">Y</span> aunque no en <span class="math">\mathbb R</span>, y <span class="math">[1/2,1)=[1/2,2]\cap Y</span> es cerrado en <span class="math">Y</span> aunque no en <span class="math">\mathbb R</span>. (b) En <span class="math">\mathbb Z\subseteq\mathbb R</span>, cada punto es <span class="math">\{n\}=(n-\tfrac12,n+\tfrac12)\cap\mathbb Z</span>: la topología relativa es la discreta. (c) En <span class="math">\mathbb Q</span>, <span class="math">(-\sqrt2,\sqrt2)\cap\mathbb Q=[-\sqrt2,\sqrt2]\cap\mathbb Q</span> es abierto y cerrado: el hueco de <span class="math">\sqrt2</span> del <a href="02-convergencia-y-completitud.html">cap. 2</a> otra vez.</p></div><figure class="fig fig-esquema" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 325" role="img" aria-label="La recta con el subespacio Y igual a 0 1, cerrado a la izquierda y abierto a la derecha. El abierto U de la recta, menos 1 un medio, cortado con Y da 0 un medio, cerrado a la izquierda: es abierto en Y aunque no en la recta. El cerrado F igual a un medio 2 cortado con Y da un medio 1, abierto a la derecha: es cerrado en Y aunque no en la recta.">
+<path d="M40.0 60.0 L720.0 60.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none"/>
+<text x="30.0" y="64.0" class="t t-b" text-anchor="end">ℝ</text>
+<line x1="291.8" y1="60" x2="468.2" y2="60" style="stroke:var(--ink);stroke-width:5"/>
+<circle cx="291.8" cy="60.0" r="5" style="fill:var(--ink);stroke:var(--ink);stroke-width:2"/>
+<circle cx="468.2" cy="60.0" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+<text x="380.0" y="44.0" class="t t-s t-mono" text-anchor="middle">Y = [0, 1)</text>
+<line x1="115.3" y1="110" x2="380.0" y2="110" style="stroke:var(--accent);stroke-width:6"/>
+<circle cx="115.3" cy="110.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="380.0" cy="110.0" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="247.6" y="96.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">U = (−1, 1/2), abierto en ℝ</text>
+<line x1="291.8" y1="160" x2="380.0" y2="160" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="291.8" cy="160.0" r="5" style="fill:var(--good);stroke:var(--good);stroke-width:2"/>
+<circle cx="380.0" cy="160.0" r="5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="455.9" y="164.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--good)">U ∩ Y = [0, 1/2): abierto en Y, no en ℝ</text>
+<line x1="380.0" y1="220" x2="644.7" y2="220" style="stroke:var(--warm);stroke-width:6"/>
+<circle cx="380.0" cy="220.0" r="5" style="fill:var(--warm);stroke:var(--warm);stroke-width:2"/>
+<circle cx="644.7" cy="220.0" r="5" style="fill:var(--warm);stroke:var(--warm);stroke-width:2"/>
+<text x="512.4" y="206.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">F = [1/2, 2], cerrado en ℝ</text>
+<line x1="380.0" y1="270" x2="468.2" y2="270" style="stroke:var(--warm);stroke-width:6"/>
+<circle cx="380.0" cy="270.0" r="5" style="fill:var(--warm);stroke:var(--warm);stroke-width:2"/>
+<circle cx="468.2" cy="270.0" r="5" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="498.2" y="274.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--warm)">F ∩ Y = [1/2, 1): cerrado en Y, no en ℝ</text>
+<path d="M40.0 290.0 L720.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M115.3 284.0 L115.3 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="115.3" y="310.0" class="t t-s t-mono" text-anchor="middle">−1</text>
+<path d="M291.8 284.0 L291.8 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="291.8" y="310.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M380.0 284.0 L380.0 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="310.0" class="t t-s t-mono" text-anchor="middle">1/2</text>
+<path d="M468.2 284.0 L468.2 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="468.2" y="310.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M644.7 284.0 L644.7 296.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="644.7" y="310.0" class="t t-s t-mono" text-anchor="middle">2</text>
+</svg></div><figcaption><b>Lo abierto depende de dónde se mire.</b> El subespacio <span class="math">Y=[0,1)</span>; <span class="math">(-1,1/2)\cap Y=[0,1/2)</span> es abierto en <span class="math">Y</span>, y <span class="math">[1/2,2]\cap Y=[1/2,1)</span> es cerrado en <span class="math">Y</span>; ninguno de los dos lo es en ℝ.</figcaption></figure><div class="prose"><p>En un métrico, la topología relativa es la de la métrica restringida, porque <span class="math">B_Y(y,r)=B(y,r)\cap Y</span>: por eso el <a href="03-compacidad-en-rn.html">cap. 3</a> trató los subconjuntos de <span class="math">\mathbb R^n</span> como métricos.</p></div></section>
+<section><h2>Funciones continuas, abiertas y homeomorfismos: cuándo dos espacios son el mismo</h2><div class="prose"><p>El <a href="02-convergencia-y-completitud.html">cap. 2</a> demostró que, en los métricos, continua con ε y δ equivale a que la preimagen de cada abierto sea abierta. Esa forma no usa la distancia y se vuelve la definición.</p></div><div class="enunciado enunciado-definicion" id="top04-continua"><p class="enunciado-t"><b>Definición 4.31</b> <span class="nombre">(función continua)</span></p><p>Una función <span class="math">f:(X,\mathcal T_X)\to(Y,\mathcal T_Y)</span> es <b>continua</b> (<i>continuous</i>) si <span class="math">f^{-1}(V)\in\mathcal T_X</span> para todo <span class="math">V\in\mathcal T_Y</span>. Es <b>continua en <span class="math">x</span></b> si para cada vecindad <span class="math">V</span> de <span class="math">f(x)</span> hay una vecindad <span class="math">U</span> de <span class="math">x</span> con <span class="math">f(U)\subseteq V</span>.</p></div><div class="prose"><p>Basta revisar los abiertos de una subbase del codominio, porque la preimagen respeta uniones e intersecciones.</p></div><div class="enunciado enunciado-teorema" id="top04-continuidad-equiv"><p class="enunciado-t"><b>Teorema 4.32</b> <span class="nombre">(cuatro caras de la continuidad)</span></p><p>Para <span class="math">f:X\to Y</span> entre espacios topológicos son equivalentes:</p><ol class="steps"><li><span><span class="math">f</span> es continua: la preimagen de cada abierto es abierta;</span></li><li><span>la preimagen de cada cerrado es cerrada;</span></li><li><span><span class="math">f(\overline A)\subseteq\overline{f(A)}</span> para todo <span class="math">A\subseteq X</span>;</span></li><li><span><span class="math">f</span> es continua en cada punto de <span class="math">X</span>.</span></li></ol></div><div class="prose"><p>La idea: (1) y (2) se pasan por complementos; (3) dice que los puntos pegados a <span class="math">A</span> van a puntos pegados a <span class="math">f(A)</span>; (4) es la versión local, la de ε y δ en un métrico.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-continuidad-equiv">Teorema 4.32</a></summary><p>(1 ⇔ 2) <span class="math">f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)</span>: la preimagen de un complemento es el complemento de la preimagen.</p><p>(2 ⇒ 3) El conjunto <span class="math">f^{-1}\big(\overline{f(A)}\big)</span> es cerrado por (2) y contiene a <span class="math">A</span>, porque <span class="math">f(A)\subseteq\overline{f(A)}</span>. Como <span class="math">\overline A</span> es el menor cerrado que contiene a <span class="math">A</span>, <span class="math">\overline A\subseteq f^{-1}\big(\overline{f(A)}\big)</span>, es decir, <span class="math">f(\overline A)\subseteq\overline{f(A)}</span>.</p><p>(3 ⇒ 2) Sea <span class="math">F</span> cerrado en <span class="math">Y</span> y <span class="math">A=f^{-1}(F)</span>. Por (3), <span class="math">f(\overline A)\subseteq\overline{f(A)}\subseteq\overline F=F</span>, así que <span class="math">\overline A\subseteq f^{-1}(F)=A</span>. Luego <span class="math">A=\overline A</span> es cerrado.</p><p>(1 ⇒ 4) Dados <span class="math">x</span> y una vecindad <span class="math">V</span> de <span class="math">f(x)</span>, el conjunto <span class="math">U=f^{-1}(V)</span> es abierto por (1), contiene a <span class="math">x</span> y cumple <span class="math">f(U)\subseteq V</span>.</p><p>(4 ⇒ 1) Sea <span class="math">V</span> abierto en <span class="math">Y</span>. Para cada <span class="math">x\in f^{-1}(V)</span>, <span class="math">V</span> es vecindad de <span class="math">f(x)</span>, y (4) da una vecindad <span class="math">U_x</span> de <span class="math">x</span> con <span class="math">f(U_x)\subseteq V</span>, es decir, <span class="math">U_x\subseteq f^{-1}(V)</span>. Entonces <span class="math">f^{-1}(V)=\bigcup_xU_x</span> es abierto. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 345" role="img" aria-label="Cuatro cajas con las caracterizaciones de continuidad: (i) la preimagen de todo abierto es abierta; (ii) la preimagen de todo cerrado es cerrada; (iii) f de la clausura de A está en la clausura de f de A; (iv) para cada punto x y cada vecindad V de f de x hay una vecindad U de x con f de U dentro de V. Flechas: (i) y (ii) equivalen por complementos; (ii) implica (iii) porque la preimagen de la clausura de f de A es un cerrado que contiene a A; (iii) implica (ii) tomando A igual a la preimagen de un cerrado; (i) y (iv) equivalen tomando U igual a la preimagen de V.">
+<defs><marker id="top04-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="40.0" y="40.0" width="240.0" height="72.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="160.0" y="70.0" class="t t-b" text-anchor="middle">(i) preimagen de abierto</text>
+<text x="160.0" y="92.0" class="t t-s" text-anchor="middle">es abierta</text>
+<rect x="480.0" y="40.0" width="240.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="600.0" y="70.0" class="t t-b" text-anchor="middle">(ii) preimagen de cerrado</text>
+<text x="600.0" y="92.0" class="t t-s" text-anchor="middle">es cerrada</text>
+<rect x="480.0" y="220.0" width="240.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="600.0" y="250.0" class="t t-b" text-anchor="middle">(iii) f(cl A) ⊆ cl f(A)</text>
+<text x="600.0" y="272.0" class="t t-s" text-anchor="middle">para todo A ⊆ X</text>
+<rect x="40.0" y="220.0" width="240.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="160.0" y="250.0" class="t t-s t-b" text-anchor="middle">(iv) en cada x: para cada vecindad V</text>
+<text x="160.0" y="272.0" class="t t-s" text-anchor="middle">de f(x) hay U de x con f(U) ⊆ V</text>
+<path d="M282.0 64.0 L476.0 64.0" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#top04-acc)"/>
+<text x="380.0" y="56.0" class="t t-s" text-anchor="middle">complementos</text>
+<path d="M476.0 88.0 L282.0 88.0" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#top04-acc)"/>
+<path d="M600.0 114.0 L600.0 216.0" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#top04-acc)"/>
+<text x="590.0" y="160.0" class="t t-s" text-anchor="end">f⁻¹(cl f(A))</text>
+<text x="590.0" y="176.0" class="t t-s" text-anchor="end">es cerrado y</text>
+<text x="590.0" y="192.0" class="t t-s" text-anchor="end">contiene a A</text>
+<path d="M480.0 232.0 L284.0 120.0" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#top04-acc)"/>
+<text x="330.0" y="198.0" class="t t-s" text-anchor="middle">con A = f⁻¹(F),</text>
+<text x="330.0" y="214.0" class="t t-s" text-anchor="middle">F cerrado</text>
+<path d="M150.0 114.0 L150.0 216.0" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#top04-acc)"/>
+<path d="M170.0 216.0 L170.0 114.0" class="ln" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#top04-acc)"/>
+<text x="40.0" y="170.0" class="t t-s" text-anchor="start">U = f⁻¹(V)</text>
+<text x="380.0" y="330.0" class="t t-s t-m" text-anchor="middle">las cuatro dicen lo mismo; en un espacio métrico, (iv) es la definición con ε y δ</text>
+</svg></div><figcaption><b>Las cuatro caras de la continuidad y cómo se pasa de una a otra.</b> Cada flecha dice qué se usa: complementos entre (i) y (ii), un cerrado que contiene a <span class="math">A</span> de (ii) a (iii), <span class="math">A=f^{-1}(F)</span> de vuelta, y <span class="math">U=f^{-1}(V)</span> entre (i) y (iv).</figcaption></figure><div class="enunciado enunciado-corolario" id="top04-composicion"><p class="enunciado-t"><b>Corolario 4.33</b> <span class="nombre">(composición)</span></p><p>Si <span class="math">f:X\to Y</span> y <span class="math">g:Y\to Z</span> son continuas, <span class="math">g\circ f</span> es continua; y la restricción de una continua a un subespacio, con la topología relativa, es continua.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-composicion">Corolario 4.33</a></summary><p><span class="math">(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))</span> es abierto si <span class="math">W</span> lo es. Para <span class="math">Y'\subseteq X</span>, <span class="math">(f|_{Y'})^{-1}(V)=f^{-1}(V)\cap Y'</span>, abierto en <span class="math">Y'</span> por <a class="ref" href="#eq:top04-relativa">(4.4)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La continuidad depende de las dos topologías: con dominio discreto o codominio indiscreto toda función es continua. La identidad de <span class="math">(\mathbb R,\mathcal T_2)</span> en <span class="math">(\mathbb R,\mathcal T_1)</span> es continua si y solo si <span class="math">\mathcal T_2</span> es más fina que <span class="math">\mathcal T_1</span>: así, <span class="math">\mathrm{id}:\mathbb R_\ell\to\mathbb R</span> es continua y <span class="math">\mathrm{id}:\mathbb R\to\mathbb R_\ell</span> no lo es, porque la preimagen de <span class="math">[0,1)</span> es <span class="math">[0,1)</span>.</p></div><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Continuidad según la topología: elige una función de la recta en sí misma y la topología del dominio y del codominio (usual, discreta, cofinita o Sorgenfrey), y la página busca un abierto cuya preimagen no sea abierta</h3></div><p class="hint">Elige <span class="math">f</span> (identidad, <span class="math">-x</span>, <span class="math">x^2</span>, un escalón o una constante) y las dos topologías. La página prueba abiertos <span class="math">U</span> del codominio, dibuja <span class="math">U</span> en el eje vertical y <span class="math">f^{-1}(U)</span> en el horizontal, y se detiene en el primero con preimagen no abierta; si no hay, explica por qué <span class="math">f</span> es continua. Prueba el escalón de <span class="math">\mathbb R_\ell</span> en la usual.</p><style>
+[id="04-lab-4"] canvas{max-width:560px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Función f
+    <select id="t4d-f">
+      <option value="id" selected>f(x) = x</option>
+      <option value="neg">f(x) = −x</option>
+      <option value="sq">f(x) = x²</option>
+      <option value="step">escalón: 0 si x &lt; 0, 1 si x ≥ 0</option>
+      <option value="const">f(x) = 1 (constante)</option>
+    </select></label>
+  <label>Topología del dominio
+    <select id="t4d-dom">
+      <option value="usual">usual</option>
+      <option value="disc">discreta</option>
+      <option value="cof">cofinita</option>
+      <option value="sorg" selected>Sorgenfrey</option>
+    </select></label>
+  <label>Topología del codominio
+    <select id="t4d-cod">
+      <option value="usual" selected>usual</option>
+      <option value="disc">discreta</option>
+      <option value="cof">cofinita</option>
+      <option value="sorg">Sorgenfrey</option>
+    </select></label>
+  <label>Abierto de prueba U
+    <select id="t4d-u"></select></label>
+</div>
+<div class="btns"><button type="button" id="t4d-buscar" class="primary">Buscar un contraejemplo</button></div>
+<canvas id="t4d-cv" role="img" aria-label="La gráfica de la función elegida. Sobre el eje vertical, en azul, el abierto de prueba U del codominio; sobre el eje horizontal, su preimagen f a la menos uno de U, en verde si es abierta en el dominio y en naranja si no lo es. Los extremos rellenos pertenecen al conjunto y los vacíos no."></canvas>
+<p class="hint">Elige la función y las dos topologías. La página prueba varios abiertos del codominio y muestra el primero cuya preimagen no es abierta; también puedes elegir U a mano.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>U, abierto en el codominio</span><span><i style="background:var(--good)"></i>preimagen abierta</span><span><i style="background:var(--warm)"></i>preimagen no abierta</span></div>
+<div class="readout texto" id="t4d-out" aria-live="polite"></div></div><div class="enunciado enunciado-definicion" id="top04-homeo"><p class="enunciado-t"><b>Definición 4.34</b> <span class="nombre">(función abierta y homeomorfismo)</span></p><p>Una función es <b>abierta</b> (<i>open map</i>) si lleva abiertos en abiertos, y <b>cerrada</b> (<i>closed map</i>) si lleva cerrados en cerrados. Un <b>homeomorfismo</b> (<i>homeomorphism</i>) es una biyección continua con inversa continua. Si existe uno, <span class="math">X</span> e <span class="math">Y</span> son <b>homeomorfos</b> (<i>homeomorphic</i>), y se escribe <span class="math">X\cong Y</span>.</p></div><div class="prose"><p>Un homeomorfismo lleva abiertos en abiertos, <span class="math">U\mapsto f(U)</span>: dos espacios homeomorfos son el mismo con los puntos renombrados. Lo que se define con abiertos (compacto, conexo, metrizable) se conserva: es una <b>propiedad topológica</b> (<i>topological property</i>).</p></div><div class="enunciado enunciado-proposicion" id="top04-homeo-abierta"><p class="enunciado-t"><b>Proposición 4.35</b> <span class="nombre">(biyección continua y abierta)</span></p><p>Para una biyección continua <span class="math">f:X\to Y</span> son equivalentes: <span class="math">f</span> es homeomorfismo; <span class="math">f</span> es abierta; <span class="math">f</span> es cerrada.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top04-homeo-abierta">Proposición 4.35</a></summary><p>Sea <span class="math">g=f^{-1}</span>. Para todo <span class="math">U\subseteq X</span>, como <span class="math">f</span> es biyectiva, <span class="math">g^{-1}(U)=f(U)</span>. Entonces <span class="math">g</span> es continua si y solo si <span class="math">f(U)</span> es abierto para todo abierto <span class="math">U</span>, es decir, si <span class="math">f</span> es abierta. Con cerrados es igual, usando la <a class="ref" href="#top04-continuidad-equiv">Teorema 4.32</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La identidad de <span class="math">\mathbb R</span> discreta en <span class="math">\mathbb R</span> usual es una biyección continua que no es homeomorfismo; el <a href="08-compacidad.html">cap. 8</a> da un ejemplo más fino y la condición que lo evita.</p></div><div class="enunciado enunciado-ejemplo" id="top04-ej-homeos"><p class="enunciado-t"><b>Ejemplo 4.36</b> <span class="nombre">(espacios que son el mismo)</span></p><p>(a) <span class="math">(-1,1)\cong\mathbb R</span> por <span class="math">f(x)=x/(1-|x|)</span>, con inversa continua <span class="math">g(y)=y/(1+|y|)</span>. Ser acotado no es una propiedad topológica. (b) La taza y la rosquilla: el laboratorio de abajo deforma una en la otra. (c) En cambio, <span class="math">\mathbb R_\ell\not\cong\mathbb R</span>: <span class="math">[0,1)</span> es abierto y cerrado en <span class="math">\mathbb R_\ell</span>, y en <span class="math">\mathbb R</span> solo lo son <span class="math">\varnothing</span> y <span class="math">\mathbb R</span>.</p></div><div class="enunciado enunciado-observacion" id="top04-zoo-circulo"><p class="enunciado-t"><b>Observación 4.37</b> <span class="nombre">(Zoológico de espacios (entra en el cap. 4): el círculo S¹)</span></p><p>El círculo <span class="math">S^1=\{(x,y):\ x^2+y^2=1\}</span>, con la topología relativa del plano, no es homeomorfo al segmento <span class="math">[0,1]</span>. Si <span class="math">f:[0,1]\to S^1</span> fuera un homeomorfismo, restringido a <span class="math">[0,1]\setminus\{1/2\}</span> lo seguiría siendo sobre <span class="math">S^1\setminus\{f(1/2)\}</span>. Pero el primero se parte en los abiertos disjuntos <span class="math">[0,1/2)</span> y <span class="math">(1/2,1]</span>, y el segundo es un arco, imagen continua de un intervalo, que no se parte: la conexidad, demostrada en el <a href="07-conexidad.html">cap. 7</a>. Vuelve allí (sin un punto queda una componente), en el <a href="08-compacidad.html">cap. 8</a> (una biyección continua desde <span class="math">[0,2\pi)</span> que no es homeomorfismo) y en el <a href="09-grupos-topologicos.html">cap. 9</a> (las rotaciones, <span class="math">\mathbb R/\mathbb Z</span>).</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La taza y la rosquilla: deforma una en la otra paso a paso, y prueba que el círculo no se deforma en un segmento sin romperlo</h3></div><p class="hint">Mueve <span class="math">t</span>: la taza se encoge hacia el asa hasta ser la rosquilla, y la lectura cuenta pedazos y agujeros, que no cambian. Con el círculo, aplastar pega puntos y abrir los separa. Marca «quitar un punto»: el círculo queda de una pieza y el segmento se parte en dos.</p><style>
+[id="04-lab-2"] canvas{max-width:560px;margin:0 auto}
+[id="04-lab-2"] .t4b-chk{display:flex;gap:8px;align-items:center}
+</style>
+<div class="opciones">
+  <label>Deformación
+    <select id="t4b-modo">
+      <option value="taza" selected>La taza se vuelve rosquilla</option>
+      <option value="aplastar">El círculo se aplasta sobre un segmento</option>
+      <option value="cortar">El círculo se corta y se estira</option>
+    </select></label>
+  <label class="t4b-chk"><span><input type="checkbox" id="t4b-quitar"> quitar un punto</span></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Paso de la deformación t = <output id="t4b-t-o"></output>
+    <input id="t4b-t" type="range" min="0" max="100" step="1" value="0"></label>
+  <label class="ctl">Dónde se quita el punto s = <output id="t4b-s-o"></output>
+    <input id="t4b-s" type="range" min="0" max="100" step="1" value="50"></label>
+</div>
+<div class="btns"><button type="button" id="t4b-anim" class="primary">Animar</button></div>
+<canvas id="t4b-cv" role="img" aria-label="Una figura plana que se deforma con el parámetro t. En el modo taza, la silueta de una taza con su asa se transforma en una rosquilla sin romperse ni pegarse: el agujero del asa se vuelve el agujero de la rosquilla. En los modos del círculo, la circunferencia se aplasta hasta un segmento recorrido dos veces, o se abre en un punto y se estira hasta un segmento. Si se quita un punto, la figura muestra cuántos pedazos quedan."></canvas>
+<p class="hint">Mueve t o pulsa «Animar». Marca «quitar un punto» y mueve s para ver cuántos pedazos quedan: es la prueba de que el círculo y el segmento no son el mismo espacio.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la figura</span><span><i style="background:var(--warm)"></i>dónde algo se rompe o se pega</span><span><i style="background:var(--good)"></i>los pedazos que quedan</span></div>
+<div class="readout texto" id="t4b-out" aria-live="polite"></div></div><div class="prose"><p>En un espacio finito, un homeomorfismo es una permutación de los puntos que lleva una topología en otra, y se puede contar con un programa.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Contar las topologías sobre un conjunto de 3 puntos</h3></div><p>Vas a revisar las <span class="math">2^8=256</span> familias de subconjuntos de <span class="math">\{0,1,2\}</span>, quedarte con las topologías y agruparlas por homeomorfismo. Trabaja en la carpeta <code>topologia</code> del <a href="01-espacios-metricos.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\topologia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/topologia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>topologias_3.py</code> y ejecútalo con <code>python topologias_3.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Todas las topologías sobre X = {0, 1, 2}: se revisan las 256 familias de subconjuntos.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python topologias_3.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import combinations, permutations</span>
+<span class="ln"></span>
+<span class="ln">X = frozenset({0, 1, 2})</span>
+<span class="ln">subconjuntos = [frozenset(c) for r in range(len(X) + 1) for c in combinations(sorted(X), r)]  # los 8 subconjuntos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_topologia(familia):</span>
+<span class="ln">    """Vacío y X adentro, cerrada por uniones y por intersecciones (en un conjunto finito, de a dos basta)."""</span>
+<span class="ln">    if frozenset() not in familia or X not in familia:</span>
+<span class="ln">        return False</span>
+<span class="ln">    return all(A | B in familia and A &amp; B in familia for A in familia for B in familia)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def nombre(A):</span>
+<span class="ln">    return "{" + ",".join(str(x) for x in sorted(A)) + "}" if A else "{}"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">topologias = []</span>
+<span class="ln">for mascara in range(2 ** len(subconjuntos)):  # 256 familias</span>
+<span class="ln">    familia = frozenset(S for i, S in enumerate(subconjuntos) if mascara &gt;&gt; i &amp; 1)</span>
+<span class="ln">    if es_topologia(familia):</span>
+<span class="ln">        topologias.append(familia)</span>
+<span class="ln"></span>
+<span class="ln">print(f"Familias revisadas: {2 ** len(subconjuntos)}")</span>
+<span class="ln">print(f"Topologías: {len(topologias)}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def renombrar(familia, p):</span>
+<span class="ln">    """Aplica la biyección p (un diccionario: p[x] es la imagen de x) a cada abierto."""</span>
+<span class="ln">    return frozenset(frozenset(p[x] for x in A) for A in familia)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">biyecciones = [dict(zip(sorted(X), imagen)) for imagen in permutations(sorted(X))]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">clases = []  # cada clase: las topologías que se obtienen una de otra permutando los puntos</span>
+<span class="ln">for T in topologias:</span>
+<span class="ln">    if not any(T in clase for clase in clases):</span>
+<span class="ln">        clases.append({renombrar(T, p) for p in biyecciones})</span>
+<span class="ln"></span>
+<span class="ln">print(f"Hasta homeomorfismo: {len(clases)}\n")</span>
+<span class="ln">for k, clase in enumerate(sorted(clases, key=lambda c: (len(next(iter(c))), -len(c))), 1):</span>
+<span class="ln">    rep = min(clase, key=lambda T: sorted(sorted(A) for A in T))</span>
+<span class="ln">    abiertos = sorted(rep, key=lambda A: (len(A), sorted(A)))</span>
+<span class="ln">    copias = "1 copia" if len(clase) == 1 else f"{len(clase)} copias"</span>
+<span class="ln">    print(f"{k}. {len(rep)} abiertos, {copias}: " + ", ".join(nombre(A) for A in abiertos))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 50 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>En esta máquina, la salida fue:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Familias revisadas: 256</span>
+<span class="ln">Topologías: 29</span>
+<span class="ln">Hasta homeomorfismo: 9</span>
+<span class="ln"></span>
+<span class="ln">1. 2 abiertos, 1 copia: {}, {0,1,2}</span>
+<span class="ln">2. 3 abiertos, 3 copias: {}, {0}, {0,1,2}</span>
+<span class="ln">3. 3 abiertos, 3 copias: {}, {0,1}, {0,1,2}</span>
+<span class="ln">4. 4 abiertos, 6 copias: {}, {0}, {0,1}, {0,1,2}</span>
+<span class="ln">5. 4 abiertos, 3 copias: {}, {0}, {1,2}, {0,1,2}</span>
+<span class="ln">6. 5 abiertos, 3 copias: {}, {0}, {1}, {0,1}, {0,1,2}</span>
+<span class="ln">7. 5 abiertos, 3 copias: {}, {0}, {0,1}, {0,2}, {0,1,2}</span>
+<span class="ln">8. 6 abiertos, 6 copias: {}, {0}, {1}, {0,1}, {0,2}, {0,1,2}</span>
+<span class="ln">9. 8 abiertos, 1 copia: {}, {0}, {1}, {2}, {0,1}, {0,2}, {1,2}, {0,1,2}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia <code>X</code> por <code>frozenset({0, 1, 2, 3})</code> y vuelve a correrlo: el programa revisa <span class="math">2^{16}=65\,536</span> familias en menos de un segundo.</span></li></ol><p><b>Qué observar:</b> de 256 familias solo 29 son topologías, y quedan 9 hasta homeomorfismo: las copias suman <span class="math">1+3+3+6+3+3+3+6+1=29</span>. La indiscreta (clase 1) y la discreta (clase 9) tienen una sola copia, porque ninguna permutación las cambia. Con 4 puntos salen 355 topologías y 33 clases; no hay fórmula conocida para estas cuentas.</p></div><div class="ml"><b>En la práctica</b><p><b>Topologías en el software.</b> En el asistente de demostración Lean, mathlib define <code>TopologicalSpace</code> con los axiomas de este capítulo (<code>IsOpen</code>, <code>isOpen_univ</code>, <code>isOpen_inter</code>, <code>isOpen_sUnion</code>) y construye encima <code>closure</code>, <code>interior</code> y <code>Continuous</code>; un <code>MetricSpace</code> trae su topología. SageMath y Macaulay2 calculan cerrados de Zariski con bases de Gröbner. En el procesamiento de imágenes, la <b>recta de Khalimsky</b> (<i>Khalimsky line</i>) da a los píxeles una topología finita con curvas y fronteras. Y el análisis topológico de datos (bibliotecas como GUDHI, <i>Geometry Understanding in Higher Dimensions</i>, y Ripser) describe la forma de una nube de puntos con invariantes por homeomorfismo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="top04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuáles son topologías sobre <span class="math">X=\{a,b,c\}</span>? (a) <span class="math">\{\varnothing,\{a\},\{b\},X\}</span>; (b) <span class="math">\{\varnothing,\{a\},\{a,b\},X\}</span>; (c) <span class="math">\{\varnothing,\{a,b\},\{b,c\},X\}</span>; (d) <span class="math">\{\varnothing,\{b\},\{a,b\},\{b,c\},X\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Revisa las uniones y las intersecciones de cada par.</p></details><details class="solucion"><summary>Solución</summary><p>(a) No: falta <span class="math">\{a\}\cup\{b\}=\{a,b\}</span>. (b) Sí: es una cadena. (c) No: falta <span class="math">\{a,b\}\cap\{b,c\}=\{b\}</span>. (d) Sí: las uniones dan <span class="math">\{a,b\}</span>, <span class="math">\{b,c\}</span> o <span class="math">X</span>, y las intersecciones, <span class="math">\{b\}</span>.</p></details><div class="ejercicio" id="top04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula la clausura y el interior de <span class="math">\mathbb Z</span> y de <span class="math">[0,1]</span> en <span class="math">\mathbb R</span> con la cofinita y con <span class="math">\mathbb R_\ell</span>.</p></div><details class="pista"><summary>Pista</summary><p>En la cofinita, un conjunto infinito corta a todo abierto no vacío. En <span class="math">\mathbb R_\ell</span>, mira las vecindades <span class="math">[x,x+\varepsilon)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Cofinita: los dos son infinitos, así que su clausura es <span class="math">\mathbb R</span>, y su interior es <span class="math">\varnothing</span>. Sorgenfrey: los dos son cerrados (lo son en la usual, y <span class="math">\mathbb R_\ell</span> es más fina); el interior de <span class="math">\mathbb Z</span> es <span class="math">\varnothing</span> y el de <span class="math">[0,1]</span> es <span class="math">[0,1)</span>, porque todo <span class="math">[1,1+\varepsilon)</span> se sale.</p></details><div class="ejercicio" id="top04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">\mathbb S=\{0,1\}</span> el espacio de Sierpinski. Demuestra que una función <span class="math">f:X\to\mathbb S</span> es continua si y solo si <span class="math">f^{-1}(1)</span> es abierto en <span class="math">X</span>. Concluye que hay una biyección entre los abiertos de <span class="math">X</span> y las funciones continuas <span class="math">X\to\mathbb S</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los abiertos de <span class="math">\mathbb S</span> son tres; calcula sus preimágenes.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f^{-1}(\varnothing)</span> y <span class="math">f^{-1}(\{0,1\})</span> son <span class="math">\varnothing</span> y <span class="math">X</span>; queda <span class="math">f^{-1}(\{1\})</span>. La biyección lleva <span class="math">U</span> a la función que vale <span class="math">1</span> en <span class="math">U</span> y <span class="math">0</span> fuera, y <span class="math">f</span> a <span class="math">f^{-1}(1)</span>.</p></details><div class="ejercicio" id="top04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">Y\subseteq X</span> y <span class="math">A\subseteq Y</span>. Demuestra que la clausura de <span class="math">A</span> en el subespacio <span class="math">Y</span> es <span class="math">\overline A\cap Y</span>, donde <span class="math">\overline A</span> es la clausura en <span class="math">X</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa que los cerrados de <span class="math">Y</span> son los <span class="math">F\cap Y</span> con <span class="math">F</span> cerrado en <span class="math">X</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\overline A\cap Y</span> es cerrado en <span class="math">Y</span> y contiene a <span class="math">A</span>, así que contiene a la clausura relativa. Si <span class="math">F\cap Y</span> es un cerrado de <span class="math">Y</span> que contiene a <span class="math">A</span>, con <span class="math">F</span> cerrado en <span class="math">X</span>, entonces <span class="math">F\supseteq A</span>, luego <span class="math">F\supseteq\overline A</span> y <span class="math">F\cap Y\supseteq\overline A\cap Y</span>. Así <span class="math">\overline A\cap Y</span> está en todos los cerrados relativos que contienen a <span class="math">A</span>, y es la clausura relativa.</p></details><div class="ejercicio" id="top04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">X</span> un conjunto infinito con la cofinita. Demuestra que toda función inyectiva <span class="math">f:X\to X</span> es continua, y que una biyección de <span class="math">X</span> en sí mismo es siempre un homeomorfismo. ¿Es continua toda función <span class="math">f:\mathbb R\to\mathbb R</span> de la cofinita en la cofinita?</p></div><details class="pista"><summary>Pista</summary><p>Los cerrados propios son los finitos. ¿Cuántos puntos tiene la preimagen de un finito por una inyectiva?</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">f</span> es inyectiva y <span class="math">F</span> es finito, <span class="math">f^{-1}(F)</span> es finito, luego cerrado, y <span class="math">f^{-1}(X)=X</span>. Si <span class="math">f</span> es biyectiva, su inversa también es inyectiva y continua. No toda función es continua: el escalón tiene <span class="math">f^{-1}(\{0\})=(-\infty,0)</span>, que no es cerrado.</p></details><div class="ejercicio" id="top04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra con los axiomas de Kuratowski que el operador <span class="math">c</span> sobre <span class="math">\mathbb R</span> definido por <span class="math">c(A)=A</span> si <span class="math">A</span> es finito y <span class="math">c(A)=\mathbb R</span> si <span class="math">A</span> es infinito es un operador de clausura, e identifica la topología <span class="math">\mathcal T_c</span> que define.</p></div><details class="pista"><summary>Pista</summary><p>Revisa (K4) en los casos: los dos finitos, alguno infinito.</p></details><details class="solucion"><summary>Solución</summary><p>(K1) <span class="math">\varnothing</span> es finito: <span class="math">c(\varnothing)=\varnothing</span>. (K2) <span class="math">A\subseteq A</span> y <span class="math">A\subseteq\mathbb R</span>. (K3) Si <span class="math">A</span> es finito, <span class="math">c(c(A))=c(A)</span>; si es infinito, <span class="math">c(\mathbb R)=\mathbb R</span>. (K4) Si <span class="math">A</span> y <span class="math">B</span> son finitos, <span class="math">A\cup B</span> es finito y <span class="math">c(A\cup B)=A\cup B=c(A)\cup c(B)</span>; si alguno es infinito, <span class="math">A\cup B</span> también, y los dos lados valen <span class="math">\mathbb R</span>. Los conjuntos con <span class="math">c(A)=A</span> son los finitos y <span class="math">\mathbb R</span>: <span class="math">\mathcal T_c</span> es la cofinita.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a prueba con topologías finitas</h3></div><div class="code-copia"><pre><code>Dame una familia de subconjuntos de un conjunto de 3 o 4 puntos. Yo diré si es una topología; si no lo es, pídeme la unión o la intersección que falta; si lo es, pídeme la clausura y el interior de un subconjunto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de continuidad</h3></div><div class="code-copia"><pre><code>Te paso una demostración de que una función entre espacios topológicos es continua o no. Revisa que use preimágenes de abiertos con las topologías correctas y que no confunda imagen con preimagen. Señala el primer error sin darme la demostración correcta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una topología es una familia de abiertos con <span class="math">\varnothing</span> y <span class="math">X</span>, estable por uniones cualesquiera y por intersecciones finitas. Con ella se definen clausura, interior y frontera, y la clausura basta para recuperarla (Kuratowski). La cofinita, la de Sorgenfrey, la de Zariski y el espacio de Sierpinski no vienen de ninguna distancia. Dos espacios son el mismo cuando un homeomorfismo los identifica. <b>La continuidad solo necesita saber qué conjuntos son abiertos: la preimagen de un abierto es abierta.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué los axiomas piden intersecciones finitas y no arbitrarias?</summary><p>Porque la intersección de los abiertos <span class="math">(-1/n,1/n)</span> es <span class="math">\{0\}</span>, que no es abierto en ℝ: con intersecciones arbitrarias todo punto sería abierto.</p></details><details><summary>¿Qué topología da la métrica discreta?</summary><p>La discreta: cada punto es la bola de radio 1/2 a su alrededor.</p></details><details><summary>¿Cuál es la clausura de <span class="math">(0,1)</span> en la recta de Sorgenfrey?</summary><p><span class="math">[0,1)</span>: toda vecindad <span class="math">[0,\varepsilon)</span> corta al intervalo, pero <span class="math">[1,1+\varepsilon)</span> no.</p></details><details><summary>¿Es <span class="math">[0,1/2)</span> abierto en <span class="math">[0,1)</span>?</summary><p>Sí, en la topología relativa: es <span class="math">(-1,1/2)\cap[0,1)</span>.</p></details><details><summary>¿Por qué <span class="math">\mathbb R_\ell</span> no es homeomorfa a ℝ?</summary><p>Porque tiene un conjunto abierto y cerrado distinto de ∅ y de ℝ, como <span class="math">[0,1)</span>, y ℝ no.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el problema de los 14 conjuntos de Kuratowski: cuántos conjuntos distintos se obtienen de uno aplicando clausura y complemento?<small>Pista: busca «Kuratowski closure-complement problem».</small></li><li>¿Por qué no se conoce una fórmula para el número de topologías sobre <span class="math">n</span> puntos, y hasta qué <span class="math">n</span> se ha calculado?<small>Pista: busca la sucesión A000798 en la OEIS (<i>On-Line Encyclopedia of Integer Sequences</i>, enciclopedia en línea de sucesiones de enteros).</small></li><li>¿Por qué en geometría algebraica se usa la topología de Zariski aunque no sea Hausdorff, y qué es el espectro de un anillo?<small>Pista: busca «Zariski topology spectrum of a ring».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Topological_space" target="_blank" rel="noopener">Topological space <small>las definiciones equivalentes de topología (abiertos, cerrados, vecindades, clausura) y sus ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Kuratowski_closure_axioms" target="_blank" rel="noopener">Kuratowski closure axioms <small>los axiomas de la clausura y la equivalencia con los abiertos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Lower_limit_topology" target="_blank" rel="noopener">Lower limit topology <small>la recta de Sorgenfrey y sus propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Zariski_topology" target="_blank" rel="noopener">Zariski topology <small>la topología de los ceros de polinomios, en inglés</small></a><a class="vid" href="https://oeis.org/A000798" target="_blank" rel="noopener">OEIS A000798 <small>el número de topologías sobre n puntos: 1, 1, 4, 29, 355, …, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Defs/Basic.html" target="_blank" rel="noopener">mathlib: Topology.Defs.Basic <small>la definición de <code>TopologicalSpace</code>, <code>IsOpen</code> y <code>closure</code> en el asistente de demostración Lean, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const P=['a','b','c','d'],FULL=15;
+  const nom=m=>{if(!m)return '∅';if(m===FULL)return 'X';return '{'+P.filter((_,i)=>m>>i&1).join(', ')+'}';};
+  const bits=m=>P.reduce((s,_,i)=>s+(m>>i&1),0);
+  const S=a=>a.reduce((m,c)=>m|1<<P.indexOf(c),0);
+  const PRE={
+    curso:[0,S(['a']),S(['a','b']),S(['c']),S(['a','c']),S(['a','b','c']),FULL],
+    discreta:[...Array(16).keys()],indiscreta:[0,FULL],
+    cadena:[0,S(['a']),S(['a','b']),S(['a','b','c']),FULL],
+    falla:[0,S(['a']),S(['b']),FULL],vacia:[]};
+  let T=new Set(PRE.curso),pos=[];
+  // posiciones: filas por tamaño
+  const filas=[[],[],[],[],[]];for(let m=0;m<16;m++)filas[bits(m)].push(m);
+  function faltan(){
+    const f=[];if(!T.has(0))f.push({m:0,por:'∅ debe ser abierto'});if(!T.has(FULL))f.push({m:FULL,por:'X debe ser abierto'});
+    const L=[...T];
+    for(const A of L)for(const B of L){if(A>=B)continue;
+      if(!T.has(A|B)&&!f.some(q=>q.m===(A|B)))f.push({m:A|B,por:nom(A)+' ∪ '+nom(B)+' = '+nom(A|B)+' no está'});
+      if(!T.has(A&B)&&!f.some(q=>q.m===(A&B)))f.push({m:A&B,por:nom(A)+' ∩ '+nom(B)+' = '+nom(A&B)+' no está'});}
+    return f;}
+  const Aset=()=>P.reduce((m,c,i)=>m|($('#t4a-'+c).checked?1<<i:0),0);
+  const cerrado=m=>T.has(FULL^m);
+  const clausura=A=>{let c=FULL;for(const U of T){const F=FULL^U;if((A&F)===A)c&=F;}return c;};
+  const interior=A=>{let u=0;for(const U of T)if((U&A)===U)u|=U;return u;};
+  const dibujar=canvasWidget($('#t4a-cv'),w=>w<520?0.95:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const r=Math.max(15,Math.min(26,w/26)),A=Aset(),F=faltan(),es=!F.length;
+    pos=[];
+    filas.forEach((fila,k)=>{const y=h-r-6-k*(h-2*r-12)/4;fila.forEach((m,i)=>{const x=w*(i+1)/(fila.length+1);pos[m]=[x,y];});});
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1;
+    for(let m=0;m<16;m++)for(let i=0;i<4;i++)if(!(m>>i&1)){const n=m|1<<i;ctx.beginPath();ctx.moveTo(pos[m][0],pos[m][1]);ctx.lineTo(pos[n][0],pos[n][1]);ctx.stroke();}
+    const ac=hexRgb(tok('--accent'));
+    const cl=es?clausura(A):-1,it=es?interior(A):-1;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let m=0;m<16;m++){const [x,y]=pos[m];
+      ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=T.has(m)?'rgba('+ac.join(',')+',0.85)':tok('--card');ctx.fill();
+      ctx.lineWidth=cerrado(m)?3:1.2;ctx.strokeStyle=F.some(q=>q.m===m)?tok('--warm'):cerrado(m)?tok('--good'):tok('--muted');
+      if(F.some(q=>q.m===m))ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+      if(m===cl){ctx.beginPath();ctx.arc(x,y,r+6,0,7);ctx.lineWidth=3.5;ctx.strokeStyle=tok('--good');ctx.stroke();}
+      if(m===it){ctx.beginPath();ctx.arc(x,y,r+(m===cl?11:6),0,7);ctx.lineWidth=3.5;ctx.strokeStyle=tok('--accent');ctx.stroke();}
+      if(m===A){ctx.beginPath();ctx.arc(x,y,r+2,0,7);ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();}
+      ctx.fillStyle=T.has(m)?'#fff':tok('--ink');
+      const t=m===0?'∅':m===FULL?'X':P.filter((_,i)=>m>>i&1).join('');
+      ctx.font=(t.length>2?'600 11px ':'600 13px ')+tok('--f-mono');ctx.fillText(t,x,y);}
+  });
+  function leer(){
+    const F=faltan(),A=Aset();
+    let o='<span>Abiertos marcados ('+T.size+'): '+[...T].sort((x,y)=>bits(x)-bits(y)||x-y).map(nom).join(', ')+'</span>';
+    if(F.length){
+      o+='<span class="warn">No es una topología: '+F.slice(0,3).map(q=>q.por).join('; ')+(F.length>3?'; y '+(F.length-3)+' más':'')+'.</span>';
+      o+='<span>La clausura y el interior solo tienen sentido cuando la familia es una topología: completa la familia o toca los nodos punteados.</span>';
+    }else{
+      const cl=clausura(A),it=interior(A),fr=cl&~it;
+      o+='<span class="ok">Es una topología: contiene ∅ y X y es cerrada por uniones e intersecciones.</span>';
+      o+='<span>Cerrados (complementos de los abiertos): '+[...T].map(U=>FULL^U).sort((x,y)=>bits(x)-bits(y)||x-y).map(nom).join(', ')+'</span>';
+      o+='<span class="big">A = '+nom(A)+': clausura '+nom(cl)+', interior '+nom(it)+', frontera '+nom(fr)+'.</span>';
+      o+='<span>La clausura es el menor cerrado que contiene a A; el interior, el mayor abierto contenido en A. '+(T.has(A)&&cerrado(A)?'A es abierto y cerrado a la vez.':T.has(A)?'A es abierto.':cerrado(A)?'A es cerrado.':'A no es abierto ni cerrado.')+'</span>';
+      if(T.size===16)o+='<span>En la discreta todo conjunto es su propia clausura y su propio interior: la frontera siempre es vacía.</span>';
+      if(T.size===2)o+='<span>En la indiscreta la clausura de cualquier A no vacío es X: un solo punto «está cerca» de todos.</span>';
+    }
+    $('#t4a-out').innerHTML=o;dibujar();
+  }
+  $('#t4a-cv').addEventListener('click',ev=>{const b=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;
+    let best=-1,bd=1e9;pos.forEach((p,m)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=m;}});
+    if(best>=0&&bd<34){T.has(best)?T.delete(best):T.add(best);leer();}});
+  $('#t4a-pre').addEventListener('change',e=>{T=new Set(PRE[e.target.value]);leer();});
+  P.forEach(c=>$('#t4a-'+c).addEventListener('change',leer));
+  $('#t4a-arreglar').addEventListener('click',()=>{let F;let g=0;while((F=faltan()).length&&g++<50)F.forEach(q=>T.add(q.m));leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>{const r=Math.round(v*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  // U como lista de piezas [a, b, a incluido, b incluido]
+  const US={co:[[0,1,1,0]],oo:[[0,1,0,0]],cc:[[0,1,1,1]],oc:[[0,1,0,1]],pt:[[0,0,1,1]],un:[[-0.5,0,0,0],[0.5,1,1,0]]};
+  const NOM={co:'[0, 1)',oo:'(0, 1)',cc:'[0, 1]',oc:'(0, 1]',pt:'{0}',un:'(−0,5; 0) ∪ [0,5; 1)'};
+  const dentro=(x,P)=>P.some(([a,b,ia,ib])=>(x>a||(ia&&x===a))&&(x<b||(ib&&x===b)));
+  const x=()=>+$('#t4c-x').value/100,d=()=>+$('#t4c-d').value/100,sub=()=>$('#t4c-sub').value,U=()=>US[$('#t4c-u').value];
+  // básico alrededor de x: usual (x−δ, x+δ), Sorgenfrey [x, x+δ)
+  const basico=(xx,dd)=>sub()==='usual'?[xx-dd,xx+dd,0,0]:[xx,xx+dd,1,0];
+  function cabe(B,P){ // ¿B ⊆ U?  (B es un intervalo; U unión de piezas)
+    return P.some(([a,b,ia,ib])=>(B[0]>a||(B[0]===a&&(ia||!B[2])))&&(B[1]<b||(B[1]===b&&(ib||!B[3]))));}
+  function hayBasico(xx,P){ // existe δ>0 con el básico dentro de U
+    for(const dd of [0.3,0.1,0.03,0.01,0.001])if(cabe(basico(xx,dd),P))return dd;return 0;}
+  function abierto(P){ // revisa los puntos críticos: extremos y puntos interiores
+    const cand=[];P.forEach(([a,b])=>{cand.push(a,b,(a+b)/2);});
+    for(const c of cand)if(dentro(c,P)&&!hayBasico(c,P))return c;return null;}
+  const dibujar=canvasWidget($('#t4c-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const L=-0.6,R=1.6,pad=20,X=v=>pad+(Math.max(L-0.05,Math.min(R+0.05,v))-L)/(R-L)*(w-2*pad);
+    const xx=x(),dd=d(),B=basico(xx,dd),P=U(),ok=dentro(xx,P)&&cabe(B,P);
+    const filas=[h*0.13,h*0.27,h*0.43,h*0.6,h*0.8];
+    ctx.font='11px '+tok('--f-mono');
+    const eje=y=>{ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();};
+    const extremo=(v,y,inc,col)=>{if(v<L-0.04||v>R+0.04)return;ctx.beginPath();ctx.arc(X(v),y,5,0,7);ctx.fillStyle=inc?col:tok('--card');ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle=col;ctx.stroke();};
+    const barra=(a,b,ia,ib,y,col,g)=>{ctx.strokeStyle=col;ctx.lineWidth=g||5;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(X(a),y);ctx.lineTo(X(b),y);ctx.stroke();
+      if(a===b){extremo(a,y,1,col);return;}extremo(a,y,ia,col);extremo(b,y,ib,col);};
+    const rot=(t,y)=>{ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(t,pad,y-8);};
+    filas.forEach(eje);
+    // subbase
+    const s1=sub()==='usual'?[B[0],R+1,0,0]:[B[0],R+1,1,0],s2=[L-1,B[1],0,0];
+    barra(s1[0],s1[1],s1[2],0,filas[0],tok('--muted'),4);rot(sub()==='usual'?'(a, ∞) con a = x − δ':'[a, ∞) con a = x',filas[0]);
+    barra(s2[0],s2[1],0,0,filas[1],tok('--muted'),4);rot('(−∞, b) con b = x + δ',filas[1]);
+    barra(B[0],B[1],B[2],B[3],filas[2],tok('--accent'),6);rot('intersección: un básico',filas[2]);
+    P.forEach(([a,b,ia,ib])=>barra(a,b,ia,ib,filas[3],tok('--ink'),5));rot('U = '+NOM[$('#t4c-u').value],filas[3]);
+    if($('#t4c-union').checked){ // U como unión de básicos: varios básicos dentro de U
+      P.forEach(([a,b,ia,ib])=>{for(let k=0;k<=10;k++){const c=a+(b-a)*k/10;if(!dentro(c,P))continue;const dd2=hayBasico(c,P);if(!dd2)continue;const Bk=basico(c,Math.min(dd2,0.12));
+        ctx.globalAlpha=0.55;barra(Bk[0],Bk[1],Bk[2],Bk[3],filas[3]+10+(k%3)*6,tok('--good'),3);ctx.globalAlpha=1;}});}
+    barra(B[0],B[1],B[2],B[3],filas[4],ok?tok('--good'):tok('--warm'),6);
+    P.forEach(([a,b])=>{[a,b].forEach(v=>{ctx.strokeStyle=tok('--muted');ctx.setLineDash([3,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(v),filas[3]);ctx.lineTo(X(v),filas[4]+8);ctx.stroke();ctx.setLineDash([]);});});
+    rot(ok?'el básico cabe en U':'el básico se sale de U',filas[4]);
+    // marcas y punto x
+    ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    [-0.5,0,0.5,1,1.5].forEach(v=>ctx.fillText(dec(v,1),X(v),filas[4]+12));
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(xx),filas[0]-14);ctx.lineTo(X(xx),filas[4]+8);ctx.stroke();
+    ctx.fillStyle=tok('--ink');ctx.textBaseline='bottom';ctx.font='600 12px '+tok('--f-body');ctx.fillText('x',X(xx),filas[0]-14);
+  });
+  function leer(){
+    const xx=x(),dd=d(),B=basico(xx,dd),P=U(),nU=NOM[$('#t4c-u').value],us=sub()==='usual';
+    $('#t4c-x-o').textContent=dec(xx,2);$('#t4c-d-o').textContent=dec(dd,2);
+    const nb=us?'('+dec(B[0],2)+'; '+dec(B[1],2)+')':'['+dec(B[0],2)+'; '+dec(B[1],2)+')';
+    let o='<span>Subbase: '+(us?'(a, ∞) ∩ (−∞, b) = (a, b): las intersecciones finitas son los intervalos abiertos, y sus uniones dan la topología usual.':'[a, ∞) ∩ (−∞, b) = [a, b): las intersecciones finitas son los intervalos [a, b), y sus uniones dan la recta de Sorgenfrey.')+'</span>';
+    o+='<span>Básico alrededor de x: '+nb+'.</span>';
+    if(!dentro(xx,P))o+='<span>x = '+dec(xx,2)+' no está en U: aquí no hay nada que revisar. Lleva x adentro de U.</span>';
+    else{const dd2=hayBasico(xx,P);
+      if(cabe(B,P))o+='<span class="ok">El básico cabe en U: en x = '+dec(xx,2)+', U se ve abierto.</span>';
+      else if(dd2)o+='<span>El básico se sale de U, pero achicando δ (por ejemplo a '+dec(dd2,3)+') cabe: lo que importa es que exista uno.</span>';
+      else o+='<span class="warn">Ningún básico cabe: '+(us?'todo (a, b) que contiene a x se sale de U por algún lado.':'todo [x, b) se sale de U por la derecha.')+'</span>';}
+    const f=abierto(P);
+    o+='<span class="big">'+(f===null?nU+' es abierto en la '+(us?'topología usual':'recta de Sorgenfrey')+': es unión de básicos.':nU+' no es abierto en la '+(us?'topología usual':'recta de Sorgenfrey')+': falla en x = '+dec(f,2)+'.')+'</span>';
+    if(!us&&$('#t4c-u').value==='co')o+='<span>[0, 1) es abierto en Sorgenfrey, y también cerrado: su complemento (−∞, 0) ∪ [1, ∞) es unión de intervalos [a, b).</span>';
+    $('#t4c-out').innerHTML=o;dibujar();
+  }
+  ['#t4c-x','#t4c-d'].forEach(id=>$(id).addEventListener('input',leer));
+  ['#t4c-sub','#t4c-u','#t4c-union'].forEach(id=>$(id).addEventListener('change',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  const I=Infinity;
+  const dec=v=>v===I?'∞':v===-I?'−∞':String(Math.round(v*1000)/1000).replace('.',',').replace('-','−');
+  const NOMT={usual:'usual',disc:'discreta',cof:'cofinita',sorg:'de Sorgenfrey'};
+  const F={id:x=>x,neg:x=>-x,sq:x=>x*x,step:x=>x<0?0:1,const:()=>1};
+  // conjuntos: listas de piezas [a, b, a incluido, b incluido]
+  const CAND={
+    usual:[['(0, 1)',[[0,1,0,0]]],['(1/2, 2)',[[0.5,2,0,0]]],['(−1, 0)',[[-1,0,0,0]]],['(1, 4)',[[1,4,0,0]]]],
+    sorg:[['[0, 1)',[[0,1,1,0]]],['[1, 4)',[[1,4,1,0]]],['[−1, 0)',[[-1,0,1,0]]],['(0, 1)',[[0,1,0,0]]]],
+    cof:[['ℝ ∖ {0}',[[-I,0,0,0],[0,I,0,0]]],['ℝ ∖ {1}',[[-I,1,0,0],[1,I,0,0]]],['ℝ ∖ {0, 1}',[[-I,0,0,0],[0,1,0,0],[1,I,0,0]]]],
+    disc:[['{0}',[[0,0,1,1]]],['{1}',[[1,1,1,1]]],['{−1}',[[-1,-1,1,1]]]]};
+  const contiene=(S,y)=>S.some(([a,b,ia,ib])=>(y>a||(ia&&y===a))&&(y<b||(ib&&y===b)));
+  function normal(S){
+    S=S.filter(([a,b,ia,ib])=>a<b||(a===b&&ia&&ib)).map(p=>p.slice()).sort((p,q)=>p[0]-q[0]||q[2]-p[2]);
+    const R=[];for(const p of S){const q=R[R.length-1];
+      if(q&&(p[0]<q[1]||(p[0]===q[1]&&(q[3]||p[2])))){if(p[1]>q[1]||(p[1]===q[1]&&p[3])){q[1]=p[1];q[3]=p[3]||(p[1]===q[1]&&q[3]);}}
+      else R.push(p);}
+    return R;}
+  function pre(f,S){
+    if(f==='id')return normal(S);
+    if(f==='neg')return normal(S.map(([a,b,ia,ib])=>[-b,-a,ib,ia]));
+    if(f==='const')return contiene(S,1)?[[-I,I,0,0]]:[];
+    if(f==='step'){const R=[];if(contiene(S,0))R.push([-I,0,0,0]);if(contiene(S,1))R.push([0,I,1,0]);return normal(R);}
+    const R=[];S.forEach(([a,b,ia,ib])=>{if(b<0||(b===0&&!ib))return;let a2=a,i2=ia;if(a<0){a2=0;i2=1;}
+      const sa=Math.sqrt(a2),sb=Math.sqrt(b);
+      if(a2===0&&i2)R.push([-sb,sb,ib,ib]);else{R.push([sa,sb,i2,ib]);R.push([-sb,-sa,ib,i2]);}});
+    return normal(R);}
+  function falla(S,t){ // devuelve null si S es abierto en la topología t, o el motivo
+    if(t==='disc'||!S.length)return null;
+    if(t==='cof'){const ok=S[0][0]===-I&&S[S.length-1][1]===I&&S.every((p,k)=>k===0||(S[k-1][1]===p[0]&&!S[k-1][3]&&!p[2]));
+      return ok?null:'su complemento es infinito, y en la cofinita los abiertos no vacíos tienen complemento finito';}
+    for(const [a,b,ia,ib] of S){
+      if(t==='usual'&&ia&&a>-I)return 'el punto '+dec(a)+' está en el conjunto y todo intervalo abierto que lo contiene se sale';
+      if(ib&&b<I)return 'el punto '+dec(b)+' está en el conjunto y '+(t==='usual'?'todo intervalo abierto':'todo [x, x + ε) con x = '+dec(b))+' que lo contiene se sale por la derecha';}
+    return null;}
+  const nom=S=>!S.length?'∅':S.map(([a,b,ia,ib])=>a===-I&&b===I?'ℝ':a===b?'{'+dec(a)+'}':(ia?'[':'(')+dec(a)+', '+dec(b)+(ib?']':')')).join(' ∪ ');
+  const st={f:'id',dom:'sorg',cod:'usual'};
+  function llenar(){const sel=$('#t4d-u');sel.innerHTML='';CAND[$('#t4d-cod').value].forEach(([n],k)=>{const o=document.createElement('option');o.value=k;o.textContent=n;sel.appendChild(o);});}
+  function buscar(){const f=$('#t4d-f').value,d=$('#t4d-dom').value,c=$('#t4d-cod').value;
+    const k=CAND[c].findIndex(([,S])=>falla(pre(f,S),d));$('#t4d-u').value=String(k<0?0:k);return k;}
+  function razon(f,d,c){
+    const fino={disc:3,sorg:2,usual:1,cof:0};
+    if(d==='disc')return 'en la discreta todo subconjunto es abierto, así que toda función con ese dominio es continua.';
+    if(f==='const')return 'la preimagen de cualquier conjunto es ∅ o ℝ, que son abiertos en toda topología.';
+    if(f==='step'&&d==='sorg')return 'las dos fibras, (−∞, 0) y [0, ∞), son abiertas en Sorgenfrey, y toda preimagen es una unión de fibras.';
+    if(f==='id')return 'la identidad es continua cuando la topología del dominio es más fina que la del codominio (o igual): todo abierto de llegada es abierto de salida.';
+    if(c==='cof')return 'los cerrados de la cofinita son ℝ y los finitos; la preimagen de un finito es un finito (o una unión de fibras cerradas), cerrado en el dominio.';
+    return 'f es continua con ε y δ, y la topología del dominio es '+(d==='sorg'?'más fina que la usual':'la usual')+': las preimágenes de intervalos abiertos son abiertas.';}
+  const dibujar=canvasWidget($('#t4d-cv'),w=>w<520?0.95:0.7,(ctx,w,h)=>{
+    const f=$('#t4d-f').value,d=$('#t4d-dom').value,c=$('#t4d-cod').value,S=CAND[c][+$('#t4d-u').value||0][1],P=pre(f,S),bad=falla(P,d);
+    const V=frame(ctx,w,h,{x0:-2.5,x1:2.5,y0:-1.6,y1:4.4,sx:1,sy:1,etiqueta:v=>String(v).replace('-','−')});
+    if(f==='step'){ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(V.X(-2.5),V.Y(0));ctx.lineTo(V.X(0),V.Y(0));ctx.moveTo(V.X(0),V.Y(1));ctx.lineTo(V.X(2.5),V.Y(1));ctx.stroke();
+      ctx.beginPath();ctx.arc(V.X(0),V.Y(0),5,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=tok('--ink');ctx.stroke();ctx.beginPath();ctx.arc(V.X(0),V.Y(1),5,0,7);ctx.fillStyle=tok('--ink');ctx.fill();}
+    else curve(ctx,V,F[f],tok('--ink'),2.5);
+    const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+    const pinta=(T,eje,col)=>{T.forEach(([a,b,ia,ib])=>{
+      const A=eje==='y'?[V.X(-2.5)+6,V.Y(cl(a,-1.6,4.4))]:[V.X(cl(a,-2.5,2.5)),V.Y(-1.6)-6],B=eje==='y'?[V.X(-2.5)+6,V.Y(cl(b,-1.6,4.4))]:[V.X(cl(b,-2.5,2.5)),V.Y(-1.6)-6];
+      ctx.strokeStyle=col;ctx.lineWidth=7;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();
+      [[a,ia,A],[b,ib,B]].forEach(([v,inc,Q])=>{if(!isFinite(v))return;ctx.beginPath();ctx.arc(Q[0],Q[1],5.5,0,7);ctx.fillStyle=inc?col:tok('--card');ctx.fill();ctx.lineWidth=2.4;ctx.strokeStyle=col;ctx.stroke();});});};
+    pinta(S,'y',tok('--accent'));pinta(P,'x',bad?tok('--warm'):tok('--good'));
+    ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--accent');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('U',V.X(-2.5)+14,V.p.t+2);
+    ctx.fillStyle=bad?tok('--warm'):tok('--good');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('f⁻¹(U)',V.X(2.5)-4,V.Y(-1.6)-14);
+  });
+  function leer(){
+    const f=$('#t4d-f').value,d=$('#t4d-dom').value,c=$('#t4d-cod').value,[nU,S]=CAND[c][+$('#t4d-u').value||0],P=pre(f,S),bad=falla(P,d);
+    const k=CAND[c].findIndex(([,T])=>falla(pre(f,T),d));
+    let o='<span>U = '+nU+' es abierto en la topología '+NOMT[c]+'. Su preimagen es f⁻¹(U) = '+nom(P)+'.</span>';
+    o+=bad?'<span class="warn">f⁻¹(U) no es abierta en la topología '+NOMT[d]+' del dominio: '+bad+'.</span>':'<span>f⁻¹(U) es abierta en la topología '+NOMT[d]+' del dominio.</span>';
+    if(k>=0)o+='<span class="big">f no es continua: basta un abierto, '+CAND[c][k][0]+', con preimagen no abierta.</span>';
+    else o+='<span class="big ok">f es continua de ℝ '+NOMT[d]+' en ℝ '+NOMT[c]+'.</span><span>Por qué, en general: '+razon(f,d,c)+'</span>';
+    $('#t4d-out').innerHTML=o;dibujar();
+  }
+  ['#t4d-f','#t4d-dom'].forEach(id=>$(id).addEventListener('change',()=>{buscar();leer();}));
+  $('#t4d-cod').addEventListener('change',()=>{llenar();buscar();leer();});
+  $('#t4d-u').addEventListener('change',leer);
+  $('#t4d-buscar').addEventListener('click',()=>{buscar();leer();});
+  llenar();buscar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const dec=(v,d)=>{const r=Math.round(v*Math.pow(10,d))/Math.pow(10,d);return (Object.is(r,-0)?0:r).toFixed(d).replace('.',',').replace('-','−');};
+  const t=()=>+$('#t4b-t').value/100,s=()=>+$('#t4b-s').value/100,modo=()=>$('#t4b-modo').value,quitar=()=>$('#t4b-quitar').checked;
+  // taza: unión de una caja redondeada que se encoge y un anillo que crece y se centra
+  function taza(x,y,tt){
+    const cx=0.55*(1-tt),ri=0.22+0.16*tt,ro=0.47+0.38*tt;
+    const ani=Math.max(Math.hypot(x-cx,y)-ro,ri-Math.hypot(x-cx,y));
+    const der=cx-ro+0.08,izq=der-(1.15*(1-tt)+0.08),hy=0.55*(1-tt)+0.12;
+    const bx=Math.max(izq-x,x-der),by=Math.abs(y+0.05*(1-tt))-hy;
+    const caja=tt>0.97?1:Math.max(bx,by);
+    return Math.min(ani,caja);}
+  let cuenta={piezas:1,agujeros:1};
+  function contar(f,N){ // componentes de la figura y del complemento en una malla
+    const G=[];for(let j=0;j<N;j++){G.push([]);for(let i=0;i<N;i++){const x=-1.3+2.6*i/(N-1),y=-1.3+2.6*j/(N-1);G[j].push(f(x,y)<0?1:0);}}
+    const vis=G.map(r=>r.map(()=>0));let comp=[0,0];
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){if(vis[j][i])continue;const v=G[j][i];comp[v]++;const st=[[i,j]];vis[j][i]=1;
+      while(st.length){const [a,b]=st.pop();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([da,db])=>{const p=a+da,q=b+db;if(p>=0&&q>=0&&p<N&&q<N&&!vis[q][p]&&G[q][p]===v){vis[q][p]=1;st.push([p,q]);}});}}
+    return {piezas:comp[1],agujeros:comp[0]-1};}
+  // curvas: punto de la curva para el parámetro u en [0,1]
+  function curva(u,tt,m){
+    if(m==='aplastar'){const a=2*Math.PI*u;return [0.85*Math.sin(a),-0.85*(1-tt)*Math.cos(a)];}
+    // cortar: arcos de circunferencia que se abren por abajo hasta quedar rectos
+    const th=2*Math.PI*(1-tt),len=2*Math.PI*0.85*(1-tt)+2.4*tt,top=0.85*(1-tt)+0.1*tt;
+    if(th<1e-3)return [len*(u-0.5),top];
+    const R=len/th,phi=(u-0.5)*th;return [R*Math.sin(phi),top-R+R*Math.cos(phi)];}
+  const dibujar=canvasWidget($('#t4b-cv'),w=>w<520?0.9:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const L=Math.min(w,h)/2.7,cx=w/2,cy=h/2,X=x=>cx+x*L,Y=y=>cy-y*L,m=modo(),tt=t();
+    const acc=tok('--accent'),ac=hexRgb(acc),warm=tok('--warm'),good=tok('--good');
+    if(m==='taza'){
+      const N=150,c=2.6*L/N,img=[];
+      ctx.fillStyle='rgba('+ac.join(',')+',0.75)';
+      for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=-1.3+2.6*(i+0.5)/N,y=1.3-2.6*(j+0.5)/N;let v=taza(x,y,tt);
+        if(v<0){const x0=Math.round(X(-1.3)+i*c),y0=Math.round(Y(1.3)+j*c);ctx.fillRect(x0,y0,Math.round(X(-1.3)+(i+1)*c)-x0,Math.round(Y(1.3)+(j+1)*c)-y0);}}
+      const cxa=0.55*(1-tt);ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('agujero',X(cxa),Y(0));
+      if(quitar()){ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-body');ctx.fillText('(quitar un punto no cambia nada en una figura con área)',cx,h-12);}
+      return;}
+    // curvas
+    const pts=[],M=400;for(let k=0;k<=M;k++){const u=k/M;pts.push(curva(u,tt,m));}
+    const us=s();
+    ctx.lineWidth=4;ctx.lineCap='round';
+    const tramo=(a,b,col)=>{ctx.strokeStyle=col;ctx.beginPath();for(let k=a;k<=b;k++){const p=pts[k];k===a?ctx.moveTo(X(p[0]),Y(p[1])):ctx.lineTo(X(p[0]),Y(p[1]));}ctx.stroke();};
+    if(quitar()){const kq=Math.round(us*M),g=6;
+      if(m==='cortar'&&tt>0){ // en el segmento: quitar un punto interior deja dos pedazos
+        if(kq>g)tramo(0,Math.max(0,kq-g),good);if(kq<M-g)tramo(Math.min(M,kq+g),M,tok('--accent'));}
+      else{ // en el círculo (o el aplastado): queda un solo arco
+        const a=(kq+g)%M,b=(kq-g+M)%M;ctx.strokeStyle=good;ctx.beginPath();for(let k=0;k<=M-2*g;k++){const p=pts[(a+k)%M];k?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]));}ctx.stroke();}
+      const p=pts[Math.round(us*M)%M];ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),7,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=warm;ctx.stroke();
+    }else tramo(0,M,acc);
+    if(m==='cortar'&&tt>0){[pts[0],pts[M]].forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),5,0,7);ctx.fillStyle=warm;ctx.fill();});}
+    if(m==='aplastar'&&tt>0.995){ctx.fillStyle=warm;ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.fillText('cada punto del segmento recibe dos puntos del círculo',cx,Y(-0.35));}
+  });
+  function leer(){
+    const m=modo(),tt=t();$('#t4b-t-o').textContent=dec(tt,2);$('#t4b-s-o').textContent=dec(s(),2);
+    let o='';
+    if(m==='taza'){
+      cuenta=contar((x,y)=>taza(x,y,tt),90);
+      o+='<span class="big">Pedazos: '+cuenta.piezas+'. Agujeros: '+cuenta.agujeros+'.</span>';
+      o+='<span>En cada paso la figura se estira sin cortarse ni pegarse: cada etapa es homeomorfa a la anterior, y la cuenta de pedazos y agujeros no cambia. El agujero del asa termina siendo el agujero de la rosquilla.</span>';
+      if(tt>=0.99)o+='<span class="ok">Llegaste a la rosquilla. La taza y la rosquilla son el mismo espacio topológico (aquí, en su silueta plana: un anillo).</span>';
+    }else if(m==='aplastar'){
+      o+='<span>La curva es (cos θ, '+dec(1-tt,2)+'·sen θ): para t &lt; 1 es una elipse, homeomorfa al círculo.</span>';
+      if(tt>=0.995)o+='<span class="warn">En t = 1 la curva cae sobre el segmento, pero cada punto interior recibe dos puntos del círculo: la función no es inyectiva y no hay homeomorfismo. Aplastar pega puntos.</span>';
+      else o+='<span>Sigue moviendo t hasta 1 y mira qué pasa con los puntos de arriba y de abajo.</span>';
+    }else{
+      o+=tt>0?'<span class="warn">Para abrir el círculo hubo que cortarlo en el punto de abajo: dos puntos que estaban juntos (los extremos naranjas) quedan separados. La deformación no es continua en ese punto.</span>':'<span>En t = 0 es el círculo. Mueve t: el círculo se abre por abajo y se estira.</span>';
+    }
+    if(quitar()){
+      if(m==='taza')o+='<span>Quitar un punto de una figura con área no la parte: para el plano, el criterio de los pedazos necesita otra herramienta.</span>';
+      else{const seg=m==='cortar'&&tt>0,extremo=s()<0.02||s()>0.98;
+        if(seg&&!extremo)o+='<span class="big">Sin el punto: 2 pedazos.</span><span>Quitar un punto interior del segmento lo parte en dos. Del círculo, en cambio, nunca: queda un arco de una pieza.</span>';
+        else if(seg)o+='<span class="big">Sin el punto: 1 pedazo.</span><span>Es un extremo del segmento: quitarlo no lo parte. Prueba con s en el medio.</span>';
+        else o+='<span class="big">Sin el punto: 1 pedazo (un arco).</span><span>Quites el punto que quites, el círculo queda de una pieza. El segmento sin un punto interior queda en dos. Un homeomorfismo llevaría un espacio con un punto quitado al otro con su imagen quitada, y conservaría la cantidad de pedazos: el círculo no es homeomorfo al segmento.</span>';}
+    }
+    $('#t4b-out').innerHTML=o;dibujar();
+  }
+  ['#t4b-t','#t4b-s'].forEach(id=>$(id).addEventListener('input',leer));
+  ['#t4b-modo','#t4b-quitar'].forEach(id=>$(id).addEventListener('change',leer));
+  let anim=null;
+  $('#t4b-anim').addEventListener('click',()=>{if(anim){cancelAnimationFrame(anim);anim=null;$('#t4b-anim').textContent='Animar';return;}
+    const el=$('#t4b-t');if(+el.value>=100)el.value=0;$('#t4b-anim').textContent='Detener';
+    const paso=()=>{el.value=Math.min(100,+el.value+1);leer();if(+el.value<100)anim=requestAnimationFrame(paso);else{anim=null;$('#t4b-anim').textContent='Animar';}};anim=requestAnimationFrame(paso);});
+  leer();
+})();
+</script>
+</body>
+</html>

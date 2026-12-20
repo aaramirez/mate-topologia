@@ -32,11 +32,13 @@ function frame(ctx,w,h,v){
   ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
   if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
   if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.t+ph);ctx.stroke();}
+  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π…); sin ella, short
+  const et=v.etiqueta||short;
   ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
   ctx.textAlign='center';ctx.textBaseline='top';
-  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(short(x),X(x),p.t+ph+5);
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(et(x),X(x),p.t+ph+5);
   ctx.textAlign='right';ctx.textBaseline='middle';
-  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(short(y),p.l-5,Y(y));
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(et(y),p.l-5,Y(y));
   return {X,Y,IX,IY,x0,x1,y0,y1,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
 }
 function curve(ctx,F,f,color,lw,dash){
@@ -70,7 +72,7 @@ function ring(ctx,x,y,color,fill){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx
 /* ---------- Navegación entre páginas y avance ---------- */
 // Datos del curso: los escribe el motor al generar el sitio
 const CURSO={"prefijo": "top-"};
-const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["espacios-metricos", "01-espacios-metricos.html", "01", "Espacios métricos", 1, 1], ["convergencia-y-completitud", "02-convergencia-y-completitud.html", "02", "Convergencia y completitud", 1, 1], ["compacidad-en-rn", "03-compacidad-en-rn.html", "03", "Compacidad en Rⁿ", 1, 1], ["espacios-topologicos", "04-espacios-topologicos.html", "04", "Espacios topológicos", 1, 2], ["productos-y-cocientes", "05-productos-y-cocientes.html", "05", "Productos y cocientes", 1, 2], ["axiomas-de-separacion", "06-axiomas-de-separacion.html", "06", "Axiomas de separación", 1, 2], ["conexidad", "07-conexidad.html", "07", "Conexidad", 1, 3], ["compacidad", "08-compacidad.html", "08", "Compacidad", 1, 3], ["grupos-topologicos", "09-grupos-topologicos.html", "09", "Grupos topológicos", 1, 4], ["espacios-de-funciones", "10-espacios-de-funciones.html", "10", "Espacios de funciones", 1, 4]];
+const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["espacios-metricos", "01-espacios-metricos.html", "01", "Espacios métricos", 0, 1], ["convergencia-y-completitud", "02-convergencia-y-completitud.html", "02", "Convergencia y completitud", 0, 1], ["compacidad-en-rn", "03-compacidad-en-rn.html", "03", "Compacidad en Rⁿ", 0, 1], ["espacios-topologicos", "04-espacios-topologicos.html", "04", "Espacios topológicos", 0, 2], ["productos-y-cocientes", "05-productos-y-cocientes.html", "05", "Productos y cocientes", 0, 2], ["axiomas-de-separacion", "06-axiomas-de-separacion.html", "06", "Axiomas de separación", 0, 2], ["conexidad", "07-conexidad.html", "07", "Conexidad", 0, 3], ["compacidad", "08-compacidad.html", "08", "Compacidad", 0, 3], ["grupos-topologicos", "09-grupos-topologicos.html", "09", "Grupos topológicos", 0, 4], ["espacios-de-funciones", "10-espacios-de-funciones.html", "10", "Espacios de funciones", 0, 4]];
 const ETAPAS=[["temario", "Tabla de contenido"], [1, "Parte 1 · Espacios métricos"], [2, "Parte 2 · Espacios topológicos"], [3, "Parte 3 · Conexidad y compacidad"], [4, "Parte 4 · Estructuras sobre la topología"]];
 const PREF=CURSO.prefijo;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};

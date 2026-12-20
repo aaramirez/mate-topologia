@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conexidad · Topología · Topología</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Espacios métricos y topológicos, de la topología de Rⁿ a los axiomas de separación, la conexidad, la compacidad, los grupos topológicos y los espacios de funciones, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="conexidad">
+<header class="topbar"><a class="brand" href="index.html"><b>Topología</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 10</span><h1>Espacios conexos</h1><p class="lede">Si una función continua vale −1 en un punto y 3 en otro, en algún lugar vale 0. En la recta eso es el teorema del valor intermedio; en un espacio topológico es la conexidad: el espacio es de una sola pieza y ninguna función continua lo puede partir. Este capítulo define los espacios conexos sin distancias, demuestra que los conexos de ℝ son los intervalos y que la imagen continua de un conexo es conexa, reparte cualquier espacio en componentes y separa tres ideas que en ℝⁿ parecen la misma: ser de una pieza, poder unirse con un camino y serlo también de cerca. El seno del topólogo y el peine del topólogo entran al zoológico para mostrar dónde se separan, y al final, quitando un punto, se ve que ℝ y ℝ² no son homeomorfos.</p><p class="descargas"><a href="07-conexidad.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-analisis-real/04-compactos-y-conexos.html" target="_blank" rel="noopener">Análisis real</a> la conexidad apareció para subconjuntos de la recta. Aquí se define para cualquier espacio topológico del <a href="04-espacios-topologicos.html">cap. 4</a>, con la topología relativa y los homeomorfismos de ese capítulo, y se usan algunos espacios del zoológico que trajeron los capítulos <a href="05-productos-y-cocientes.html">5</a> y <a href="06-axiomas-de-separacion.html">6</a>.</p></div></section>
+<section><h2>Conexo: no se parte en dos abiertos disjuntos</h2><div class="analogia"><b>Imagínalo así</b><p>Un país continental se recorre entero sin barco; un archipiélago no. Para probar que un territorio no es de una pieza basta trazar dos zonas que no se tocan y que entre las dos lo cubren todo, como el mar separa dos islas. Para probar que sí lo es hay que mostrar que ninguna partición así existe.</p></div><div class="enunciado enunciado-definicion" id="top07-separacion"><p class="enunciado-t"><b>Definición 7.1</b> <span class="nombre">(separación y espacio conexo)</span></p><p>Una <b>separación</b> (<i>separation</i>) del espacio <span class="math">X</span> es un par de abiertos <span class="math">U</span>, <span class="math">V</span> no vacíos y disjuntos con <span class="math">X=U\cup V</span>. El espacio <span class="math">X</span> es <b>conexo</b> (<i>connected</i>) si no tiene ninguna separación. Un subconjunto <span class="math">Y\subseteq X</span> es conexo si lo es con la topología relativa <span class="math">\mathcal T_Y</span>.</p></div><div class="prose"><p>Con la topología relativa, una separación de <span class="math">Y</span> son dos abiertos <span class="math">U</span>, <span class="math">V</span> de <span class="math">X</span> con <span class="math">Y\subseteq U\cup V</span>, que tocan a <span class="math">Y</span> y no comparten puntos de <span class="math">Y</span>. Fuera de <span class="math">Y</span> pueden cruzarse.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 320" role="img" aria-label="A la izquierda, X formado por dos discos disjuntos del plano: el abierto U, en azul, rodea a uno y el abierto V, en verde, al otro; no comparten puntos de X. Es una separación. A la derecha, un anillo con un intento de separarlo con dos abiertos: se cruzan dentro del anillo en dos zonas naranjas. El anillo es conexo.">
+<text x="190.0" y="34.0" class="t t-b" text-anchor="middle">dos discos: hay separación</text>
+<rect x="46.0" y="80.0" width="168.0" height="168.0" rx="40" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4"/>
+<rect x="236.0" y="98.0" width="132.0" height="132.0" rx="36" style="fill:none;stroke:var(--good);stroke-width:2;stroke-dasharray:6 4"/>
+<circle cx="130.0" cy="164.0" r="62.0" style="fill:var(--line);stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="302.0" cy="164.0" r="44.0" style="fill:var(--line);stroke:var(--ink);stroke-width:1.4"/>
+<text x="70.0" y="104.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">U</text>
+<text x="352.0" y="120.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">V</text>
+<text x="190.0" y="290.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">U ∩ V no tiene puntos de X</text>
+<text x="565.0" y="34.0" class="t t-b" text-anchor="middle">un anillo: no hay separación</text>
+<path d="M473 164 a92 92 0 1 0 184 0 a92 92 0 1 0 -184 0 Z M523 164 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0 Z" style="fill:var(--line);fill-rule:evenodd;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="455.0" y="60.0" width="120.0" height="210.0" rx="30" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4"/>
+<rect x="555.0" y="60.0" width="120.0" height="210.0" rx="30" style="fill:none;stroke:var(--good);stroke-width:2;stroke-dasharray:6 4"/>
+<rect x="555.0" y="70.0" width="20.0" height="40.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<rect x="555.0" y="218.0" width="20.0" height="40.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="470.0" y="84.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">U</text>
+<text x="660.0" y="84.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">V</text>
+<text x="565.0" y="290.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">U y V se cruzan dentro del anillo</text>
+</svg></div><figcaption><b>Una separación y un conexo.</b> A la izquierda, <span class="math">X</span> son dos discos disjuntos del plano; el abierto <span class="math">U</span> (azul) rodea a uno y <span class="math">V</span> (verde) al otro, y no comparten puntos de <span class="math">X</span>. A la derecha, un anillo: cualquier intento con dos abiertos deja puntos del anillo sin cubrir o hace que los abiertos se crucen dentro de él (zona naranja).</figcaption></figure><div class="prose"><p>La definición dice «no existe», lo que es difícil de verificar directamente. Hay dos maneras equivalentes de decirlo, y la tercera es la que se usa en las demostraciones.</p></div><div class="enunciado enunciado-proposicion" id="top07-equivalencias"><p class="enunciado-t"><b>Proposición 7.2</b> <span class="nombre">(tres caras de la conexidad)</span></p><p>Para un espacio <span class="math">X</span> son equivalentes:</p><p>(a) <span class="math">X</span> es conexo;</p><p>(b) los únicos subconjuntos de <span class="math">X</span> abiertos y cerrados a la vez son <span class="math">\varnothing</span> y <span class="math">X</span>;</p><p>(c) toda función continua <span class="math">f:X\to\{0,1\}</span>, con la topología discreta en <span class="math">\{0,1\}</span>, es constante.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-equivalencias">Proposición 7.2</a></summary><p>(a ⇒ b) Si <span class="math">A</span> es abierto y cerrado, no vacío y distinto de <span class="math">X</span>, entonces <span class="math">A</span> y <span class="math">X\setminus A</span> son abiertos, no vacíos, disjuntos y cubren <span class="math">X</span>: una separación.</p><p>(b ⇒ c) Si <span class="math">f:X\to\{0,1\}</span> es continua, <span class="math">f^{-1}(\{0\})</span> es abierto, porque <span class="math">\{0\}</span> es abierto en la discreta, y cerrado, porque <span class="math">\{0\}</span> también es cerrado. Por (b) es <span class="math">\varnothing</span> o <span class="math">X</span>, y <span class="math">f</span> vale constantemente <span class="math">1</span> o <span class="math">0</span>.</p><p>(c ⇒ a) Si <span class="math">U</span>, <span class="math">V</span> fueran una separación, la función que vale <span class="math">0</span> en <span class="math">U</span> y <span class="math">1</span> en <span class="math">V</span> sería continua (las preimágenes de <span class="math">\varnothing</span>, <span class="math">\{0\}</span>, <span class="math">\{1\}</span> y <span class="math">\{0,1\}</span> son <span class="math">\varnothing</span>, <span class="math">U</span>, <span class="math">V</span> y <span class="math">X</span>, abiertos) y no constante. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Tres cajas en triángulo. Arriba: no hay separación. Abajo a la derecha: solo el vacío y X son abiertos y cerrados. Abajo a la izquierda: toda función continua de X en 0 1 es constante. Flechas: de la primera a la segunda, porque A y su complemento serían una separación; de la segunda a la tercera, porque la preimagen de 0 es abierta y cerrada; de la tercera a la primera, con la función que vale 0 en U y 1 en V. Abajo: la cara que se usa en las demostraciones es la tercera.">
+<defs><marker id="t07d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="20.0" width="260.0" height="56.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="44.0" class="t t-s" text-anchor="middle">(a) no hay separación</text>
+<text x="380.0" y="60.0" class="t t-s" text-anchor="middle">U, V de X</text>
+<rect x="470.0" y="190.0" width="270.0" height="56.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="605.0" y="214.0" class="t t-s" text-anchor="middle">(b) solo ∅ y X son</text>
+<text x="605.0" y="230.0" class="t t-s" text-anchor="middle">abiertos y cerrados</text>
+<rect x="20.0" y="190.0" width="270.0" height="56.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="155.0" y="214.0" class="t t-s" text-anchor="middle">(c) toda f: X → {0, 1}</text>
+<text x="155.0" y="230.0" class="t t-s" text-anchor="middle">continua es constante</text>
+<path d="M470.0 60.0 L590.0 186.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d2-muted)"/>
+<text x="640.0" y="106.0" class="t t-s t-m" text-anchor="middle">A y X ∖ A serían</text>
+<text x="640.0" y="122.0" class="t t-s t-m" text-anchor="middle">una separación</text>
+<path d="M466.0 226.0 L296.0 226.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d2-muted)"/>
+<text x="380.0" y="210.0" class="t t-s t-m" text-anchor="middle">f⁻¹(0) es abierto y cerrado</text>
+<path d="M160.0 186.0 L286.0 62.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d2-muted)"/>
+<text x="118.0" y="106.0" class="t t-s t-m" text-anchor="middle">f = 0 en U, f = 1 en V</text>
+<text x="118.0" y="122.0" class="t t-s t-m" text-anchor="middle">sería continua</text>
+<rect x="140.0" y="280.0" width="480.0" height="40.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="305.0" class="t t-s" text-anchor="middle">en las demostraciones se usa (c): uniones, clausuras, imágenes</text>
+</svg></div><figcaption><b>Las tres caras de la conexidad.</b> Tres cajas en triángulo: «no hay separación», «solo <span class="math">\varnothing</span> y <span class="math">X</span> son abiertos y cerrados» y «toda <span class="math">f:X\to\{0,1\}</span> continua es constante». Cada flecha lleva el argumento de la demostración. Abajo, la cara que se usa en el resto del capítulo: la (c).</figcaption></figure><div class="enunciado enunciado-ejemplo" id="top07-ej-primeros"><p class="enunciado-t"><b>Ejemplo 7.3</b> <span class="nombre">(los primeros casos)</span></p><p>Un espacio discreto con dos o más puntos no es conexo: cada punto es abierto y cerrado. Un espacio indiscreto es conexo, porque sus únicos abiertos son <span class="math">\varnothing</span> y <span class="math">X</span>.</p></div><div class="enunciado enunciado-observacion" id="top07-zoo-finitas"><p class="enunciado-t"><b>Observación 7.4</b> <span class="nombre">(Zoológico de espacios: Sierpinski y la cofinita (vuelven del cap. 4))</span></p><p>Estos dos ilustran que «conexo» no pide ninguna separación de puntos: los dos son conexos sin ser Hausdorff (<a href="06-axiomas-de-separacion.html">cap. 6</a>). En el <b>espacio de Sierpinski</b> los abiertos no vacíos son <span class="math">\{1\}</span> y <span class="math">\{0,1\}</span>, y los dos contienen al <span class="math">1</span>: no hay dos abiertos no vacíos disjuntos. En la <b>topología cofinita</b> de <span class="math">\mathbb R</span>, dos abiertos no vacíos tienen complementos finitos; su intersección tiene complemento finito en un conjunto infinito y no es vacía. Es más: la cofinita de <span class="math">\mathbb R</span> es conexa por caminos (sección 5), porque una biyección <span class="math">[0,1]\to\mathbb R</span> cualquiera es continua para ella (la preimagen de un finito es finita, luego cerrada).</p></div><div class="enunciado enunciado-observacion" id="top07-zoo-sorgenfrey"><p class="enunciado-t"><b>Observación 7.5</b> <span class="nombre">(Zoológico de espacios: la recta de Sorgenfrey (vuelve del cap. 4))</span></p><p>Aquí se ve que una topología más fina tiene menos conexos. En <span class="math">\mathbb R_\ell</span> el conjunto <span class="math">[0,\infty)=\bigcup_n[0,n)</span> es abierto, y su complemento <span class="math">(-\infty,0)=\bigcup_n[-n,0)</span> también: <span class="math">\mathbb R_\ell</span> no es conexa, aunque la recta usual sí (sección 2).</p></div></section>
+<section><h2>Los conexos de la recta son los intervalos</h2><div class="prose"><p>Un <b>intervalo</b> es un <span class="math">I\subseteq\mathbb R</span> tal que si <span class="math">x,y\in I</span> y <span class="math">x&lt;z&lt;y</span>, entonces <span class="math">z\in I</span>. La demostración de <a href="https://aaramirez.github.io/mate-analisis-real/04-compactos-y-conexos.html" target="_blank" rel="noopener">Análisis real</a> se puede acortar con la cara (b) de la conexidad.</p></div><div class="enunciado enunciado-teorema" id="top07-intervalos"><p class="enunciado-t"><b>Teorema 7.6</b> <span class="nombre">(los conexos de ℝ son los intervalos)</span></p><p>Un subconjunto de <span class="math">\mathbb R</span> es conexo si y solo si es un intervalo.</p></div><div class="prose"><p>La idea: si un intervalo tuviera un abierto y cerrado propio <span class="math">A</span>, el supremo de la parte de <span class="math">A</span> que está antes de un punto de fuera estaría en <span class="math">A</span> por ser cerrado, y no podría ser el último por ser abierto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-intervalos">Teorema 7.6</a></summary><p>(Conexo ⇒ intervalo.) Si <span class="math">Y</span> no es un intervalo, hay <span class="math">x&lt;z&lt;y</span> con <span class="math">x,y\in Y</span> y <span class="math">z\notin Y</span>. Los abiertos <span class="math">(-\infty,z)</span> y <span class="math">(z,\infty)</span> cubren a <span class="math">Y</span>, no comparten puntos y cada uno contiene un punto de <span class="math">Y</span>: una separación.</p><p>(Intervalo ⇒ conexo.) Sea <span class="math">I</span> un intervalo y <span class="math">A\subseteq I</span> abierto y cerrado en <span class="math">I</span>, no vacío. Supón que <span class="math">B=I\setminus A</span> no es vacío, y elige <span class="math">a\in A</span>, <span class="math">b\in B</span>; cambiando los papeles de <span class="math">A</span> y <span class="math">B</span> (que también es abierto y cerrado en <span class="math">I</span>) se puede suponer <span class="math">a&lt;b</span>. Como <span class="math">I</span> es intervalo, <span class="math">[a,b]\subseteq I</span>. Sea</p><div class="math-display" id="eq:top07-sup">s=\sup\,(A\cap[a,b]).\tag{7.1}</div><p><i><span class="math">s\in A</span>.</i> <span class="math">A</span> es cerrado en <span class="math">I</span>, así que <span class="math">A=F\cap I</span> con <span class="math">F</span> cerrado en <span class="math">\mathbb R</span>, y <span class="math">A\cap[a,b]=F\cap[a,b]</span> es cerrado en <span class="math">\mathbb R</span>; un cerrado acotado y no vacío contiene su supremo. Por eso <span class="math">s\in A</span>, y <span class="math">s&lt;b</span> porque <span class="math">b\notin A</span>.</p><p><i>Contradicción.</i> <span class="math">A</span> es abierto en <span class="math">I</span>: hay <span class="math">\delta&gt;0</span> con <span class="math">(s-\delta,s+\delta)\cap I\subseteq A</span>. Si <span class="math">0&lt;t&lt;\min(\delta,\,b-s)</span>, el punto <span class="math">s+t</span> está en <span class="math">[a,b]\subseteq I</span>, luego en <span class="math">A\cap[a,b]</span>, y es mayor que <span class="math">s</span>. Esto contradice que <span class="math">s</span> sea el supremo. Entonces <span class="math">B=\varnothing</span>, <span class="math">A=I</span>, y por la <a class="ref" href="#top07-equivalencias">Proposición 7.2</a> <span class="math">I</span> es conexo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Un intervalo I sobre una recta, con el punto a en A, en azul, y b en B, en verde. Las partes de A dentro de a b están sombreadas en azul y s es su supremo. Paso 1: A intersección a b es cerrado, así que s está en A. Paso 2: A es abierto en I, así que una ventana alrededor de s queda dentro de A y trae puntos de A a la derecha de s. Contradicción.">
+<defs><marker id="t07d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M50.0 110 L710.0 110" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="44.0" y="114.0" class="t t-b" text-anchor="end">I</text>
+<rect x="80.0" y="103" width="108.0" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="260.0" y="103" width="72.0" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="380.0" y="103" width="72.0" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="452.0" y="107" width="228.0" height="6" style="fill:var(--good-soft);stroke:none"/>
+<rect x="188.0" y="107" width="72.0" height="6" style="fill:var(--good-soft);stroke:none"/>
+<rect x="332.0" y="107" width="48.0" height="6" style="fill:var(--good-soft);stroke:none"/>
+<circle cx="80.0" cy="110.0" r="4.5" style="fill:var(--accent);stroke:none"/>
+<text x="80.0" y="140.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">a ∈ A</text>
+<circle cx="680.0" cy="110.0" r="4.5" style="fill:var(--good);stroke:none"/>
+<text x="680.0" y="140.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">b ∈ B</text>
+<circle cx="452.0" cy="110.0" r="8.0" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>
+<text x="452.0" y="88.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">s = sup (A ∩ [a, b])</text>
+<text x="380.0" y="40.0" class="t t-b" text-anchor="middle">A y B = I ∖ A, los dos abiertos y cerrados en I</text>
+<rect x="40.0" y="180.0" width="320.0" height="70.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="200.0" y="211.0" class="t t-s" text-anchor="middle">1. A ∩ [a, b] es cerrado y acotado:</text>
+<text x="200.0" y="227.0" class="t t-s" text-anchor="middle">contiene su supremo, s ∈ A, y s &lt; b</text>
+<rect x="400.0" y="180.0" width="320.0" height="70.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="560.0" y="211.0" class="t t-s" text-anchor="middle">2. A es abierto en I: (s − δ, s + δ) ∩ I ⊆ A,</text>
+<text x="560.0" y="227.0" class="t t-s" text-anchor="middle">con puntos de A ∩ [a, b] mayores que s</text>
+<path d="M200.0 252.0 L340.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d3-muted)"/>
+<path d="M560.0 252.0 L420.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d3-muted)"/>
+<rect x="300.0" y="276.0" width="160.0" height="40.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="300.0" class="t t-s t-b" text-anchor="middle">contradicción: B = ∅</text>
+</svg></div><figcaption><b>El supremo que no puede ser el último.</b> Un intervalo <span class="math">I</span> con <span class="math">a\in A</span> (azul) y <span class="math">b\in B</span> (verde). La parte de <span class="math">A</span> en <span class="math">[a,b]</span> está sombreada y <span class="math">s</span> es su supremo. Primer paso: <span class="math">A\cap[a,b]</span> es cerrado, así que <span class="math">s\in A</span>. Segundo paso: <span class="math">A</span> es abierto en <span class="math">I</span>, así que una ventana <span class="math">(s-\delta,s+\delta)</span> queda dentro de <span class="math">A</span> y trae puntos de <span class="math">A</span> a la derecha de <span class="math">s</span>. Las dos cosas no pueden pasar a la vez.</figcaption></figure><div class="enunciado enunciado-corolario" id="top07-r-conexo"><p class="enunciado-t"><b>Corolario 7.7</b> <span class="nombre">(ℝ es conexo)</span></p><p><span class="math">\mathbb R</span>, los intervalos y los rayos son conexos; los únicos abiertos y cerrados de <span class="math">\mathbb R</span> son <span class="math">\varnothing</span> y <span class="math">\mathbb R</span>.</p></div><div class="enunciado enunciado-definicion" id="top07-total"><p class="enunciado-t"><b>Definición 7.8</b> <span class="nombre">(totalmente disconexo)</span></p><p><span class="math">X</span> es <b>totalmente disconexo</b> (<i>totally disconnected</i>) si sus únicos subconjuntos conexos no vacíos son los puntos.</p></div><div class="enunciado enunciado-observacion" id="top07-zoo-q-sorgenfrey"><p class="enunciado-t"><b>Observación 7.9</b> <span class="nombre">(Zoológico de espacios: ℚ y la recta de Sorgenfrey, totalmente disconexos (vuelven de los cap. 1 y 4))</span></p><p>Los dos muestran que la densidad no da conexidad. Si <span class="math">Y\subseteq\mathbb Q</span> tiene dos puntos <span class="math">x&lt;y</span>, un irracional <span class="math">z</span> entre ellos da la separación <span class="math">(-\infty,z)</span>, <span class="math">(z,\infty)</span>: el hueco de <span class="math">\sqrt2</span> del <a href="02-convergencia-y-completitud.html">cap. 2</a> está en todas partes. Si <span class="math">Y\subseteq\mathbb R_\ell</span> tiene dos puntos <span class="math">x&lt;y</span>, los abiertos <span class="math">(-\infty,y)</span> y <span class="math">[y,\infty)</span> de <span class="math">\mathbb R_\ell</span> lo separan, sin necesidad de huecos.</p></div><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Los conexos de la recta: marca un subconjunto de ℝ con intervalos y puntos sueltos, y la página busca dos abiertos disjuntos que lo partan o te dice que es un intervalo y la partición no existe</h3></div><p class="hint">Elige un conjunto de la lista o escribe el tuyo con intervalos y puntos unidos por U, como <code>[0,1) U (1,2] U {3}</code>, y pulsa «Aplicar». Mueve el corte <span class="math">z</span>: los abiertos <span class="math">U=(-\infty,z)</span> y <span class="math">V=(z,\infty)</span> separan al conjunto si <span class="math">z</span> no le pertenece y hay puntos del conjunto a los dos lados. «Buscar partición» encuentra un corte que sirve, o explica por qué no existe.</p><style>
+[id="07-lab-3"] canvas{max-width:720px;margin:0 auto}
+[id="07-lab-3"] .t7c-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+[id="07-lab-3"] .t7c-fila input[type=text]{flex:1 1 220px;min-width:0;font:500 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+</style>
+<div class="opciones">
+  <label>Conjunto de ejemplo
+    <select id="t7c-pre">
+      <option value="[0,1] U [2,3]">[0, 1] ∪ [2, 3]</option>
+      <option value="[0,1) U (1,2]">[0, 1) ∪ (1, 2]</option>
+      <option value="[0,1] U (1,2]">[0, 1] ∪ (1, 2]</option>
+      <option value="(0,3)">(0, 3)</option>
+      <option value="{0} U [1,2]">{0} ∪ [1, 2]</option>
+      <option value="[0,2] U {3} U (4,5)">[0, 2] ∪ {3} ∪ (4, 5)</option>
+      <option value="Q">ℚ ∩ [0, 2]</option>
+    </select>
+  </label>
+</div>
+<div class="t7c-fila"><input type="text" id="t7c-txt" value="[0,1] U [2,3]" aria-label="Conjunto escrito con intervalos y puntos unidos por U" spellcheck="false"><button type="button" id="t7c-ap">Aplicar</button></div>
+<div class="ctls">
+  <label class="ctl">Corte z <output id="t7c-z-o"></output>
+    <input id="t7c-z" type="range" min="-150" max="550" step="1" value="50"></label>
+</div>
+<div class="btns"><button type="button" id="t7c-bus">Buscar partición</button></div>
+<canvas id="t7c-cv" role="img" aria-label="La recta de menos 1,5 a 5,5 con el conjunto en gris oscuro: intervalos con sus extremos rellenos o vacíos y puntos sueltos. El abierto U, a la izquierda del corte z, en azul, y el abierto V, a la derecha, en verde; el corte z en naranja."></canvas>
+<p class="hint">Escribe intervalos como [a,b], (a,b), [a,b) o (a,b] y puntos como {a} o {a,b}, unidos por U. Decimales con punto: [0.5,2].</p>
+<div class="legend"><span><i style="background:var(--ink)"></i>el conjunto A</span><span><i style="background:var(--accent)"></i>U = (−∞, z)</span><span><i style="background:var(--good)"></i>V = (z, ∞)</span><span><i style="background:var(--warm)"></i>el corte z</span></div>
+<div class="readout texto" id="t7c-out" aria-live="polite"></div></div></section>
+<section><h2>La imagen continua de un conexo es conexa: el teorema del valor intermedio generalizado</h2><div class="enunciado enunciado-teorema" id="top07-imagen"><p class="enunciado-t"><b>Teorema 7.10</b> <span class="nombre">(imagen continua de un conexo)</span></p><p>Si <span class="math">X</span> es conexo y <span class="math">f:X\to Y</span> es continua, entonces <span class="math">f(X)</span> es conexo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-imagen">Teorema 7.10</a></summary><p>La función <span class="math">f</span>, vista como <span class="math">X\to f(X)</span> con la topología relativa, es continua y sobreyectiva (<a href="04-espacios-topologicos.html">cap. 4</a>). Sea <span class="math">g:f(X)\to\{0,1\}</span> continua. La composición <span class="math">g\circ f:X\to\{0,1\}</span> es continua y, como <span class="math">X</span> es conexo, constante. Como todo punto de <span class="math">f(X)</span> es de la forma <span class="math">f(x)</span>, <span class="math">g</span> es constante. Por la <a class="ref" href="#top07-equivalencias">Proposición 7.2</a>, <span class="math">f(X)</span> es conexo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="top07-tvi"><p class="enunciado-t"><b>Corolario 7.11</b> <span class="nombre">(valor intermedio generalizado)</span></p><p>Si <span class="math">X</span> es conexo, <span class="math">f:X\to\mathbb R</span> es continua, <span class="math">a,b\in X</span> y <span class="math">f(a)&lt;r&lt;f(b)</span>, entonces existe <span class="math">c\in X</span> con <span class="math">f(c)=r</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-tvi">Corolario 7.11</a></summary><p><span class="math">f(X)</span> es conexo en <span class="math">\mathbb R</span>, luego es un intervalo por el <a class="ref" href="#top07-intervalos">Teorema 7.6</a>; contiene a <span class="math">f(a)</span> y a <span class="math">f(b)</span>, así que contiene a <span class="math">r</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="A la izquierda, un espacio conexo X dibujado como una mancha de una pieza, con dos puntos a y b. Una flecha f lo lleva a una recta vertical a la derecha, donde f de X es un intervalo resaltado que contiene a f de a, a r y a f de b. En el centro, el argumento al revés: si f de X se partiera con U y V, las preimágenes de U y de V partirían a X.">
+<defs><marker id="t07d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M60 170 C 60 80, 180 60, 230 110 C 280 160, 300 90, 330 150 C 360 220, 250 280, 170 260 C 100 245, 60 230, 60 170 Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="150.0" y="130.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">X conexo</text>
+<circle cx="110.0" cy="200.0" r="4.5" style="fill:var(--ink);stroke:none"/>
+<text x="110.0" y="222.0" class="t t-b" text-anchor="middle">a</text>
+<circle cx="290.0" cy="160.0" r="4.5" style="fill:var(--ink);stroke:none"/>
+<text x="290.0" y="182.0" class="t t-b" text-anchor="middle">b</text>
+<path d="M340 170 C 420 120, 500 120, 590 150" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#t07d4-muted)"/>
+<text x="470.0" y="118.0" class="t t-b" text-anchor="middle">f continua</text>
+<path d="M650 30 L650 300" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="650.0" y="22.0" class="t t-b" text-anchor="middle">ℝ</text>
+<rect x="643" y="70" width="14" height="190" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="668.0" y="64.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">f(X): un intervalo</text>
+<circle cx="650.0" cy="240.0" r="4.5" style="fill:var(--ink);stroke:none"/>
+<text x="664.0" y="244.0" class="t t-s t-b" text-anchor="start" style="fill:var(--ink)">f(a)</text>
+<circle cx="650.0" cy="170.0" r="4.5" style="fill:var(--warm);stroke:none"/>
+<text x="664.0" y="174.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">r</text>
+<circle cx="650.0" cy="100.0" r="4.5" style="fill:var(--ink);stroke:none"/>
+<text x="664.0" y="104.0" class="t t-s t-b" text-anchor="start" style="fill:var(--ink)">f(b)</text>
+<text x="636.0" y="174.0" class="t t-s" text-anchor="end" style="fill:var(--warm)">f(c) = r</text>
+<rect x="370.0" y="200.0" width="230.0" height="92.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="485.0" y="234.0" class="t t-s" text-anchor="middle">si U y V partieran f(X),</text>
+<text x="485.0" y="250.0" class="t t-s" text-anchor="middle">f⁻¹(U) y f⁻¹(V)</text>
+<text x="485.0" y="266.0" class="t t-s" text-anchor="middle">partirían a X: imposible</text>
+</svg></div><figcaption><b>Por qué la conexidad pasa por las funciones continuas.</b> A la izquierda, un espacio conexo <span class="math">X</span> con dos puntos <span class="math">a</span> y <span class="math">b</span>; la flecha <span class="math">f</span> lo lleva a la recta, donde <span class="math">f(X)</span> es un intervalo que contiene a <span class="math">f(a)</span>, <span class="math">r</span> y <span class="math">f(b)</span>. En el centro, el argumento al revés: si <span class="math">f(X)</span> se partiera en dos pedazos, sus preimágenes partirían a <span class="math">X</span>.</figcaption></figure><div class="prose"><p>Tres consecuencias inmediatas. La conexidad es una <b>propiedad topológica</b>: un homeomorfismo la conserva. Los cocientes de un conexo son conexos, porque <span class="math">q:X\to X/{\sim}</span> es continua y sobreyectiva: el toro, la banda de Möbius, la botella de Klein y el plano proyectivo del <a href="05-productos-y-cocientes.html">cap. 5</a> son conexos por ser cocientes del cuadrado. Y <span class="math">S^1</span> es conexo, imagen de <span class="math">[0,2\pi]</span> por <span class="math">t\mapsto(\cos t,\operatorname{sen}t)</span>.</p></div><div class="enunciado enunciado-corolario" id="top07-punto-fijo"><p class="enunciado-t"><b>Corolario 7.12</b> <span class="nombre">(punto fijo en el intervalo)</span></p><p>Toda función continua <span class="math">f:[0,1]\to[0,1]</span> tiene un punto fijo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-punto-fijo">Corolario 7.12</a></summary><p>Sea <span class="math">g(x)=f(x)-x</span>, continua. Como <span class="math">f</span> toma valores en <span class="math">[0,1]</span>, <span class="math">g(0)=f(0)\ge0</span> y <span class="math">g(1)=f(1)-1\le0</span>. Si alguno es <span class="math">0</span>, ya está; si no, <span class="math">g(0)&gt;0&gt;g(1)</span> y el <a class="ref" href="#top07-tvi">Corolario 7.11</a> da <span class="math">c</span> con <span class="math">g(c)=0</span>, es decir, <span class="math">f(c)=c</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es el <b>teorema de Brouwer</b> (<i>Brouwer fixed-point theorem</i>) en dimensión 1. En el disco <span class="math">D^2</span> también es cierto, pero el argumento no se traslada: <span class="math">f(x)-x</span> es un vector del plano, y un vector no tiene signo. La demostración en dimensión <span class="math">n</span> usa el grupo fundamental o la homología, que están en <a href="https://aaramirez.github.io/mate-teoria-de-categorias/temario.html" target="_blank" rel="noopener">Teoría de categorías</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un punto fijo por bisección</h3></div><p>Vas a aplicar el valor intermedio a <span class="math">g(x)=f(x)-x</span> para tres funciones continuas de <span class="math">[0,1]</span> en <span class="math">[0,1]</span> y encontrar un punto fijo partiendo el intervalo en mitades. Trabaja en la carpeta <code>topologia</code> del <a href="01-espacios-metricos.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\topologia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/topologia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>punto_fijo_biseccion.py</code> y ejecútalo con <code>python punto_fijo_biseccion.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Punto fijo de una función continua f: [0, 1] -&gt; [0, 1] por bisección sobre g(x) = f(x) - x.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python punto_fijo_biseccion.py</span>
+<span class="ln">"""</span>
+<span class="ln">import math</span>
+<span class="ln"></span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def biseccion(g, a=0.0, b=1.0, tol=1e-12):</span>
+<span class="ln">    """Mientras g(a) &gt;= 0 &gt;= g(b), parte [a, b] en dos y conserva la mitad con el cambio de signo."""</span>
+<span class="ln">    pasos = 0</span>
+<span class="ln">    while b - a &gt; tol:</span>
+<span class="ln">        m = (a + b) / 2</span>
+<span class="ln">        if g(m) &gt;= 0:</span>
+<span class="ln">            a = m</span>
+<span class="ln">        else:</span>
+<span class="ln">            b = m</span>
+<span class="ln">        pasos += 1</span>
+<span class="ln">    return (a + b) / 2, pasos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">funciones = {</span>
+<span class="ln">    "cos x": math.cos,</span>
+<span class="ln">    "1 - x^2": lambda x: 1 - x**2,</span>
+<span class="ln">    "0,5 + 0,45 sen(10x)": lambda x: 0.5 + 0.45 * math.sin(10 * x),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">for nombre, f in funciones.items():</span>
+<span class="ln">    g = lambda x, f=f: f(x) - x</span>
+<span class="ln">    print(f"f(x) = {nombre}:  g(0) = {g(0):+.4f}   g(1) = {g(1):+.4f}")</span>
+<span class="ln">    c, pasos = biseccion(g)</span>
+<span class="ln">    print(f"   punto fijo c = {c:.6f} en {pasos} pasos;  f(c) - c = {g(c):+.1e}")</span>
+<span class="ln">    xs = np.linspace(0, 1, 100001)</span>
+<span class="ln">    signos = np.sign([g(x) for x in xs])</span>
+<span class="ln">    cambios = int(np.sum(signos[1:] != signos[:-1]))</span>
+<span class="ln">    print(f"   cambios de signo de g en una malla de 100 001 puntos: {cambios}")</span>
+<span class="ln"></span>
+<span class="ln">x = np.linspace(0, 1, 400)</span>
+<span class="ln">fig, ax = plt.subplots(figsize=(5, 5))</span>
+<span class="ln">ax.plot(x, x, "k--", lw=1, label="y = x")</span>
+<span class="ln">for nombre, f in funciones.items():</span>
+<span class="ln">    ax.plot(x, [f(t) for t in x], label=f"f(x) = {nombre}")</span>
+<span class="ln">ax.set_xlim(0, 1)</span>
+<span class="ln">ax.set_ylim(0, 1)</span>
+<span class="ln">ax.set_aspect("equal")</span>
+<span class="ln">ax.legend(loc="lower left")</span>
+<span class="ln">ax.set_title("Cada gráfica cruza la diagonal: un punto fijo")</span>
+<span class="ln">plt.savefig("punto_fijo_biseccion.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 51 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Mira la salida y la figura <code>punto_fijo_biseccion.png</code>. En esta máquina, la salida fue:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">f(x) = cos x:  g(0) = +1.0000   g(1) = -0.4597</span>
+<span class="ln">   punto fijo c = 0.739085 en 40 pasos;  f(c) - c = -8.7e-14</span>
+<span class="ln">   cambios de signo de g en una malla de 100 001 puntos: 1</span>
+<span class="ln">f(x) = 1 - x^2:  g(0) = +1.0000   g(1) = -1.0000</span>
+<span class="ln">   punto fijo c = 0.618034 en 40 pasos;  f(c) - c = -4.3e-13</span>
+<span class="ln">   cambios de signo de g en una malla de 100 001 puntos: 1</span>
+<span class="ln">f(x) = 0,5 + 0,45 sen(10x):  g(0) = +0.5000   g(1) = -0.7448</span>
+<span class="ln">   punto fijo c = 0.348497 en 40 pasos;  f(c) - c = -4.8e-13</span>
+<span class="ln">   cambios de signo de g en una malla de 100 001 puntos: 3</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> en las tres funciones <span class="math">g(0)\ge0\ge g(1)</span>, y ese cambio de signo es todo lo que la bisección necesita. Para <span class="math">\cos x</span> aparece el número de Dottie, <span class="math">0{,}739085</span>, y para <span class="math">1-x^2</span> la razón áurea menos uno, <span class="math">0{,}618034</span>. La tercera tiene tres puntos fijos (tres cambios de signo) y la bisección encuentra uno solo, el <span class="math">0{,}348497</span>: el teorema asegura que hay alguno, no que sea único. En el disco no hay un signo que vigilar, y por eso el teorema de Brouwer en dos dimensiones necesita otras herramientas.</p></div></section>
+<section><h2>Componentes conexas</h2><div class="enunciado enunciado-lema" id="top07-union"><p class="enunciado-t"><b>Lema 7.13</b> <span class="nombre">(unión de conexos con un punto común)</span></p><p>Si <span class="math">\{A_\alpha\}</span> es una familia de subconjuntos conexos de <span class="math">X</span> y todos contienen un punto <span class="math">p</span>, entonces <span class="math">\bigcup_\alpha A_\alpha</span> es conexo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-union">Lema 7.13</a></summary><p>Sea <span class="math">f:\bigcup_\alpha A_\alpha\to\{0,1\}</span> continua. Su restricción a cada <span class="math">A_\alpha</span> es continua y, como <span class="math">A_\alpha</span> es conexo, constante; como <span class="math">p\in A_\alpha</span>, esa constante es <span class="math">f(p)</span>. Entonces <span class="math">f\equiv f(p)</span> en toda la unión. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-lema" id="top07-clausura"><p class="enunciado-t"><b>Lema 7.14</b> <span class="nombre">(entre un conexo y su clausura)</span></p><p>Si <span class="math">A\subseteq X</span> es conexo y <span class="math">A\subseteq B\subseteq\overline A</span>, entonces <span class="math">B</span> es conexo. En particular, <span class="math">\overline A</span> es conexo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-clausura">Lema 7.14</a></summary><p>Sea <span class="math">f:B\to\{0,1\}</span> continua. En <span class="math">A</span> es constante, digamos igual a <span class="math">c</span>. El conjunto <span class="math">f^{-1}(c)</span> es cerrado en <span class="math">B</span> y contiene a <span class="math">A</span>, así que contiene a la clausura de <span class="math">A</span> en <span class="math">B</span>, que es <span class="math">\overline A\cap B=B</span>. Luego <span class="math">f\equiv c</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Diremos que <span class="math">x\sim y</span> si hay un conexo que contiene a los dos. La relación es reflexiva (un punto es conexo) y simétrica, y es transitiva por el <a class="ref" href="#top07-union">Lema 7.13</a>: si <span class="math">C_1\ni x,y</span> y <span class="math">C_2\ni y,z</span> son conexos, <span class="math">C_1\cup C_2</span> es conexo y contiene a <span class="math">x</span> y <span class="math">z</span>. Sus clases (<a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">Lógica y conjuntos</a>) son las <b>componentes conexas</b> (<i>connected components</i>).</p></div><div class="enunciado enunciado-teorema" id="top07-componentes"><p class="enunciado-t"><b>Teorema 7.15</b> <span class="nombre">(las componentes)</span></p><p>Sea <span class="math">C(x)</span> la componente de <span class="math">x</span>. Entonces <span class="math">C(x)</span> es la unión de todos los conexos que contienen a <span class="math">x</span>; es conexa y es el conexo más grande que contiene a <span class="math">x</span>; es cerrada; y las componentes forman una partición de <span class="math">X</span> en la que cada conexo cae dentro de una sola.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-componentes">Teorema 7.15</a></summary><p>Por definición, <span class="math">y\in C(x)</span> si y solo si algún conexo contiene a <span class="math">x</span> y a <span class="math">y</span>, es decir, si <span class="math">y</span> está en la unión de los conexos que contienen a <span class="math">x</span>. Esa unión es conexa por el <a class="ref" href="#top07-union">Lema 7.13</a> (todos contienen a <span class="math">x</span>) y contiene a cualquier otro conexo que contenga a <span class="math">x</span>: es el más grande. Por el <a class="ref" href="#top07-clausura">Lema 7.14</a>, <span class="math">\overline{C(x)}</span> es conexo y contiene a <span class="math">x</span>, así que <span class="math">\overline{C(x)}\subseteq C(x)</span>: es cerrada. Las clases de una equivalencia forman una partición, y un conexo <span class="math">D</span> con un punto <span class="math">x</span> queda dentro de <span class="math">C(x)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un homeomorfismo lleva componentes en componentes, así que <b>el número de componentes es un invariante topológico</b>. Las componentes son cerradas pero no siempre abiertas: en <span class="math">\mathbb Q</span> son los puntos, y un punto no es abierto en <span class="math">\mathbb Q</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="A la izquierda, tres conexos que pasan por un mismo punto p: un disco, un segmento y un arco; su unión es conexa. A la derecha, un espacio con tres componentes, cada una de un color: un disco, un segmento y un punto aislado. Abajo, los racionales dibujados como puntos sobre una recta: cada componente es un punto y ninguna es abierta.">
+<text x="190.0" y="30.0" class="t t-b" text-anchor="middle">unión con un punto común: conexa</text>
+<circle cx="140.0" cy="150.0" r="52.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<path d="M190.0 150.0 L330.0 80.0" class="ln" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<path d="M190 150 C 230 220, 300 240, 330 200" class="ln" style="stroke:var(--warm);stroke-width:3;fill:none"/>
+<circle cx="190.0" cy="150.0" r="5.0" style="fill:var(--ink);stroke:none"/>
+<text x="176.0" y="176.0" class="t t-b" text-anchor="end">p</text>
+<text x="560.0" y="30.0" class="t t-b" text-anchor="middle">tres componentes</text>
+<circle cx="470.0" cy="140.0" r="50.0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<path d="M560.0 190.0 L650.0 90.0" class="ln" style="stroke:var(--good);stroke-width:3;fill:none"/>
+<circle cx="700.0" cy="160.0" r="6.0" style="fill:var(--warm);stroke:none"/>
+<text x="470.0" y="220.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">C₁</text>
+<text x="600.0" y="210.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">C₂</text>
+<text x="700.0" y="190.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">C₃</text>
+<path d="M60 300 L700 300" class="ln" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<circle cx="69.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="79.2" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="87.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="97.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="106.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="113.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="122.1" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="134.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="141.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="149.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="162.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="168.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="179.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="186.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="196.6" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="203.6" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="214.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="224.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="232.1" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="242.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="250.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="257.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="269.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="277.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="285.2" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="293.1" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="305.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="312.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="322.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="332.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="340.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="350.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="357.6" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="368.2" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="375.8" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="386.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="395.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="401.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="410.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="419.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="431.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="438.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="448.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="456.2" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="466.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="474.5" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="483.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="493.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="502.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="512.6" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="520.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="530.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="539.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="549.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="556.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="563.7" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="575.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="584.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="593.6" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="601.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="610.9" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="617.8" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="629.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="637.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="645.1" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="653.3" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="665.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="675.0" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="680.4" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<circle cx="692.2" cy="300.0" r="2.2" style="fill:var(--ink);stroke:none"/>
+<text x="380.0" y="282.0" class="t t-s" text-anchor="middle">ℚ: cada componente es un punto, y ningún punto es abierto</text>
+<text x="380.0" y="334.0" class="t t-s t-m" text-anchor="middle">las componentes son siempre cerradas, pero no siempre abiertas</text>
+</svg></div><figcaption><b>Uniones y componentes.</b> A la izquierda, tres conexos (un disco, un segmento y un arco) que pasan por un mismo punto <span class="math">p</span>: su unión es conexa. A la derecha, un espacio con tres componentes, cada una en su color: un disco, un segmento y un punto aislado. Abajo, <span class="math">\mathbb Q</span>, donde cada componente es un punto y ninguna es abierta.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Quita un punto: de la recta, del plano y del círculo, y cuenta las componentes que quedan</h3></div><p class="hint">Elige el espacio (la recta, el intervalo <span class="math">[0,1]</span>, el círculo, el plano, la letra Y o el ocho) y mueve el punto que se quita. La página pinta cada componente de lo que queda con un color distinto y cuenta cuántas hay. En el plano dibuja además un camino que rodea el agujero.</p><style>
+[id="07-lab-2"] canvas{max-width:640px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Espacio
+    <select id="t7b-esp">
+      <option value="R">la recta ℝ</option>
+      <option value="I">el intervalo [0, 1]</option>
+      <option value="S">el círculo S¹</option>
+      <option value="P">el plano ℝ²</option>
+      <option value="Y">la letra Y</option>
+      <option value="O">el ocho (dos círculos tangentes)</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+  <label class="ctl">Posición del punto que se quita <output id="t7b-t-o"></output>
+    <input id="t7b-t" type="range" min="0" max="120" step="1" value="60"></label>
+</div>
+<canvas id="t7b-cv" role="img" aria-label="El espacio elegido con un punto quitado, marcado como un círculo vacío naranja. Cada componente de lo que queda se pinta de un color distinto; en el plano se dibuja un camino verde que rodea el agujero."></canvas>
+<p class="hint">Prueba los extremos del intervalo, el centro de la Y y el punto de contacto del ocho: ahí el número de componentes cambia.</p>
+<div class="readout texto" id="t7b-out" aria-live="polite"></div></div></section>
+<section><h2>Conexidad por caminos y el seno del topólogo: conexo pero no por caminos</h2><div class="enunciado enunciado-definicion" id="top07-caminos"><p class="enunciado-t"><b>Definición 7.16</b> <span class="nombre">(conexo por caminos)</span></p><p>Un <b>camino</b> (<i>path</i>) de <span class="math">x</span> a <span class="math">y</span> en <span class="math">X</span> es una función continua <span class="math">\gamma:[0,1]\to X</span> con <span class="math">\gamma(0)=x</span> y <span class="math">\gamma(1)=y</span>. El espacio es <b>conexo por caminos</b> (<i>path-connected</i>) si cada par de puntos se une con un camino.</p></div><div class="enunciado enunciado-proposicion" id="top07-caminos-conexo"><p class="enunciado-t"><b>Proposición 7.17</b> <span class="nombre">(por caminos implica conexo)</span></p><p>Todo espacio conexo por caminos es conexo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-caminos-conexo">Proposición 7.17</a></summary><p>Fija <span class="math">p\in X</span> (si <span class="math">X</span> es vacío no hay nada que probar). Para cada <span class="math">x</span> elige un camino <span class="math">\gamma_x</span> de <span class="math">p</span> a <span class="math">x</span>. Su imagen <span class="math">\gamma_x([0,1])</span> es conexa por el <a class="ref" href="#top07-imagen">Teorema 7.10</a> y contiene a <span class="math">p</span> y a <span class="math">x</span>. Entonces <span class="math">X=\bigcup_x\gamma_x([0,1])</span> es conexo por el <a class="ref" href="#top07-union">Lema 7.13</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los convexos de <span class="math">\mathbb R^n</span> (bolas, cajas, todo <span class="math">\mathbb R^n</span>) son conexos por caminos con el segmento <span class="math">\gamma(t)=(1-t)x+ty</span>. La esfera <span class="math">S^n</span> (<span class="math">n\ge1</span>) también, y la relación «hay un camino de <span class="math">x</span> a <span class="math">y</span>» es de equivalencia (un camino se recorre al revés, y dos se pegan uno detrás del otro); sus clases son las <b>componentes por caminos</b>, cada una dentro de una componente.</p><p>La vuelta de la <a class="ref" href="#top07-caminos-conexo">Proposición 7.17</a> es falsa, y el contraejemplo es un habitante nuevo.</p></div><div class="enunciado enunciado-observacion" id="top07-zoo-seno"><p class="enunciado-t"><b>Observación 7.18</b> <span class="nombre">(Zoológico de espacios, cap. 7: el seno del topólogo)</span></p><p>El <b>seno del topólogo</b> (<i>topologist's sine curve</i>) es <span class="math">S=G\cup L</span>, con</p><div class="math-display" id="eq:top07-seno">G=\{(x,\operatorname{sen}(1/x)):\ 0&lt;x\le1\},\qquad L=\{0\}\times[-1,1].\tag{7.2}</div><p>La gráfica <span class="math">G</span> oscila cada vez más rápido al acercarse al eje vertical, y el segmento <span class="math">L</span> es donde se acumulan esas oscilaciones. Vuelve en el <a href="08-compacidad.html">cap. 8</a>, donde resulta compacto.</p></div><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="La gráfica de seno de 1 sobre x para x entre 0 y 1, en azul, que oscila cada vez más rápido al acercarse al eje vertical hasta volverse una mancha, y el segmento vertical de menos 1 a 1 sobre el eje, en naranja. A la derecha está el punto 1, seno de 1. Una flecha punteada sigue la curva hacia la izquierda: un camino tendría que subir y bajar infinitas veces en un tiempo finito.">
+<defs><marker id="t07d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M50 170 L730 170" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<path d="M70 32.5 L70 307.5" class="ln" style="stroke:var(--muted);stroke-width:1;fill:none"/>
+<rect x="70.0" y="60.0" width="7.7" height="220.0" style="fill:var(--accent);opacity:.55"/>
+<path d="M77.7 60.4 L77.7 60.5 L77.7 64.2 L77.7 71.4 L77.7 81.7 L77.8 94.9 L77.8 110.5 L77.8 128.0 L77.8 146.9 L77.8 166.5 L77.8 186.2 L77.9 205.4 L77.9 223.5 L77.9 239.9 L77.9 253.9 L77.9 265.3 L78.0 273.6 L78.0 278.5 L78.0 280.0 L78.0 277.9 L78.0 272.3 L78.0 263.4 L78.1 251.4 L78.1 236.9 L78.1 220.2 L78.1 201.8 L78.1 182.5 L78.2 162.7 L78.2 143.2 L78.2 124.5 L78.2 107.3 L78.2 92.1 L78.3 79.5 L78.3 69.8 L78.3 63.3 L78.3 60.2 L78.3 60.7 L78.3 64.8 L78.4 72.2 L78.4 82.8 L78.4 96.2 L78.4 112.0 L78.4 129.7 L78.5 148.7 L78.5 168.3 L78.5 188.1 L78.5 207.2 L78.5 225.1 L78.6 241.3 L78.6 255.1 L78.6 266.2 L78.6 274.2 L78.7 278.8 L78.7 279.9 L78.7 277.5 L78.7 271.6 L78.7 262.4 L78.8 250.2 L78.8 235.4 L78.8 218.5 L78.8 200.1 L78.8 180.6 L78.9 160.8 L78.9 141.4 L78.9 122.8 L78.9 105.8 L79.0 90.8 L79.0 78.4 L79.0 69.0 L79.0 62.8 L79.0 60.1 L79.1 61.0 L79.1 65.3 L79.1 73.1 L79.1 84.0 L79.2 97.6 L79.2 113.6 L79.2 131.4 L79.2 150.5 L79.3 170.2 L79.3 189.9 L79.3 208.9 L79.3 226.7 L79.4 242.7 L79.4 256.3 L79.4 267.1 L79.4 274.8 L79.5 279.1 L79.5 279.9 L79.5 277.1 L79.5 270.8 L79.6 261.3 L79.6 248.9 L79.6 233.9 L79.6 216.8 L79.7 198.3 L79.7 178.8 L79.7 159.0 L79.7 139.6 L79.8 121.2 L79.8 104.3 L79.8 89.6 L79.9 77.4 L79.9 68.3 L79.9 62.4 L79.9 60.1 L80.0 61.2 L80.0 65.9 L80.0 74.0 L80.0 85.1 L80.1 99.0 L80.1 115.2 L80.1 133.2 L80.2 152.3 L80.2 172.0 L80.2 191.7 L80.2 210.6 L80.3 228.3 L80.3 244.1 L80.3 257.4 L80.4 268.0 L80.4 275.3 L80.4 279.3 L80.5 279.7 L80.5 276.6 L80.5 270.1 L80.6 260.3 L80.6 247.6 L80.6 232.4 L80.6 215.2 L80.7 196.5 L80.7 176.9 L80.7 157.2 L80.8 137.8 L80.8 119.5 L80.8 102.8 L80.9 88.3 L80.9 76.4 L80.9 67.6 L81.0 62.1 L81.0 60.0 L81.0 61.5 L81.1 66.5 L81.1 74.9 L81.1 86.3 L81.2 100.4 L81.2 116.8 L81.3 134.9 L81.3 154.1 L81.3 173.9 L81.4 193.5 L81.4 212.4 L81.4 229.9 L81.5 245.4 L81.5 258.5 L81.5 268.8 L81.6 275.9 L81.6 279.5 L81.7 279.6 L81.7 276.2 L81.7 269.3 L81.8 259.2 L81.8 246.3 L81.9 230.9 L81.9 213.5 L81.9 194.7 L82.0 175.1 L82.0 155.3 L82.1 136.1 L82.1 117.9 L82.1 101.4 L82.2 87.1 L82.2 75.5 L82.3 66.9 L82.3 61.7 L82.3 60.0 L82.4 61.8 L82.4 67.2 L82.5 75.8 L82.5 87.5 L82.6 101.9 L82.6 118.4 L82.7 136.7 L82.7 156.0 L82.7 175.7 L82.8 195.3 L82.8 214.1 L82.9 231.4 L82.9 246.7 L83.0 259.6 L83.0 269.6 L83.1 276.3 L83.1 279.7 L83.2 279.4 L83.2 275.7 L83.3 268.5 L83.3 258.1 L83.4 244.9 L83.4 229.3 L83.5 211.8 L83.5 192.9 L83.6 173.2 L83.6 153.5 L83.7 134.3 L83.7 116.2 L83.8 99.9 L83.8 85.9 L83.9 74.6 L83.9 66.3 L84.0 61.4 L84.1 60.0 L84.1 62.2 L84.2 67.8 L84.2 76.8 L84.3 88.8 L84.3 103.3 L84.4 120.1 L84.5 138.4 L84.5 157.8 L84.6 177.6 L84.6 197.1 L84.7 215.8 L84.8 232.9 L84.8 248.1 L84.9 260.7 L84.9 270.4 L85.0 276.8 L85.1 279.8 L85.1 279.2 L85.2 275.1 L85.3 267.7 L85.3 257.0 L85.4 243.6 L85.5 227.7 L85.5 210.0 L85.6 191.1 L85.7 171.4 L85.7 151.7 L85.8 132.6 L85.9 114.6 L85.9 98.5 L86.0 84.7 L86.1 73.6 L86.2 65.7 L86.2 61.1 L86.3 60.1 L86.4 62.6 L86.5 68.5 L86.5 77.8 L86.6 90.0 L86.7 104.8 L86.8 121.7 L86.9 140.2 L86.9 159.7 L87.0 179.4 L87.1 198.9 L87.2 217.4 L87.3 234.4 L87.3 249.4 L87.4 261.7 L87.5 271.1 L87.6 277.2 L87.7 279.9 L87.8 279.0 L87.9 274.6 L88.0 266.8 L88.1 255.9 L88.1 242.2 L88.2 226.2 L88.3 208.3 L88.4 189.2 L88.5 169.5 L88.6 149.9 L88.7 130.8 L88.8 113.1 L88.9 97.1 L89.0 83.5 L89.1 72.8 L89.2 65.1 L89.3 60.9 L89.4 60.2 L89.5 63.0 L89.6 69.3 L89.8 78.8 L89.9 91.3 L90.0 106.3 L90.1 123.4 L90.2 142.0 L90.3 161.5 L90.4 181.3 L90.6 200.7 L90.7 219.1 L90.8 235.9 L90.9 250.6 L91.0 262.7 L91.2 271.8 L91.3 277.6 L91.4 280.0 L91.6 278.7 L91.7 274.0 L91.8 265.9 L92.0 254.7 L92.1 240.8 L92.2 224.6 L92.4 206.6 L92.5 187.4 L92.7 167.7 L92.8 148.0 L92.9 129.1 L93.1 111.5 L93.2 95.7 L93.4 82.4 L93.6 71.9 L93.7 64.6 L93.9 60.7 L94.0 60.3 L94.2 63.4 L94.4 70.0 L94.5 79.9 L94.7 92.6 L94.9 107.8 L95.0 125.1 L95.2 143.8 L95.4 163.3 L95.6 183.1 L95.8 202.4 L96.0 220.7 L96.2 237.4 L96.3 251.9 L96.5 263.7 L96.7 272.5 L96.9 278.0 L97.1 280.0 L97.4 278.4 L97.6 273.4 L97.8 265.0 L98.0 253.5 L98.2 239.4 L98.5 222.9 L98.7 204.8 L98.9 185.6 L99.2 165.8 L99.4 146.2 L99.6 127.4 L99.9 109.9 L100.1 94.4 L100.4 81.3 L100.7 71.1 L100.9 64.1 L101.2 60.5 L101.5 60.4 L101.8 63.9 L102.0 70.8 L102.1 73.3 L102.2 76.1 L102.3 79.0 L102.4 82.2 L102.4 85.7 L102.5 89.3 L102.6 93.1 L102.7 97.2 L102.8 101.4 L102.9 105.7 L103.0 110.3 L103.0 115.0 L103.1 119.8 L103.2 124.8 L103.3 129.8 L103.4 135.0 L103.5 140.3 L103.6 145.6 L103.6 151.0 L103.7 156.4 L103.8 161.9 L103.9 167.4 L104.0 172.9 L104.1 178.4 L104.2 183.8 L104.3 189.3 L104.4 194.7 L104.5 200.0 L104.6 205.3 L104.6 210.4 L104.7 215.5 L104.8 220.4 L104.9 225.2 L105.0 229.9 L105.1 234.5 L105.2 238.8 L105.3 243.0 L105.4 247.1 L105.5 250.9 L105.6 254.5 L105.7 257.9 L105.8 261.1 L105.9 264.1 L106.0 266.8 L106.1 269.3 L106.2 271.5 L106.3 273.5 L106.4 275.3 L106.5 276.7 L106.6 277.9 L106.7 278.9 L106.8 279.5 L106.9 279.9 L107.1 280.0 L107.2 279.8 L107.3 279.4 L107.4 278.7 L107.5 277.7 L107.6 276.4 L107.7 274.9 L107.8 273.1 L107.9 271.1 L108.0 268.8 L108.2 266.2 L108.3 263.5 L108.4 260.4 L108.5 257.2 L108.6 253.7 L108.7 250.1 L108.9 246.2 L109.0 242.1 L109.1 237.9 L109.2 233.5 L109.3 228.9 L109.4 224.2 L109.6 219.4 L109.7 214.4 L109.8 209.3 L109.9 204.1 L110.1 198.8 L110.2 193.5 L110.3 188.1 L110.4 182.7 L110.6 177.2 L110.7 171.7 L110.8 166.2 L111.0 160.7 L111.1 155.2 L111.2 149.8 L111.4 144.4 L111.5 139.1 L111.6 133.9 L111.8 128.7 L111.9 123.7 L112.0 118.8 L112.2 114.0 L112.3 109.3 L112.5 104.8 L112.6 100.4 L112.7 96.3 L112.9 92.3 L113.0 88.5 L113.2 84.9 L113.3 81.5 L113.5 78.4 L113.6 75.4 L113.8 72.7 L113.9 70.3 L114.1 68.1 L114.2 66.2 L114.4 64.5 L114.5 63.1 L114.7 61.9 L114.8 61.0 L115.0 60.4 L115.2 60.1 L115.3 60.0 L115.5 60.2 L115.6 60.7 L115.8 61.5 L116.0 62.5 L116.1 63.8 L116.3 65.4 L116.5 67.2 L116.6 69.3 L116.8 71.6 L117.0 74.2 L117.2 77.0 L117.3 80.1 L117.5 83.4 L117.7 86.9 L117.9 90.6 L118.0 94.5 L118.2 98.6 L118.4 102.8 L118.6 107.3 L118.8 111.9 L119.0 116.6 L119.1 121.5 L119.3 126.5 L119.5 131.6 L119.7 136.8 L119.9 142.0 L120.1 147.4 L120.3 152.8 L120.5 158.3 L120.7 163.7 L120.9 169.2 L121.1 174.7 L121.3 180.2 L121.5 185.7 L121.7 191.1 L121.9 196.5 L122.1 201.8 L122.4 207.0 L122.6 212.1 L122.8 217.2 L123.0 222.1 L123.2 226.8 L123.5 231.5 L123.7 236.0 L123.9 240.3 L124.1 244.4 L124.4 248.4 L124.6 252.1 L124.8 255.7 L125.1 259.0 L125.3 262.1 L125.5 265.0 L125.8 267.7 L126.0 270.1 L126.3 272.2 L126.5 274.1 L126.8 275.8 L127.0 277.2 L127.3 278.3 L127.5 279.1 L127.8 279.7 L128.1 280.0 L128.3 280.0 L128.6 279.7 L128.9 279.2 L129.1 278.4 L129.4 277.3 L129.7 275.9 L130.0 274.3 L130.2 272.5 L130.5 270.3 L130.8 268.0 L131.1 265.3 L131.4 262.5 L131.7 259.4 L132.0 256.1 L132.3 252.5 L132.6 248.8 L132.9 244.9 L133.2 240.7 L133.5 236.4 L133.9 232.0 L134.2 227.4 L134.5 222.6 L134.8 217.7 L135.2 212.7 L135.5 207.6 L135.8 202.4 L136.2 197.1 L136.5 191.7 L136.9 186.3 L137.2 180.8 L137.6 175.3 L137.9 169.8 L138.3 164.3 L138.6 158.9 L139.0 153.4 L139.4 148.0 L139.8 142.6 L140.1 137.3 L140.5 132.1 L140.9 127.0 L141.3 122.0 L141.7 117.1 L142.1 112.4 L142.5 107.8 L142.9 103.3 L143.4 99.0 L143.8 94.9 L144.2 91.0 L144.7 87.3 L145.1 83.7 L145.5 80.4 L146.0 77.4 L146.4 74.5 L146.9 71.9 L147.4 69.5 L147.8 67.4 L148.3 65.6 L148.8 64.0 L149.3 62.6 L149.8 61.6 L150.3 60.8 L150.8 60.3 L151.3 60.0 L151.8 60.1 L152.3 60.4 L152.9 60.9 L153.4 61.8 L154.0 62.9 L154.5 64.3 L155.1 66.0 L155.6 67.9 L156.2 70.0 L156.8 72.5 L157.4 75.1 L158.0 78.0 L158.6 81.2 L159.2 84.5 L159.8 88.1 L160.5 91.8 L161.1 95.8 L161.8 100.0 L162.4 104.3 L163.1 108.8 L163.8 113.4 L164.5 118.2 L165.2 123.1 L165.9 128.2 L166.6 133.3 L167.4 138.5 L168.1 143.8 L168.9 149.2 L169.6 154.6 L170.4 160.1 L171.2 165.6 L172.0 171.1 L172.8 176.6 L173.7 182.1 L174.5 187.5 L175.4 192.9 L176.3 198.3 L177.1 203.5 L178.0 208.7 L179.0 213.8 L179.9 218.8 L180.9 223.7 L181.8 228.4 L182.8 233.0 L183.8 237.4 L184.8 241.7 L185.9 245.8 L186.9 249.7 L188.0 253.4 L189.1 256.8 L190.2 260.1 L191.4 263.1 L192.5 266.0 L193.7 268.5 L194.9 270.8 L196.1 272.9 L197.4 274.7 L198.7 276.3 L200.0 277.6 L201.3 278.6 L202.7 279.3 L204.1 279.8 L205.5 280.0 L206.9 279.9 L208.4 279.6 L209.9 278.9 L211.5 278.0 L213.1 276.9 L214.7 275.4 L216.3 273.7 L218.0 271.8 L219.8 269.6 L221.5 267.1 L223.4 264.4 L225.2 261.5 L227.1 258.3 L229.1 254.9 L231.1 251.3 L233.1 247.5 L235.2 243.5 L237.4 239.3 L239.6 235.0 L241.9 230.4 L244.2 225.8 L246.6 221.0 L249.1 216.0 L251.6 211.0 L254.3 205.8 L257.0 200.6 L259.7 195.3 L262.6 189.9 L265.5 184.4 L268.6 179.0 L271.7 173.5 L274.9 168.0 L278.2 162.5 L281.7 157.0 L285.2 151.6 L288.9 146.2 L292.7 140.8 L296.7 135.6 L300.8 130.4 L305.0 125.3 L309.4 120.4 L314.0 115.5 L318.7 110.8 L323.6 106.2 L328.8 101.8 L334.1 97.6 L339.7 93.6 L345.5 89.7 L351.5 86.0 L357.9 82.6 L364.5 79.4 L371.4 76.4 L378.7 73.6 L386.3 71.1 L394.3 68.8 L402.8 66.8 L411.6 65.0 L421.0 63.5 L430.9 62.2 L441.4 61.3 L452.5 60.6 L464.3 60.2 L476.8 60.0 L490.1 60.1 L504.4 60.5 L519.6 61.2 L536.0 62.1 L553.6 63.4 L572.6 64.8 L593.2 66.6 L615.5 68.6 L639.7 70.8 L666.3 73.3 L695.4 76.1 L710.0 77.4" class="ln" style="stroke:var(--accent);stroke-width:1.4;fill:none"/>
+<path d="M70.0 60.0 L70.0 280.0" class="ln" style="stroke:var(--warm);stroke-width:4;fill:none"/>
+<text x="62.0" y="64.0" class="t t-s t-m" text-anchor="end">1</text>
+<text x="62.0" y="284.0" class="t t-s t-m" text-anchor="end">−1</text>
+<text x="60.0" y="162.0" class="t t-b" text-anchor="end" style="fill:var(--warm)">L</text>
+<circle cx="710.0" cy="77.4" r="4.5" style="fill:var(--ink);stroke:none"/>
+<text x="710.0" y="63.4" class="t t-s t-b" text-anchor="end">(1, sen 1)</text>
+<text x="422.0" y="38.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">G: y = sen(1/x), 0 &lt; x ≤ 1</text>
+<path d="M678.0 307.5 C 454.0 329.5, 230.0 329.5, 89.2 302.0" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4" marker-end="url(#t07d6-warm)"/>
+<text x="390.0" y="344.2" class="t t-s" text-anchor="middle" style="fill:var(--warm)">un camino hacia L tendría que oscilar infinitas veces</text>
+</svg></div><figcaption><b>El seno del topólogo.</b> La gráfica de <span class="math">\operatorname{sen}(1/x)</span> para <span class="math">0&lt;x\le1</span> en azul, que se aprieta contra el eje vertical hasta volverse una mancha, y el segmento <span class="math">L=\{0\}\times[-1,1]</span> en naranja. Un camino que sale de <span class="math">(1,\operatorname{sen}1)</span> y sigue la curva hacia la izquierda tiene que subir y bajar infinitas veces en un tiempo finito.</figcaption></figure><div class="enunciado enunciado-teorema" id="top07-seno"><p class="enunciado-t"><b>Teorema 7.19</b> <span class="nombre">(conexo y no conexo por caminos)</span></p><p>El seno del topólogo <span class="math">S</span> es conexo y no es conexo por caminos.</p></div><div class="prose"><p>La idea: <span class="math">S</span> está entre <span class="math">G</span> y su clausura, así que es conexo; un camino que llegara a <span class="math">L</span> desde <span class="math">G</span> tendría que tener una altura con límite en el instante de llegada, y las oscilaciones lo impiden.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-seno">Teorema 7.19</a></summary><p><i>Conexo.</i> <span class="math">G</span> es la imagen del intervalo <span class="math">(0,1]</span> por la función continua <span class="math">x\mapsto(x,\operatorname{sen}(1/x))</span>, así que es conexa. Cada punto <span class="math">(0,y)</span> de <span class="math">L</span> está en <span class="math">\overline G</span>: escribe <span class="math">y=\operatorname{sen}\theta</span> con <span class="math">\theta\in[-\pi/2,\pi/2]</span> y toma <span class="math">x_n=1/(\theta+2\pi n)</span>; entonces <span class="math">(x_n,\operatorname{sen}(1/x_n))=(x_n,y)\to(0,y)</span>. Así <span class="math">G\subseteq S\subseteq\overline G</span>, y <span class="math">S</span> es conexo por el <a class="ref" href="#top07-clausura">Lema 7.14</a>.</p><p><i>No conexo por caminos.</i> Supón que <span class="math">\gamma=(x,y):[0,1]\to S</span> es un camino con <span class="math">\gamma(0)\in L</span> y <span class="math">\gamma(1)=(1,\operatorname{sen}1)</span>. El conjunto <span class="math">L=S\cap(\{0\}\times\mathbb R)</span> es cerrado en <span class="math">S</span>, así que <span class="math">\gamma^{-1}(L)</span> es cerrado en <span class="math">[0,1]</span> y contiene su supremo <span class="math">t_0</span>: <span class="math">\gamma(t_0)\in L</span>, <span class="math">t_0&lt;1</span> y, para <span class="math">t&gt;t_0</span>, <span class="math">\gamma(t)\in G</span>, es decir, <span class="math">x(t)&gt;0</span> e <span class="math">y(t)=\operatorname{sen}(1/x(t))</span>.</p><p>Por la continuidad de <span class="math">y</span> en <span class="math">t_0</span> hay <span class="math">\delta&gt;0</span> tal que <span class="math">|y(t)-y(t_0)|&lt;\tfrac12</span> para <span class="math">t_0\le t\le t_0+\delta</span>. Fija <span class="math">u\in(t_0,t_0+\delta]</span>, con <span class="math">u\le1</span>. La función <span class="math">x</span> es continua en <span class="math">[t_0,u]</span>, vale <span class="math">0</span> en <span class="math">t_0</span> y <span class="math">x(u)&gt;0</span>; por el valor intermedio toma todos los valores de <span class="math">[0,x(u)]</span>. Elige <span class="math">n</span> tan grande que <span class="math">p=1/(\pi/2+2\pi n)</span> y <span class="math">m=1/(3\pi/2+2\pi n)</span> estén en <span class="math">(0,x(u))</span>. Hay <span class="math">s_1,s_2\in(t_0,u]</span> con <span class="math">x(s_1)=p</span> y <span class="math">x(s_2)=m</span>, y entonces <span class="math">y(s_1)=1</span> e <span class="math">y(s_2)=-1</span>. Pero los dos valores están a menos de <span class="math">\tfrac12</span> de <span class="math">y(t_0)</span>, así que <span class="math">2=|y(s_1)-y(s_2)|&lt;1</span>. Contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p><span class="math">S</span> tiene, entonces, una sola componente y dos componentes por caminos, <span class="math">G</span> y <span class="math">L</span>. Además <span class="math">G</span> no es cerrada en <span class="math">S</span>: las componentes por caminos no tienen por qué ser cerradas.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El seno del topólogo: acércate al eje vertical y mira por qué ningún camino llega desde la curva hasta el segmento</h3></div><p class="hint">Mueve el zoom para acercarte al eje vertical: la ventana muestra <span class="math">0\le x\le W</span>. Mueve el punto <span class="math">(0,y_0)</span> del segmento y el radio <span class="math">r</span> de su vecindad. La página marca un punto de la curva dentro de la vecindad, que siempre existe (por eso <span class="math">L\subseteq\overline G</span>), y cuenta las oscilaciones completas de la curva en la ventana, que un camino hacia <span class="math">L</span> tendría que recorrer todas.</p><style>
+[id="07-lab-1"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Zoom: ancho de la ventana W <output id="t7a-z-o"></output>
+    <input id="t7a-z" type="range" min="0" max="4" step="0.01" value="0"></label>
+  <label class="ctl">Punto (0, y₀) del segmento L <output id="t7a-y-o"></output>
+    <input id="t7a-y" type="range" min="-100" max="100" step="1" value="40"></label>
+  <label class="ctl">Radio r de la vecindad (fracción de W) <output id="t7a-r-o"></output>
+    <input id="t7a-r" type="range" min="2" max="60" step="1" value="12"></label>
+</div>
+<div class="btns"><button type="button" id="t7a-mas">Acercar ×10</button><button type="button" id="t7a-ini">Volver a W = 1</button></div>
+<canvas id="t7a-cv" role="img" aria-label="La ventana 0 menor o igual que x menor o igual que W del seno del topólogo: la gráfica de seno de 1 sobre x en azul, que oscila más rápido hacia la izquierda, y el segmento vertical L sobre el eje en naranja. Un círculo marca la vecindad del punto 0, y0 de L y un punto verde marca un punto de la curva dentro de ella."></canvas>
+<p class="hint">Cada vez que acercas el zoom aparecen más oscilaciones completas: la curva nunca se aquieta cerca del eje. La escala horizontal cambia con W; la vertical no.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>G: y = sen(1/x)</span><span><i style="background:var(--warm)"></i>L = {0} × [−1, 1]</span><span><i style="background:var(--good)"></i>punto de G cerca de (0, y₀)</span></div>
+<div class="readout texto" id="t7a-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 520" role="img" aria-label="Diagrama de flujo para decidir si un espacio es conexo. Pregunta 1: hay una función continua no constante a 0 1, o un abierto y cerrado propio; si sí, no es conexo. Si no se encuentra, pregunta 2: es conexo por caminos, convexo o cada par unido por un camino. Pregunta 3: es imagen continua o cociente de un conexo. Pregunta 4: es unión de conexos con un punto común, o está entre un conexo y su clausura. Cualquier sí lleva a conexo. Si todo falla, buscar un punto que falte, como raíz de 2 en Q, para trazar la separación.">
+<defs><marker id="t07d7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="t07d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="t07d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="230.0" y="14.0" width="300.0" height="36.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="36.0" class="t t-b" text-anchor="middle">¿es conexo el espacio X?</text>
+<path d="M380.0 50.0 L380.0 64.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d7-muted)"/>
+<rect x="200.0" y="66.0" width="360.0" height="68.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="89.0" class="t t-s" text-anchor="middle">¿hay f: X → {0, 1} continua</text>
+<text x="380.0" y="104.0" class="t t-s" text-anchor="middle">no constante, o un abierto</text>
+<text x="380.0" y="119.0" class="t t-s" text-anchor="middle">y cerrado propio?</text>
+<path d="M380.0 134.0 L380.0 164.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d7-muted)"/>
+<text x="392.0" y="150.0" class="t t-s t-m" text-anchor="start">no</text>
+<path d="M560.0 100.0 L618.0 100.0" class="ln" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#t07d7-warm)"/>
+<text x="588.0" y="92.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">sí</text>
+<rect x="622.0" y="80.0" width="124.0" height="40.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="684.0" y="104.0" class="t t-s t-b" text-anchor="middle">no es conexo</text>
+<rect x="200.0" y="166.0" width="360.0" height="68.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="189.0" class="t t-s" text-anchor="middle">¿es conexo por caminos?</text>
+<text x="380.0" y="204.0" class="t t-s" text-anchor="middle">(convexo, o cada par</text>
+<text x="380.0" y="219.0" class="t t-s" text-anchor="middle">unido por un camino)</text>
+<path d="M380.0 234.0 L380.0 264.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d7-muted)"/>
+<text x="392.0" y="250.0" class="t t-s t-m" text-anchor="start">no</text>
+<path d="M560.0 200.0 L618.0 200.0" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#t07d7-good)"/>
+<text x="588.0" y="192.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="622.0" y="180.0" width="124.0" height="40.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="684.0" y="204.0" class="t t-s t-b" text-anchor="middle">conexo</text>
+<rect x="200.0" y="266.0" width="360.0" height="68.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="296.5" class="t t-s" text-anchor="middle">¿es imagen continua o</text>
+<text x="380.0" y="311.5" class="t t-s" text-anchor="middle">cociente de un conexo?</text>
+<path d="M380.0 334.0 L380.0 364.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d7-muted)"/>
+<text x="392.0" y="350.0" class="t t-s t-m" text-anchor="start">no</text>
+<path d="M560.0 300.0 L618.0 300.0" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#t07d7-good)"/>
+<text x="588.0" y="292.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="622.0" y="280.0" width="124.0" height="40.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="684.0" y="304.0" class="t t-s t-b" text-anchor="middle">conexo</text>
+<rect x="200.0" y="366.0" width="360.0" height="68.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="389.0" class="t t-s" text-anchor="middle">¿es unión de conexos con un</text>
+<text x="380.0" y="404.0" class="t t-s" text-anchor="middle">punto común, o está entre</text>
+<text x="380.0" y="419.0" class="t t-s" text-anchor="middle">un conexo y su clausura?</text>
+<path d="M560.0 400.0 L618.0 400.0" class="ln" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#t07d7-good)"/>
+<text x="588.0" y="392.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="622.0" y="380.0" width="124.0" height="40.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="684.0" y="404.0" class="t t-s t-b" text-anchor="middle">conexo</text>
+<path d="M380.0 434.0 L380.0 456.0" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#t07d7-muted)"/>
+<text x="392.0" y="450.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="150.0" y="458.0" width="460.0" height="50.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="479.0" class="t t-s" text-anchor="middle">busca el punto que falta para cortar,</text>
+<text x="380.0" y="495.0" class="t t-s" text-anchor="middle">como √2 en ℚ o un hueco entre dos pedazos</text>
+</svg></div><figcaption><b>¿Es conexo este espacio?</b> Un diagrama de flujo. Primera pregunta: ¿hay una función continua no constante a <span class="math">\{0,1\}</span>, o un abierto y cerrado propio? Si sí, no es conexo. Si no se encuentra, segunda: ¿es conexo por caminos (convexo, o cada par unido por un camino)? Tercera: ¿es imagen continua o cociente de un conexo? Cuarta: ¿es unión de conexos con un punto común, o está entre un conexo y su clausura? Cualquier sí lleva a «conexo». Si todo falla, la última caja sugiere buscar un punto que falte, como <span class="math">\sqrt2</span> en <span class="math">\mathbb Q</span>, para trazar la separación.</figcaption></figure></section>
+<section><h2>Conexidad local y local por caminos</h2><div class="enunciado enunciado-definicion" id="top07-local"><p class="enunciado-t"><b>Definición 7.20</b> <span class="nombre">(localmente conexo)</span></p><p><span class="math">X</span> es <b>localmente conexo</b> (<i>locally connected</i>) en <span class="math">x</span> si toda vecindad abierta de <span class="math">x</span> contiene una vecindad abierta conexa de <span class="math">x</span>; es localmente conexo si lo es en cada punto. Con «conexa por caminos» en lugar de «conexa» se define <b>localmente conexo por caminos</b> (<i>locally path-connected</i>).</p></div><div class="prose"><p><span class="math">\mathbb R^n</span> es localmente conexo por caminos: las bolas son convexas. Las dos propiedades, conexo y localmente conexo, son independientes: <span class="math">(0,1)\cup(2,3)</span> es localmente conexo y no conexo, y el peine del topólogo es lo contrario.</p></div><div class="enunciado enunciado-observacion" id="top07-zoo-peine"><p class="enunciado-t"><b>Observación 7.21</b> <span class="nombre">(Zoológico de espacios, cap. 7: el peine del topólogo)</span></p><p>El <b>peine del topólogo</b> (<i>comb space</i>) es</p><div class="math-display" id="eq:top07-peine">P=([0,1]\times\{0\})\cup(\{0\}\times[0,1])\cup\bigcup_{n\ge1}(\{1/n\}\times[0,1]).\tag{7.3}</div><p>Es conexo por caminos: de <span class="math">(1/n,y)</span> se baja a <span class="math">(1/n,0)</span>, se va por la base hasta <span class="math">(0,0)</span> y se sube por el diente del <span class="math">0</span>. Pero no es localmente conexo en los puntos <span class="math">(0,y)</span> con <span class="math">y&gt;0</span>.</p></div><div class="enunciado enunciado-proposicion" id="top07-peine-local"><p class="enunciado-t"><b>Proposición 7.22</b> <span class="nombre">(el peine falla cerca del diente del cero)</span></p><p>Si <span class="math">0&lt;y\le1</span>, el peine <span class="math">P</span> no es localmente conexo en <span class="math">(0,y)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-peine-local">Proposición 7.22</a></summary><p>Sea <span class="math">W=P\cap B((0,y),y/2)</span>, una vecindad abierta de <span class="math">(0,y)</span> en <span class="math">P</span>. Todos sus puntos tienen altura mayor que <span class="math">y/2&gt;0</span>, así que no toca la base: <span class="math">W</span> solo tiene puntos de los dientes <span class="math">x=0</span> y <span class="math">x=1/n</span>. Sea <span class="math">V\subseteq W</span> una vecindad abierta de <span class="math">(0,y)</span>. Como <span class="math">(1/n,y)\to(0,y)</span>, hay un <span class="math">n</span> con <span class="math">(1/n,y)\in V</span>. Elige <span class="math">c</span> con <span class="math">1/(n+1)&lt;c&lt;1/n</span>: ningún punto de <span class="math">W</span> tiene abscisa <span class="math">c</span>. Entonces <span class="math">V\cap\{x&lt;c\}</span> y <span class="math">V\cap\{x&gt;c\}</span> son abiertos en <span class="math">V</span>, disjuntos, cubren <span class="math">V</span> y contienen a <span class="math">(0,y)</span> y a <span class="math">(1/n,y)</span>. <span class="math">V</span> no es conexo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="El peine del topólogo: la base horizontal de 0 a 1 y dientes verticales en x igual a 0 y en x igual a 1 sobre n, cada vez más juntos. Alrededor del punto 0, un medio, un círculo punteado naranja. A la derecha, el zoom de lo que queda dentro del círculo: muchos trozos verticales separados. En verde, el camino que une un tercio, un medio con 0, un medio bajando hasta la base: existe, pero sale de la vecindad.">
+<path d="M90.0 290.0 L470.0 290.0" class="ln" style="stroke:var(--ink);stroke-width:2;fill:none"/>
+<path d="M90.0 290.0 L90.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:2;fill:none"/>
+<path d="M470.0 290.0 L470.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M280.0 290.0 L280.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M216.7 290.0 L216.7 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M185.0 290.0 L185.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M166.0 290.0 L166.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M153.3 290.0 L153.3 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M144.3 290.0 L144.3 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M137.5 290.0 L137.5 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M132.2 290.0 L132.2 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M128.0 290.0 L128.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M124.5 290.0 L124.5 50.0" class="ln" style="stroke:var(--ink);stroke-width:1.2;fill:none"/>
+<path d="M121.7 290.0 L121.7 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M119.2 290.0 L119.2 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M117.1 290.0 L117.1 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M115.3 290.0 L115.3 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M113.8 290.0 L113.8 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M112.4 290.0 L112.4 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M111.1 290.0 L111.1 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M110.0 290.0 L110.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M109.0 290.0 L109.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M108.1 290.0 L108.1 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M107.3 290.0 L107.3 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M106.5 290.0 L106.5 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M105.8 290.0 L105.8 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M105.2 290.0 L105.2 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M104.6 290.0 L104.6 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M104.1 290.0 L104.1 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M103.6 290.0 L103.6 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M103.1 290.0 L103.1 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M102.7 290.0 L102.7 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M102.3 290.0 L102.3 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M101.9 290.0 L101.9 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M101.5 290.0 L101.5 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M101.2 290.0 L101.2 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M100.9 290.0 L100.9 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M100.6 290.0 L100.6 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M100.3 290.0 L100.3 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M100.0 290.0 L100.0 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M99.7 290.0 L99.7 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<path d="M99.5 290.0 L99.5 50.0" class="ln" style="stroke:var(--ink);stroke-width:0.8;fill:none"/>
+<text x="470.0" y="308.0" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="280.0" y="308.0" class="t t-s t-m" text-anchor="middle">1/2</text>
+<text x="216.7" y="308.0" class="t t-s t-m" text-anchor="middle">1/3</text>
+<text x="90.0" y="308.0" class="t t-s t-m" text-anchor="middle">0</text>
+<circle cx="90.0" cy="170.0" r="60.8" style="fill:none;stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4"/>
+<circle cx="90.0" cy="170.0" r="5.0" style="fill:var(--warm);stroke:none"/>
+<text x="80.0" y="174.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">(0, ½)</text>
+<path d="M216.7 170.0 L216.7 285.2 L93.0 285.2 L93.0 170.0" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none;stroke-dasharray:7 4"/>
+<circle cx="216.7" cy="170.0" r="5.0" style="fill:var(--good);stroke:none"/>
+<text x="224.7" y="162.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">(⅓, ½)</text>
+<circle cx="610.0" cy="160.0" r="120.0" style="fill:var(--card);stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4"/>
+<text x="610.0" y="24.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">zoom de la vecindad</text>
+<path d="M499.6 116.0 L499.6 204.0" class="ln" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+<path d="M692.5 75.8 L692.5 244.2" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M668.4 58.1 L668.4 261.9" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M649.6 49.7 L649.6 270.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M634.6 45.5 L634.6 274.5" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M622.3 43.6 L622.3 276.4" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M612.1 43.0 L612.1 277.0" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M603.4 43.2 L603.4 276.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M596.0 43.8 L596.0 276.2" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M589.6 44.7 L589.6 275.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M584.0 45.9 L584.0 274.1" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M579.0 47.1 L579.0 272.9" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M574.6 48.3 L574.6 271.7" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M570.7 49.6 L570.7 270.4" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M567.1 50.9 L567.1 269.1" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M563.9 52.2 L563.9 267.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M561.0 53.5 L561.0 266.5" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M558.3 54.7 L558.3 265.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M555.9 55.9 L555.9 264.1" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M553.6 57.1 L553.6 262.9" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M551.5 58.2 L551.5 261.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M549.6 59.3 L549.6 260.7" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M547.8 60.4 L547.8 259.6" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M546.2 61.4 L546.2 258.6" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M544.6 62.4 L544.6 257.6" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M543.1 63.3 L543.1 256.7" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M541.8 64.3 L541.8 255.7" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M540.5 65.2 L540.5 254.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M539.3 66.0 L539.3 254.0" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M538.2 66.9 L538.2 253.1" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M537.1 67.7 L537.1 252.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M536.1 68.5 L536.1 251.5" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M535.1 69.2 L535.1 250.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M534.2 70.0 L534.2 250.0" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M533.4 70.7 L533.4 249.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M532.5 71.4 L532.5 248.6" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M531.7 72.0 L531.7 248.0" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M531.0 72.7 L531.0 247.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M530.3 73.3 L530.3 246.7" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M529.6 73.9 L529.6 246.1" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M528.9 74.5 L528.9 245.5" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M528.3 75.1 L528.3 244.9" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M527.7 75.6 L527.7 244.4" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M527.2 76.2 L527.2 243.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M526.6 76.7 L526.6 243.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M526.1 77.2 L526.1 242.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M525.6 77.7 L525.6 242.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M525.1 78.2 L525.1 241.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M524.6 78.7 L524.6 241.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M524.1 79.2 L524.1 240.8" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M523.7 79.6 L523.7 240.4" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M523.3 80.1 L523.3 239.9" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M522.9 80.5 L522.9 239.5" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M522.5 80.9 L522.5 239.1" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M522.1 81.3 L522.1 238.7" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<path d="M521.7 81.7 L521.7 238.3" class="ln" style="stroke:var(--accent);stroke-width:1.2;fill:none"/>
+<text x="610.0" y="304.0" class="t t-s" text-anchor="middle" style="fill:var(--accent)">infinitos trozos sin unión entre sí</text>
+</svg></div><figcaption><b>El peine del topólogo y una vecindad rota.</b> La base <span class="math">[0,1]\times\{0\}</span> y los dientes en <span class="math">x=0</span> y <span class="math">x=1/n</span>, cada vez más juntos. Alrededor de <span class="math">(0,\tfrac12)</span>, un círculo punteado; a la derecha, el zoom de lo que queda dentro: infinitos trozos verticales sin conexión entre sí. En verde, el camino que une <span class="math">(\tfrac13,\tfrac12)</span> con <span class="math">(0,\tfrac12)</span> bajando hasta la base: existe, pero sale de la vecindad.</figcaption></figure><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El peine del topólogo: acércate a un punto del borde y mira cómo sus vecindades pequeñas se rompen en infinitos trozos, aunque el espacio sea conexo por caminos: falla la conexidad local</h3></div><p class="hint">Mueve la altura <span class="math">y_0</span> del punto <span class="math">(0,y_0)</span> del diente del cero y achica el radio <span class="math">r</span> de la vecindad. Si <span class="math">r\le y_0</span>, la vecindad no toca la base y se rompe en un trozo por cada diente con <span class="math">1/n&lt;r</span>, más el del cero: infinitos. Si <span class="math">r&gt;y_0</span>, la base une al diente del cero con los dientes cercanos y solo quedan sueltos finitos trozos; achicando <span class="math">r</span> se vuelve al caso anterior. En los puntos de la base, en cambio, la vecindad es de una pieza. El camino verde muestra que <span class="math">(0,y_0)</span> y un diente cercano sí se unen en el peine, pero solo saliendo de la vecindad.</p><style>
+[id="07-lab-4"] canvas{max-width:560px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Altura y₀ del punto (0, y₀) <output id="t7d-y-o"></output>
+    <input id="t7d-y" type="range" min="0" max="100" step="1" value="50"></label>
+  <label class="ctl">Radio r de la vecindad <output id="t7d-r-o"></output>
+    <input id="t7d-r" type="range" min="0" max="300" step="1" value="40"></label>
+</div>
+<canvas id="t7d-cv" role="img" aria-label="Una ventana del peine del topólogo alrededor del punto 0, y0 del diente del cero: los dientes verticales en x igual a 1 sobre n, cada vez más juntos hacia la izquierda, y la base si se ve. El círculo punteado es la vecindad de radio r, y lo que queda dentro se pinta en azul. En verde, el camino que une el punto con un diente cercano bajando por la base."></canvas>
+<p class="hint">La ventana se ajusta al radio: al achicar r te acercas al punto. Cerca del eje los dientes están tan juntos que se dibujan como una franja, pero siguen siendo infinitos segmentos separados.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>el peine</span><span><i style="background:var(--accent)"></i>lo que cae en la vecindad</span><span><i style="background:var(--good)"></i>un camino dentro del peine</span></div>
+<div class="readout texto" id="t7d-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="top07-componentes-abiertas"><p class="enunciado-t"><b>Teorema 7.23</b> <span class="nombre">(componentes en espacios localmente conexos)</span></p><p>Si <span class="math">X</span> es localmente conexo, sus componentes son abiertas. Si <span class="math">X</span> es localmente conexo por caminos, sus componentes por caminos son abiertas y coinciden con las componentes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-componentes-abiertas">Teorema 7.23</a></summary><p>Sea <span class="math">x\in C</span>, una componente. Por la conexidad local hay una vecindad abierta conexa <span class="math">V</span> de <span class="math">x</span>, que está en <span class="math">C</span> por el <a class="ref" href="#top07-componentes">Teorema 7.15</a>. Luego <span class="math">C</span> es abierta.</p><p>Si <span class="math">X</span> es localmente conexo por caminos, el mismo argumento con una vecindad conexa por caminos muestra que cada componente por caminos <span class="math">P(x)</span> es abierta. Su complemento es la unión de las otras componentes por caminos, también abierto, así que <span class="math">P(x)</span> es abierta y cerrada. Por la <a class="ref" href="#top07-caminos-conexo">Proposición 7.17</a>, <span class="math">P(x)</span> es conexa y <span class="math">P(x)\subseteq C(x)</span>; y <span class="math">P(x)\cap C(x)=P(x)</span> es abierto y cerrado en el conexo <span class="math">C(x)</span> y no vacío, así que es todo <span class="math">C(x)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="top07-abiertos-rn"><p class="enunciado-t"><b>Corolario 7.24</b> <span class="nombre">(abiertos conexos de ℝⁿ)</span></p><p>Un abierto conexo de <span class="math">\mathbb R^n</span> es conexo por caminos.</p></div><div class="prose"><p>Es lo que usa el cálculo cuando pide un <b>dominio</b> (abierto y conexo): dos puntos se unen con un camino, incluso con una poligonal, porque las bolas son convexas.</p></div><figure class="fig fig-comparacion" id="07-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Tabla del zoológico frente a la conexidad, con columnas conexo, por caminos y localmente conexo. Q: no, no, no. Sierpinski: sí, sí, sí. La cofinita de R: sí, sí, sí. La recta de Sorgenfrey: no, no, no. El seno del topólogo: sí, no, no. El peine del topólogo: sí, sí, no. El círculo S1: sí, sí, sí. R n: sí, sí, sí.">
+<rect x="80.0" y="20.0" width="600.0" height="36.0" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="280.0" y="42.0" class="t t-s t-b" text-anchor="middle">conexo</text>
+<text x="440.0" y="42.0" class="t t-s t-b" text-anchor="middle">por caminos</text>
+<text x="600.0" y="42.0" class="t t-s t-b" text-anchor="middle">localmente conexo</text>
+<rect x="80.0" y="56.0" width="600.0" height="36.0" style="fill:var(--paper);stroke:none"/>
+<text x="90.0" y="78.0" class="t t-s" text-anchor="start">ℚ</text>
+<text x="280.0" y="78.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="440.0" y="78.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="600.0" y="78.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="90.0" y="114.0" class="t t-s" text-anchor="start">Sierpinski</text>
+<text x="280.0" y="114.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="114.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="600.0" y="114.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="80.0" y="128.0" width="600.0" height="36.0" style="fill:var(--paper);stroke:none"/>
+<text x="90.0" y="150.0" class="t t-s" text-anchor="start">cofinita en ℝ</text>
+<text x="280.0" y="150.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="150.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="600.0" y="150.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="90.0" y="186.0" class="t t-s" text-anchor="start">recta de Sorgenfrey</text>
+<text x="280.0" y="186.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="440.0" y="186.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="600.0" y="186.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="80.0" y="200.0" width="600.0" height="36.0" style="fill:var(--paper);stroke:none"/>
+<text x="90.0" y="222.0" class="t t-s" text-anchor="start">seno del topólogo</text>
+<text x="280.0" y="222.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="222.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="600.0" y="222.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="90.0" y="258.0" class="t t-s" text-anchor="start">peine del topólogo</text>
+<text x="280.0" y="258.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="258.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="600.0" y="258.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="80.0" y="272.0" width="600.0" height="36.0" style="fill:var(--paper);stroke:none"/>
+<text x="90.0" y="294.0" class="t t-s" text-anchor="start">círculo S¹</text>
+<text x="280.0" y="294.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="294.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="600.0" y="294.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="90.0" y="330.0" class="t t-s" text-anchor="start">ℝⁿ</text>
+<text x="280.0" y="330.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="440.0" y="330.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="600.0" y="330.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<path d="M80.0 56.0 L680.0 56.0" class="ln" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<rect x="80.0" y="20.0" width="600.0" height="324.0" rx="4" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="362.0" class="t t-s t-m" text-anchor="middle">las filas del seno y del peine separan las tres propiedades</text>
+</svg></div><figcaption><b>El zoológico frente a la conexidad.</b> Una tabla con columnas «conexo», «por caminos» y «localmente conexo», y una fila por espacio: <span class="math">\mathbb Q</span> (no, no, no), Sierpinski (sí, sí, sí), la cofinita de <span class="math">\mathbb R</span> (sí, sí, sí), <span class="math">\mathbb R_\ell</span> (no, no, no), el seno del topólogo (sí, no, no), el peine (sí, sí, no), <span class="math">S^1</span> y <span class="math">\mathbb R^n</span> (sí, sí, sí). Las dos filas de en medio muestran que las tres propiedades son distintas.</figcaption></figure></section>
+<section><h2>Una aplicación: ℝ y ℝ² no son homeomorfos</h2><div class="prose"><p>Un homeomorfismo <span class="math">h:X\to Y</span> se restringe a un homeomorfismo <span class="math">X\setminus\{p\}\to Y\setminus\{h(p)\}</span>. Así, «cuántas componentes quedan al quitar un punto» es un invariante.</p></div><div class="enunciado enunciado-lema" id="top07-plano-sin-punto"><p class="enunciado-t"><b>Lema 7.25</b> <span class="nombre">(el plano sin un punto)</span></p><p>Para todo <span class="math">p\in\mathbb R^2</span>, el conjunto <span class="math">\mathbb R^2\setminus\{p\}</span> es conexo por caminos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-plano-sin-punto">Lema 7.25</a></summary><p>Sean <span class="math">x</span>, <span class="math">y</span> distintos de <span class="math">p</span>. Si el segmento <span class="math">[x,y]</span> no pasa por <span class="math">p</span>, sirve. Si pasa, <span class="math">x</span>, <span class="math">y</span> y <span class="math">p</span> están en una recta <span class="math">\ell</span>; elige <span class="math">q\notin\ell</span>. El segmento <span class="math">[x,q]</span> corta a <span class="math">\ell</span> solo en <span class="math">x\neq p</span>, y <span class="math">[q,y]</span> solo en <span class="math">y\neq p</span>, así que el camino que recorre <span class="math">[x,q]</span> y luego <span class="math">[q,y]</span> evita a <span class="math">p</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="top07-r-r2"><p class="enunciado-t"><b>Teorema 7.26</b> <span class="nombre">(ℝ y ℝ² no son homeomorfos)</span></p><p>No existe un homeomorfismo entre <span class="math">\mathbb R</span> y <span class="math">\mathbb R^2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top07-r-r2">Teorema 7.26</a></summary><p>Si <span class="math">h:\mathbb R\to\mathbb R^2</span> fuera un homeomorfismo, también lo sería su restricción <span class="math">\mathbb R\setminus\{0\}\to\mathbb R^2\setminus\{h(0)\}</span>. El segundo es conexo por el <a class="ref" href="#top07-plano-sin-punto">Lema 7.25</a> y la <a class="ref" href="#top07-caminos-conexo">Proposición 7.17</a>; el primero no, porque <span class="math">(-\infty,0)</span> y <span class="math">(0,\infty)</span> lo separan. La conexidad es una propiedad topológica: contradicción. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="07-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres paneles. R menos 0: dos rayos de colores distintos, dos componentes. R2 menos p: un plano con un agujero y un camino de x a y que lo rodea pasando por q, una componente. S1 menos p: un arco abierto, una componente. Abajo: si h de R en R2 fuera homeomorfismo, quitar 0 y h de 0 dejaría 2 igual a 1.">
+<defs><marker id="t07d10-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="t07d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="125.0" y="30.0" class="t t-b" text-anchor="middle">ℝ ∖ {0}</text>
+<path d="M115.0 130.0 L20.0 130.0" class="ln" style="stroke:var(--accent);stroke-width:3;fill:none" marker-end="url(#t07d10-accent)"/>
+<path d="M135.0 130.0 L230.0 130.0" class="ln" style="stroke:var(--good);stroke-width:3;fill:none" marker-end="url(#t07d10-good)"/>
+<circle cx="125.0" cy="130.0" r="5.0" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="125.0" y="200.0" class="t t-s t-b" text-anchor="middle">2 componentes</text>
+<text x="380.0" y="30.0" class="t t-b" text-anchor="middle">ℝ² ∖ {p}</text>
+<rect x="280.0" y="50.0" width="200.0" height="140.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="380.0" cy="130.0" r="6.0" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<circle cx="310.0" cy="130.0" r="4.5" style="fill:var(--ink);stroke:none"/>
+<circle cx="450.0" cy="130.0" r="4.5" style="fill:var(--ink);stroke:none"/>
+<text x="310.0" y="150.0" class="t t-s t-b" text-anchor="middle">x</text>
+<text x="450.0" y="150.0" class="t t-s t-b" text-anchor="middle">y</text>
+<circle cx="380.0" cy="70.0" r="4.5" style="fill:var(--good);stroke:none"/>
+<text x="380.0" y="64.0" class="t t-s t-b" text-anchor="middle">q</text>
+<path d="M310.0 130.0 L380.0 72.0 L450.0 130.0" class="ln" style="stroke:var(--good);stroke-width:2.2;fill:none"/>
+<text x="380.0" y="154.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">p</text>
+<text x="380.0" y="220.0" class="t t-s t-b" text-anchor="middle">1 componente</text>
+<text x="635.0" y="30.0" class="t t-b" text-anchor="middle">S¹ ∖ {p}</text>
+<path d="M645.8 181.1 L651.7 179.7 L657.6 177.8 L663.1 175.2 L668.5 172.2 L673.5 168.6 L678.1 164.6 L682.3 160.1 L686.0 155.3 L689.2 150.1 L691.9 144.6 L694.1 138.8 L695.6 132.9 L696.6 126.8 L697.0 120.7 L696.8 114.6 L695.9 108.5 L694.5 102.6 L692.5 96.8 L689.9 91.2 L686.8 85.9 L683.2 81.0 L679.1 76.4 L674.6 72.3 L669.7 68.6 L664.4 65.4 L658.9 62.8 L653.1 60.7 L647.2 59.2 L641.1 58.3 L635.0 58.0 L628.9 58.3 L622.8 59.2 L616.9 60.7 L611.1 62.8 L605.6 65.4 L600.3 68.6 L595.4 72.3 L590.9 76.4 L586.8 81.0 L583.2 85.9 L580.1 91.2 L577.5 96.8 L575.5 102.6 L574.1 108.5 L573.2 114.6 L573.0 120.7 L573.4 126.8 L574.4 132.9 L575.9 138.8 L578.1 144.6 L580.8 150.1 L584.0 155.3 L587.7 160.1 L591.9 164.6 L596.5 168.6 L601.5 172.2 L606.9 175.2 L612.4 177.8 L618.3 179.7 L624.2 181.1" class="ln" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<circle cx="635.0" cy="182.0" r="5.0" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="635.0" y="220.0" class="t t-s t-b" text-anchor="middle">1 componente</text>
+<rect x="110.0" y="250.0" width="540.0" height="60.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="380.0" y="276.0" class="t t-s" text-anchor="middle">si h: ℝ → ℝ² fuera homeomorfismo, también lo sería</text>
+<text x="380.0" y="292.0" class="t t-s" text-anchor="middle">ℝ ∖ {0} → ℝ² ∖ {h(0)}: dos componentes contra una</text>
+</svg></div><figcaption><b>Quitar un punto.</b> Tres paneles. <span class="math">\mathbb R\setminus\{0\}</span>: dos rayos de colores distintos, dos componentes. <span class="math">\mathbb R^2\setminus\{p\}</span>: el plano con un agujero y un camino de <span class="math">x</span> a <span class="math">y</span> que lo rodea pasando por <span class="math">q</span>, una componente. <span class="math">S^1\setminus\{p\}</span>: un arco abierto, una componente. Abajo, la cuenta: si <span class="math">h:\mathbb R\to\mathbb R^2</span> fuera un homeomorfismo, quitar <span class="math">0</span> y <span class="math">h(0)</span> dejaría <span class="math">2=1</span>.</figcaption></figure><div class="prose"><p>El mismo truco muestra que <span class="math">S^1</span> no es homeomorfo a <span class="math">[0,1]</span>, como anunció el <a href="04-espacios-topologicos.html">cap. 4</a>: quitar un punto interior al segmento deja dos componentes, y quitar cualquier punto al círculo deja una. Para <span class="math">\mathbb R^2</span> y <span class="math">\mathbb R^3</span> el truco no alcanza, porque quitar un punto deja una componente en los dos; hace falta la <b>invariancia del dominio</b> (<i>invariance of domain</i>), que también sale de la homología.</p></div><div class="ml"><b>En la práctica</b><p><b>Componentes en el cómputo.</b> El <b>etiquetado de componentes conexas</b> (<i>connected-component labeling</i>) es una de las operaciones básicas del procesamiento de imágenes: <code>scipy.ndimage.label</code>, <code>skimage.measure.label</code> y <code>cv2.connectedComponents</code> de OpenCV reciben una imagen binaria y numeran sus pedazos, por ejemplo para contar células en un microscopio o piezas en una cinta transportadora. En un grafo, <code>scipy.sparse.csgraph.connected_components</code> y <code>networkx.connected_components</code> hacen lo mismo con la relación «hay un camino». El <b>análisis topológico de datos</b> cuenta componentes a varias escalas: la homología persistente de grado 0 de las bibliotecas GUDHI (Geometry Understanding in Higher Dimensions), Ripser o giotto-tda registra cuándo nacen y se fusionan las componentes de una nube de puntos. En robótica, el planificador busca un camino en el <b>espacio de configuraciones</b> (<i>configuration space</i>), y la meta es alcanzable solo si está en la misma componente por caminos que la posición inicial. En el asistente de demostración Lean, mathlib tiene <code>IsConnected</code>, <code>IsPathConnected</code>, <code>connectedComponent</code>, <code>IsPreconnected.image</code> (la imagen continua de un conexo) e <code>intermediate_value_univ</code>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="top07-ejr-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide cuáles son conexos: la hipérbola <span class="math">\{xy=1\}</span>, los ejes <span class="math">\{xy=0\}</span>, <span class="math">(\mathbb Q\times\mathbb R)\cup(\mathbb R\times\mathbb Q)</span> y <span class="math">S^1\setminus\{(1,0)\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Busca caminos, o un corte que deje puntos a los dos lados.</p></details><details class="solucion"><summary>Solución</summary><p>La hipérbola no: los semiplanos <span class="math">\{x&lt;0\}</span> y <span class="math">\{x&gt;0\}</span> la separan. Los ejes sí: son la unión de dos rectas conexas con el punto común <span class="math">(0,0)</span>. El tercero sí, por caminos: de <span class="math">(q,y)</span> con <span class="math">q\in\mathbb Q</span> se baja por la vertical <span class="math">x=q</span> hasta <span class="math">(q,0)</span>, que está en <span class="math">\mathbb R\times\mathbb Q</span>, y se recorre el eje <span class="math">y=0</span>; los puntos de <span class="math">\mathbb R\times\mathbb Q</span> se tratan igual con una horizontal. <span class="math">S^1\setminus\{(1,0)\}</span> sí: es la imagen de <span class="math">(0,2\pi)</span> por <span class="math">t\mapsto(\cos t,\operatorname{sen}t)</span>.</p></details><div class="ejercicio" id="top07-ejr-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que las componentes de un espacio discreto son sus puntos y que todo espacio con la topología indiscreta es conexo por caminos.</p></div><details class="pista"><summary>Pista</summary><p>En la indiscreta, toda función de <span class="math">[0,1]</span> al espacio es continua.</p></details><details class="solucion"><summary>Solución</summary><p>En un discreto, todo subconjunto con dos puntos <span class="math">x\ne y</span> se separa con <span class="math">\{x\}</span> y su complemento, así que los conexos son los puntos. En la indiscreta, la preimagen de <span class="math">\varnothing</span> y de <span class="math">X</span> es <span class="math">\varnothing</span> y <span class="math">[0,1]</span>: cualquier <span class="math">\gamma</span> con <span class="math">\gamma(0)=x</span> y <span class="math">\gamma(1)=y</span> es un camino.</p></details><div class="ejercicio" id="top07-ejr-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">f:S^1\to\mathbb R</span> continua. Demuestra que hay dos puntos antípodas <span class="math">z</span> y <span class="math">-z</span> con <span class="math">f(z)=f(-z)</span>. (En cada momento hay dos puntos opuestos del ecuador con la misma temperatura.)</p></div><details class="pista"><summary>Pista</summary><p>Aplica el valor intermedio a <span class="math">g(z)=f(z)-f(-z)</span> y mira <span class="math">g(-z)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">g</span> es continua y <span class="math">g(-z)=-g(z)</span>. Si <span class="math">g(z_0)=0</span>, listo; si no, <span class="math">g(z_0)</span> y <span class="math">g(-z_0)</span> tienen signos opuestos, y como <span class="math">S^1</span> es conexo el <a class="ref" href="#top07-tvi">Corolario 7.11</a> da un <span class="math">z</span> con <span class="math">g(z)=0</span>. Como consecuencia, ninguna función continua <span class="math">S^1\to\mathbb R</span> es inyectiva.</p></details><div class="ejercicio" id="top07-ejr-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">X</span> e <span class="math">Y</span> son conexos, <span class="math">X\times Y</span> (con la topología producto del <a href="05-productos-y-cocientes.html">cap. 5</a>) es conexo. Deduce que <span class="math">\mathbb R^n</span> es conexo sin usar segmentos.</p></div><details class="pista"><summary>Pista</summary><p>Fija <span class="math">(a,b)</span> y para cada <span class="math">x</span> mira la «cruz» <span class="math">(\{x\}\times Y)\cup(X\times\{b\})</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\{x\}\times Y</span> y <span class="math">X\times\{b\}</span> son homeomorfos a <span class="math">Y</span> y a <span class="math">X</span>, luego conexos, y se cortan en <span class="math">(x,b)</span>: cada cruz <span class="math">T_x</span> es conexa por el <a class="ref" href="#top07-union">Lema 7.13</a>. Todas las cruces contienen a <span class="math">(a,b)</span>, porque <span class="math">(a,b)\in X\times\{b\}</span>, y su unión es <span class="math">X\times Y</span>: es conexo por el mismo lema. Por inducción, <span class="math">\mathbb R^n=\mathbb R^{n-1}\times\mathbb R</span> es conexo.</p></details><div class="ejercicio" id="top07-ejr-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que no existe una función continua e inyectiva <span class="math">f:\mathbb R^2\to\mathbb R</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">f(\mathbb R^2)</span> sería un intervalo; quita un punto de su interior.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(\mathbb R^2)</span> es conexo, luego un intervalo <span class="math">I</span>, con más de un punto porque <span class="math">f</span> es inyectiva. Elige <span class="math">p\in\mathbb R^2</span> con <span class="math">f(p)</span> en el interior de <span class="math">I</span> (si <span class="math">f(a)&lt;f(b)</span>, toma un <span class="math">p</span> del segmento <span class="math">[a,b]</span> con <span class="math">f(a)&lt;f(p)&lt;f(b)</span>, que existe por el valor intermedio sobre ese segmento). Por la inyectividad, <span class="math">f(\mathbb R^2\setminus\{p\})=I\setminus\{f(p)\}</span>, que no es conexo, mientras que <span class="math">\mathbb R^2\setminus\{p\}</span> sí lo es por el <a class="ref" href="#top07-plano-sin-punto">Lema 7.25</a>. Contradice el <a class="ref" href="#top07-imagen">Teorema 7.10</a>.</p></details><div class="ejercicio" id="top07-ejr-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Las letras T, I y O, dibujadas con segmentos y un círculo en el plano, no son homeomorfas entre sí. Demuéstralo quitando puntos.</p></div><details class="pista"><summary>Pista</summary><p>¿Hay un punto cuya ausencia deje tres componentes? ¿Hay un punto cuya ausencia deje una sola?</p></details><details class="solucion"><summary>Solución</summary><p>En la T, quitar el cruce deja tres componentes; en la I y en la O ningún punto lo hace (en la I quedan una o dos, en la O siempre una). En la O, quitar cualquier punto deja una componente; en la I, quitar un punto interior deja dos. Como un homeomorfismo lleva un punto quitado a otro con el mismo número de componentes restantes, las tres son distintas.</p></details><div class="ejercicio" id="top07-ejr-7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el seno del topólogo no es localmente conexo en <span class="math">(0,0)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Imita la <a class="ref" href="#top07-peine-local">Proposición 7.22</a> con <span class="math">W=S\cap B((0,0),\tfrac12)</span> y cortes verticales <span class="math">x=c</span> en los que <span class="math">\operatorname{sen}(1/c)</span> esté lejos de <span class="math">0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">V\subseteq W=S\cap B((0,0),\tfrac12)</span> una vecindad abierta de <span class="math">(0,0)</span> y <span class="math">\varepsilon&gt;0</span> con <span class="math">S\cap B((0,0),\varepsilon)\subseteq V</span>. Hay puntos <span class="math">(x,\operatorname{sen}(1/x))</span> de <span class="math">G</span> con <span class="math">0&lt;x&lt;\varepsilon/2</span> y <span class="math">\operatorname{sen}(1/x)=0</span>, que están en <span class="math">V</span>. Entre <span class="math">0</span> y ese <span class="math">x</span> hay un <span class="math">c</span> con <span class="math">\operatorname{sen}(1/c)=1</span>, y el punto <span class="math">(c,1)</span> no está en <span class="math">W</span>. Entonces <span class="math">V\cap\{x&lt;c\}</span> y <span class="math">V\cap\{x&gt;c\}</span> son abiertos en <span class="math">V</span>, disjuntos, cubren <span class="math">V</span> (los puntos de <span class="math">S</span> con abscisa <span class="math">c</span> quedan fuera de <span class="math">W</span>) y contienen a <span class="math">(0,0)</span> y al punto de <span class="math">G</span> elegido. <span class="math">V</span> no es conexo.</p></details><div class="ejercicio" id="top07-ejr-8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En <span class="math">\mathbb R^\omega</span> con la topología de cajas del <a href="05-productos-y-cocientes.html">cap. 5</a>, sea <span class="math">A</span> el conjunto de las sucesiones acotadas. Demuestra que <span class="math">A</span> y su complemento son abiertos y que, por lo tanto, <span class="math">\mathbb R^\omega</span> con cajas no es conexo. ¿Por qué el argumento falla con la topología producto?</p></div><details class="pista"><summary>Pista</summary><p>Alrededor de una sucesión <span class="math">x</span>, mira la caja <span class="math">\prod_k(x_k-1,x_k+1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">x</span> es acotada, todas las sucesiones de la caja <span class="math">\prod_k(x_k-1,x_k+1)</span> son acotadas; si <span class="math">x</span> no lo es, ninguna lo es. Los dos conjuntos son abiertos, disjuntos y no vacíos: una separación. Con la producto, un abierto básico restringe solo finitas coordenadas y contiene sucesiones acotadas y no acotadas, así que <span class="math">A</span> no es abierto (de hecho, <span class="math">\mathbb R^\omega</span> con la producto es conexo).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a prueba con conexos</h3></div><div class="code-copia"><pre><code>Dame un subconjunto del plano o un espacio del zoológico (Sierpinski, la cofinita, la recta de Sorgenfrey, el seno o el peine del topólogo) y pregúntame si es conexo, conexo por caminos y localmente conexo. Si digo que no, pídeme la separación o el punto donde falla; si digo que sí, pídeme el argumento (caminos, uniones con un punto común, clausura o imagen continua). Corrígeme al final.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de que no hay camino</h3></div><div class="code-copia"><pre><code>Te voy a pasar una demostración de que un espacio no es conexo por caminos. Revisa que el instante de llegada se elija con un supremo o un ínfimo, que la continuidad se use en ese instante y que la contradicción sea concreta. Señala el primer paso débil sin darme la demostración correcta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un espacio es conexo si no se parte en dos abiertos disjuntos, lo que equivale a que toda función continua a <span class="math">\{0,1\}</span> sea constante. En la recta, los conexos son los intervalos, y como la imagen continua de un conexo es conexa, toda función continua real en un conexo cumple el valor intermedio. Cada espacio se reparte en componentes cerradas; conexo por caminos implica conexo, pero el seno del topólogo muestra que no al revés, y el peine que un espacio puede ser de una pieza sin serlo de cerca. Quitando un punto se distinguen <span class="math">\mathbb R</span> y <span class="math">\mathbb R^2</span>. <b>Lo conexo se conserva por funciones continuas: si una función continua toma dos valores, toma todos los de en medio.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hay que exhibir para probar que un espacio no es conexo?</summary><p>Una separación: dos abiertos no vacíos y disjuntos que lo cubren, o una función continua no constante a <span class="math">\{0,1\}</span>.</p></details><details><summary>¿Es conexo el espacio de Sierpinski?</summary><p>Sí: sus dos abiertos no vacíos contienen al punto <span class="math">1</span>, así que no hay dos disjuntos.</p></details><details><summary>¿Por qué el toro es conexo?</summary><p>Porque es cociente del cuadrado, que es conexo, y la proyección al cociente es continua y sobreyectiva.</p></details><details><summary>¿Cuántas componentes y cuántas componentes por caminos tiene el seno del topólogo?</summary><p>Una componente y dos componentes por caminos: la curva <span class="math">G</span> y el segmento <span class="math">L</span>.</p></details><details><summary>¿Por qué un abierto conexo de <span class="math">\mathbb R^n</span> es conexo por caminos?</summary><p>Porque <span class="math">\mathbb R^n</span> es localmente conexo por caminos, y en esos espacios las componentes por caminos son abiertas y coinciden con las componentes.</p></details><details><summary>¿Qué invariante distingue a <span class="math">\mathbb R</span> de <span class="math">\mathbb R^2</span>?</summary><p>El número de componentes que quedan al quitar un punto: dos en <span class="math">\mathbb R</span>, una en <span class="math">\mathbb R^2</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice el teorema de la curva de Jordan y por qué su demostración es mucho más difícil que la de los conexos de la recta?<small>Pista: busca «Jordan curve theorem proof».</small></li><li>¿Cómo puede existir una función continua y sobreyectiva de <span class="math">[0,1]</span> en el cuadrado <span class="math">[0,1]^2</span> (una curva de Peano), si la de este capítulo no puede ser inyectiva?<small>Pista: busca «space-filling curve Hahn–Mazurkiewicz».</small></li><li>¿Qué es el círculo de Varsovia y qué tiene en común con el seno del topólogo?<small>Pista: busca «Warsaw circle».</small></li><li>¿Por qué el conjunto de Cantor es, salvo homeomorfismo, el único espacio métrico compacto, totalmente disconexo y sin puntos aislados?<small>Pista: busca «Brouwer theorem characterization Cantor set».</small></li><li>¿Cómo distingue la invariancia del dominio a <span class="math">\mathbb R^2</span> de <span class="math">\mathbb R^3</span>?<small>Pista: busca «invariance of domain Brouwer».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Connected_space" target="_blank" rel="noopener">Connected space <small>conexidad, componentes, caminos y conexidad local, con ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Topologist%27s_sine_curve" target="_blank" rel="noopener">Topologist's sine curve <small>el seno del topólogo y sus variantes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Comb_space" target="_blank" rel="noopener">Comb space <small>el peine del topólogo y el peine sin un punto, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Locally_connected_space" target="_blank" rel="noopener">Locally connected space <small>conexidad local y local por caminos, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.label.html" target="_blank" rel="noopener">scipy.ndimage.label <small>el etiquetado de componentes conexas de una imagen, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Connected/Basic.html" target="_blank" rel="noopener">mathlib: Topology.Connected.Basic <small>conexos, componentes e imagen continua en el asistente de demostración Lean, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const L=-1.5,R=5.5,EPS=1e-9;
+  let piezas=[],esQ=false,error='',zEsp=null;
+  function parsear(txt){
+    const out=[];error='';
+    const partes=txt.replace(/∪/g,'U').split(/\s*[Uu]\s*/).map(s=>s.trim()).filter(Boolean);
+    if(!partes.length){error='Escribe al menos un intervalo o un punto.';return [];}
+    for(const p of partes){
+      let m=p.match(/^([\[\(])\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*([\]\)])$/);
+      if(m){const a=+m[2],b=+m[3];if(a>b||(a===b&&!(m[1]==='['&&m[4]===']'))){error='El intervalo '+p+' está vacío o al revés.';continue;}
+        out.push({a,b,ca:m[1]==='[',cb:m[4]===']'});continue;}
+      m=p.match(/^\{\s*(-?\d+(?:\.\d+)?(?:\s*[,;]\s*-?\d+(?:\.\d+)?)*)\s*\}$/);
+      if(m){m[1].split(/[,;]/).forEach(v=>{const x=+v;out.push({a:x,b:x,ca:true,cb:true});});continue;}
+      error='No entiendo «'+p+'». Usa [a,b], (a,b), [a,b), (a,b] o {a}.';
+    }
+    const fuera=out.some(I=>I.a<L||I.b>R);
+    if(fuera)error='Usa números entre −1,5 y 5,5 para que se vea en la recta.';
+    return out.filter(I=>I.a>=L&&I.b<=R);
+  }
+  function unir(lista){
+    const s=lista.slice().sort((p,q)=>p.a-q.a||(q.ca-p.ca));const r=[];
+    for(const I of s){
+      const J=r[r.length-1];
+      if(J&&(I.a<J.b-EPS||(Math.abs(I.a-J.b)<EPS&&(J.cb||I.ca)))){
+        if(I.b>J.b+EPS){J.b=I.b;J.cb=I.cb;}else if(Math.abs(I.b-J.b)<EPS)J.cb=J.cb||I.cb;
+        if(Math.abs(I.a-J.a)<EPS)J.ca=J.ca||I.ca;
+      }else r.push(Object.assign({},I));
+    }
+    return r;
+  }
+  const enA=x=>esQ?(x>=0&&x<=2&&zEsp===null):piezas.some(I=>(x>I.a+EPS||(I.ca&&Math.abs(x-I.a)<EPS))&&(x<I.b-EPS||(I.cb&&Math.abs(x-I.b)<EPS)));
+  const z=()=>zEsp!==null?zEsp:+$('#t7c-z').value/100;
+  function revisar(){
+    const zz=z();
+    if(esQ){const izq=zz>0,der=zz<2;return {zz,dentro:enA(zz),izq,der,ok:!enA(zz)&&izq&&der};}
+    const izq=piezas.some(I=>I.a<zz-EPS),der=piezas.some(I=>I.b>zz+EPS);
+    return {zz,dentro:enA(zz),izq,der,ok:!enA(zz)&&izq&&der};
+  }
+  const nombre=I=>I.a===I.b?'{'+dec(I.a,2)+'}':(I.ca?'[':'(')+dec(I.a,2)+', '+dec(I.b,2)+(I.cb?']':')');
+  const dibujar=canvasWidget($('#t7c-cv'),w=>w<520?0.5:0.26,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const pad=18,W=w-2*pad,P=v=>pad+(v-L)/(R-L)*W,y=h*0.5,r=revisar();
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(pad+W,y);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let v=-1;v<=5;v++){ctx.beginPath();ctx.moveTo(P(v),y-4);ctx.lineTo(P(v),y+4);ctx.stroke();ctx.fillText(dec(v,0),P(v),y+28);}
+    // U y V
+    const zz=r.zz;
+    ctx.globalAlpha=.25;ctx.fillStyle=tok('--accent');ctx.fillRect(pad,y-22,P(zz)-pad,12);ctx.fillStyle=tok('--good');ctx.fillRect(P(zz),y+10,pad+W-P(zz),12);ctx.globalAlpha=1;
+    ctx.fillStyle=tok('--accent');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('U',pad+2,y-24);
+    ctx.fillStyle=tok('--good');ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText('V',pad+W-2,y+24);
+    // el conjunto
+    if(esQ){for(let q=1;q<=14;q++)for(let p=0;p<=2*q;p++){if(gcd(p,q)!==1&&p!==0)continue;ctx.beginPath();ctx.arc(P(p/q),y,1.8,0,7);ctx.fillStyle=tok('--ink');ctx.fill();}}
+    else piezas.forEach(I=>{ctx.fillStyle=tok('--ink');if(I.b>I.a)ctx.fillRect(P(I.a),y-3,P(I.b)-P(I.a),6);
+      [[I.a,I.ca],[I.b,I.cb]].forEach(([v,c])=>{ctx.beginPath();ctx.arc(P(v),y,4.5,0,7);if(c){ctx.fillStyle=tok('--ink');ctx.fill();}else{ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.stroke();}});});
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(P(zz),y-30);ctx.lineTo(P(zz),y+30);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(P(zz),y,7,0,7);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.4;ctx.stroke();
+  });
+  function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
+  function leer(){
+    const r=revisar();
+    $('#t7c-z-o').textContent=zEsp!==null&&esQ?'z = √2 ≈ 1,4142':'z = '+dec(r.zz,zEsp!==null?4:2);
+    const mk=(b,t)=>'<span class="'+(b?'ok':'warn')+'">'+(b?'✓ ':'✗ ')+t+'</span>';
+    let h='';
+    if(error)h+='<span class="warn">'+error+'</span>';
+    if(esQ)h+='<span class="big">A = ℚ ∩ [0, 2]</span>';
+    else if(!piezas.length)h+='<span class="big">A = ∅</span><span>El vacío es conexo: no tiene dos pedazos no vacíos.</span>';
+    else h+='<span class="big">A = '+piezas.map(nombre).join(' ∪ ')+'</span>';
+    if(esQ||piezas.length){
+      h+=mk(!r.dentro,'z no está en A'+(r.dentro?(esQ?': el deslizador solo da decimales, que son racionales y están en A':': el corte pasaría por un punto de A, que no estaría ni en U ni en V'):''));
+      h+=mk(r.izq,'hay puntos de A en U = (−∞, z)');h+=mk(r.der,'hay puntos de A en V = (z, ∞)');
+      if(r.ok)h+='<span class="ok">¡Separación! U y V parten a A en dos pedazos no vacíos sin puntos comunes: A no es conexo'+(esQ?'. El corte pasa por √2, un número que a ℚ le falta: cualquier irracional sirve igual.':'.')+'</span>';
+      else if(!esQ&&piezas.length===1)h+='<span>A es un intervalo'+(piezas[0].a===piezas[0].b?' (un punto)':'')+': ningún corte sirve, porque todo z con puntos de A a los dos lados está en A. Es el teorema: los intervalos son conexos.</span>';
+    }
+    $('#t7c-out').innerHTML=h;dibujar();
+  }
+  function aplicar(txt){
+    zEsp=null;
+    if(txt.trim()==='Q'){esQ=true;piezas=[];error='';$('#t7c-txt').value='Q';}
+    else{esQ=false;piezas=unir(parsear(txt));}
+    leer();
+  }
+  $('#t7c-pre').addEventListener('change',()=>{const v=$('#t7c-pre').value;$('#t7c-txt').value=v;aplicar(v);});
+  $('#t7c-ap').addEventListener('click',()=>aplicar($('#t7c-txt').value));
+  $('#t7c-txt').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();aplicar($('#t7c-txt').value);}});
+  $('#t7c-z').addEventListener('input',()=>{zEsp=null;leer();});
+  $('#t7c-bus').addEventListener('click',()=>{
+    zEsp=null;
+    if(esQ){zEsp=Math.SQRT2;leer();return;}
+    if(piezas.length>1){const I=piezas[0],J=piezas[1];const zz=Math.abs(I.b-J.a)<EPS?I.b:(I.b+J.a)/2;$('#t7c-z').value=Math.round(zz*100);
+      if(Math.abs(+$('#t7c-z').value/100-zz)>EPS)zEsp=zz;}
+    leer();
+    if(piezas.length<=1&&!esQ)$('#t7c-out').insertAdjacentHTML('afterbegin','<span class="warn">No hay partición que buscar: A es un intervalo.</span>');
+  });
+  aplicar($('#t7c-txt').value);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const COL=['--accent','--good','--c-apl','--warm'];
+  const T=()=>+$('#t7b-t').value/120;
+  // Cada espacio devuelve: piezas [{pts:[[x,y]...], c:índice de componente}], el punto quitado, el número de componentes y una explicación
+  function modelo(){
+    const e=$('#t7b-esp').value,t=T(),P=[];
+    const arco=(cx,cy,r,a0,a1,c)=>{const pts=[];for(let i=0;i<=80;i++){const a=a0+(a1-a0)*i/80;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}P.push({pts,c});};
+    if(e==='R'){const p=-2.6+5.2*t;P.push({pts:[[-3.2,0],[p-0.08,0]],c:0,fl:'izq'});P.push({pts:[[p+0.08,0],[3.2,0]],c:1,fl:'der'});
+      return {P,q:[p,0],n:2,txt:'Quitar cualquier punto p de ℝ deja (−∞, p) y (p, ∞): dos componentes, siempre.'};}
+    if(e==='I'){const p=-2+4*t,ext=t<=0.001||t>=0.999;
+      if(ext){P.push({pts:t<0.5?[[-2+0.08,0],[2,0]]:[[-2,0],[2-0.08,0]],c:0});return {P,q:[p,0],n:1,txt:'Quitar un extremo deja un intervalo semiabierto: una componente. Los extremos son los únicos puntos así.'};}
+      P.push({pts:[[-2,0],[p-0.08,0]],c:0});P.push({pts:[[p+0.08,0],[2,0]],c:1});return {P,q:[p,0],n:2,txt:'Quitar un punto interior deja dos intervalos: dos componentes.'};}
+    if(e==='S'){const a=2*Math.PI*t;arco(0,0,1.8,a+0.06,a+2*Math.PI-0.06,0);
+      return {P,q:[1.8*Math.cos(a),1.8*Math.sin(a)],n:1,txt:'Quitar cualquier punto del círculo deja un arco abierto, homeomorfo a (0, 1): una componente. Por eso S¹ no es homeomorfo a [0, 1] ni a ℝ.'};}
+    if(e==='P'){const p=[-2+4*t,0.2];return {P,q:p,n:1,plano:true,txt:'El plano sin un punto sigue siendo de una pieza: dos puntos cualesquiera se unen con dos segmentos que pasan por un punto q fuera de su recta. Una componente.'};}
+    if(e==='Y'){const ang=[Math.PI/2,Math.PI/2+2*Math.PI/3,Math.PI/2+4*Math.PI/3],L=2.2;
+      const s=Math.min(2.999,Math.round(3*t*1e6)/1e6),k=Math.floor(s),fr=s-k,dist=L*(1-fr);
+      const tip=fr<0.001;
+      if(t>=0.999){ang.forEach((a,i)=>P.push({pts:[[0.1*Math.cos(a),0.1*Math.sin(a)],[L*Math.cos(a),L*Math.sin(a)]],c:i}));
+        return {P,q:[0,0],n:3,txt:'Quitar el centro de la Y deja tres segmentos sueltos: tres componentes. Ningún punto de ℝ, de [0, 1] ni de S¹ hace eso: la Y no es homeomorfa a ninguno.'};}
+      const a=ang[k],q=[dist*Math.cos(a),dist*Math.sin(a)];
+      ang.forEach((b,i)=>{if(i!==k)P.push({pts:[[0,0],[L*Math.cos(b),L*Math.sin(b)]],c:0});});
+      if(tip){P.push({pts:[[0,0],[(L-0.1)*Math.cos(a),(L-0.1)*Math.sin(a)]],c:0});return {P,q,n:1,txt:'Quitar la punta de un brazo deja una componente.'};}
+      P.push({pts:[[0,0],[(dist-0.1)*Math.cos(a),(dist-0.1)*Math.sin(a)]],c:0});P.push({pts:[[(dist+0.1)*Math.cos(a),(dist+0.1)*Math.sin(a)],[L*Math.cos(a),L*Math.sin(a)]],c:1});
+      return {P,q,n:2,txt:'Quitar un punto de un brazo deja dos componentes: la punta y el resto. Lleva el punto hasta el final del deslizador para quitar el centro.'};}
+    // el ocho: dos círculos de radio 1,1 tangentes en el origen
+    const r=1.1,cen=t<0.5?[-r,0]:[r,0],u=t<0.5?2*t:2*t-1;
+    const a=(t<0.5?0:Math.PI)+2*Math.PI*u,q=[cen[0]+r*Math.cos(a),cen[1]+r*Math.sin(a)];
+    const origen=Math.hypot(q[0],q[1])<0.03;
+    if(origen){arco(-r,0,r,0.07,2*Math.PI-0.07,0);arco(r,0,r,Math.PI+0.07,3*Math.PI-0.07,1);
+      return {P,q:[0,0],n:2,txt:'Quitar el punto de contacto separa los dos círculos: dos componentes (dos arcos abiertos).'};}
+    if(t<0.5){arco(-r,0,r,a+0.07,a+2*Math.PI-0.07,0);arco(r,0,r,0,2*Math.PI,0);}else{arco(r,0,r,a+0.07,a+2*Math.PI-0.07,0);arco(-r,0,r,0,2*Math.PI,0);}
+    return {P,q,n:1,txt:'Quitar un punto distinto del contacto deja una componente: el otro círculo sostiene todo. Busca el punto de contacto con el deslizador.'};
+  }
+  const dibujar=canvasWidget($('#t7b-cv'),w=>w<520?0.75:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const M=modelo(),s=Math.min(w/7.2,h/5.2),X=x=>w/2+x*s,Y=y=>h/2-y*s;
+    if(M.plano){
+      ctx.fillStyle=tok('--accent-soft');ctx.strokeStyle=tok('--accent');ctx.lineWidth=1.4;ctx.fillRect(X(-3.2),Y(2.2),6.4*s,4.4*s);ctx.strokeRect(X(-3.2),Y(2.2),6.4*s,4.4*s);
+      const A=[-2.6,-0.9],B=[2.6,-0.9],qq=[M.q[0],1.6];
+      ctx.strokeStyle=tok('--good');ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(X(A[0]),Y(A[1]));ctx.lineTo(X(qq[0]),Y(qq[1]));ctx.lineTo(X(B[0]),Y(B[1]));ctx.stroke();
+      [A,B].forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),5,0,7);ctx.fillStyle=tok('--ink');ctx.fill();});
+      ctx.beginPath();ctx.arc(X(qq[0]),Y(qq[1]),4,0,7);ctx.fillStyle=tok('--good');ctx.fill();
+      ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.fillText('x',X(A[0]),Y(A[1])+18);ctx.fillText('y',X(B[0]),Y(B[1])+18);ctx.fillStyle=tok('--good');ctx.fillText('q',X(qq[0]),Y(qq[1])-12);
+    }
+    M.P.forEach(pc=>{ctx.strokeStyle=tok(COL[pc.c%4]);ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();pc.pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();
+      if(pc.fl){const p=pc.fl==='izq'?pc.pts[0]:pc.pts[1],dx=pc.fl==='izq'?-1:1;ctx.fillStyle=tok(COL[pc.c%4]);ctx.beginPath();ctx.moveTo(X(p[0])+dx*10,Y(0));ctx.lineTo(X(p[0]),Y(0)-6);ctx.lineTo(X(p[0]),Y(0)+6);ctx.fill();}});
+    ctx.lineCap='butt';
+    ctx.beginPath();ctx.arc(X(M.q[0]),Y(M.q[1]),7,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.6;ctx.stroke();
+  });
+  function leer(){
+    const M=modelo();
+    $('#t7b-t-o').textContent=dec(T(),2);
+    $('#t7b-out').innerHTML='<span class="big">'+M.n+(M.n===1?' componente':' componentes')+'</span><span>'+M.txt+'</span><span>Un homeomorfismo lleva el punto quitado a otro con el mismo número de componentes: ese número es un invariante. ℝ siempre da 2 y ℝ² siempre 1, así que no son homeomorfos.</span>';
+    dibujar();
+  }
+  $('#t7b-t').addEventListener('input',leer);$('#t7b-esp').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const sci=v=>{if(v>=0.01)return dec(v,v>=0.1?2:3);const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return dec(m,1)+'·10^'+e;};
+  const W=()=>Math.pow(10,-(+$('#t7a-z').value));
+  const y0=()=>+$('#t7a-y').value/100;
+  const rr=()=>+$('#t7a-r').value/100*W();
+  // punto de G dentro de B((0,y0), r): x_n = 1/(θ + 2πn) con sen θ = y0 y n el menor que sirve
+  function puntoCercano(){
+    const th=Math.asin(y0()),r=rr();
+    const n=Math.max(1,Math.floor((1/r-th)/(2*Math.PI))+1);
+    const x=1/(th+2*Math.PI*n);
+    return {x,y:Math.sin(1/x),n};
+  }
+  const dibujar=canvasWidget($('#t7a-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const w0=W(),pl=46,pr=14,pt=14,pb=26,pw=w-pl-pr,ph=h-pt-pb;
+    const xa=-0.06*w0,xb=w0,ya=-1.3,yb=1.3;
+    const X=x=>pl+(x-xa)/(xb-xa)*pw,Y=y=>pt+(yb-y)/(yb-ya)*ph;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    [-1,0,1].forEach(v=>{ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();});
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(X(0),pt);ctx.lineTo(X(0),pt+ph);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    [-1,0,1].forEach(v=>ctx.fillText(dec(v,0),pl-6,Y(v)));
+    ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.fillText('0',X(0),pt+ph+6);ctx.fillText(sci(w0),X(w0)-14,pt+ph+6);ctx.fillText(sci(w0/2),X(w0/2),pt+ph+6);
+    // la curva: por columna de píxeles, el mínimo y el máximo de sen(1/x)
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=1.3;ctx.beginPath();
+    let prev=null;
+    for(let px=Math.ceil(X(0))+1;px<=pl+pw;px++){
+      const x1=xa+(px-pl)/pw*(xb-xa),x2=xa+(px+1-pl)/pw*(xb-xa);
+      if(x1<=0)continue;
+      const t1=1/x2,t2=1/x1;let lo,hi;
+      if(t2-t1>=2*Math.PI){lo=-1;hi=1;}
+      else{lo=1;hi=-1;for(let k=0;k<=12;k++){const v=Math.sin(t1+(t2-t1)*k/12);lo=Math.min(lo,v);hi=Math.max(hi,v);}
+        const c1=Math.ceil((t1-Math.PI/2)/(2*Math.PI)),c2=Math.ceil((t1+Math.PI/2)/(2*Math.PI));
+        if(Math.PI/2+2*Math.PI*c1<=t2)hi=1;if(-Math.PI/2+2*Math.PI*c2<=t2)lo=-1;}
+      if(prev!==null){ctx.moveTo(px-0.5,Y(prev));ctx.lineTo(px+0.5,Y((lo+hi)/2));}
+      ctx.moveTo(px+0.5,Y(lo));ctx.lineTo(px+0.5,Y(hi));prev=(lo+hi)/2;
+    }
+    ctx.stroke();
+    // el segmento L
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(X(0),Y(-1));ctx.lineTo(X(0),Y(1));ctx.stroke();
+    // vecindad de (0, y0): bola en la métrica euclídea, dibujada con las dos escalas
+    const r=rr(),cx=X(0),cy=Y(y0()),rx=r/(xb-xa)*pw,ry=r/(yb-ya)*ph;
+    ctx.save();ctx.strokeStyle=tok('--ink');ctx.setLineDash([5,4]);ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();ctx.restore();
+    ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fillStyle=tok('--warm');ctx.fill();
+    const p=puntoCercano();
+    ctx.beginPath();ctx.arc(X(p.x),Y(p.y),5.5,0,7);ctx.fillStyle=tok('--good');ctx.fill();
+  });
+  function leer(){
+    const w0=W(),p=puntoCercano(),r=rr();
+    $('#t7a-z-o').textContent='W = '+sci(w0);
+    $('#t7a-y-o').textContent='y₀ = '+dec(y0(),2);
+    $('#t7a-r-o').textContent='r = '+sci(r);
+    const osc=Math.max(0,Math.floor((1/w0-1)/(2*Math.PI)));
+    const dist=Math.hypot(p.x,p.y-y0());
+    let h='<span class="big">En la ventana 0 &lt; x ≤ '+sci(w0)+', G da infinitas oscilaciones completas'+(w0<1?'; entre x = '+sci(w0)+' y x = 1, fuera de la ventana, solo '+osc.toLocaleString('es'):'')+'</span>';
+    h+='<span class="ok">✓ Un punto de G dentro de la vecindad: x = 1/(θ + 2π·'+p.n+') ≈ '+sci(p.x)+', con sen(1/x) = y₀ = '+dec(y0(),2)+'; su distancia a (0, y₀) es '+sci(dist)+' &lt; r.</span>';
+    h+='<span>Achica r o mueve y₀: siempre aparece otro punto de G, porque cada oscilación pasa por la altura y₀. Por eso (0, y₀) está en la clausura de G y S es conexo.</span>';
+    h+='<span class="warn">Un camino que llegara a L desde G tendría que recorrer todas las oscilaciones antes del instante de llegada: su altura saltaría entre −1 y 1 en intervalos de tiempo cada vez más cortos y no tendría límite. Ningún camino es continuo ahí.</span>';
+    $('#t7a-out').innerHTML=h;dibujar();
+  }
+  ['#t7a-z','#t7a-y','#t7a-r'].forEach(id=>$(id).addEventListener('input',leer));
+  $('#t7a-mas').addEventListener('click',()=>{$('#t7a-z').value=Math.min(4,+$('#t7a-z').value+1);leer();});
+  $('#t7a-ini').addEventListener('click',()=>{$('#t7a-z').value=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>(Object.is(+v.toFixed(d),-0)?0:v).toFixed(d).replace('.',',').replace('-','−');
+  const sci=v=>{if(v>=0.01)return dec(v,v>=0.1?2:3);const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return dec(m,1)+'·10^'+e;};
+  const y0=()=>+$('#t7d-y').value/100;
+  const rad=()=>0.5*Math.pow(10,-(+$('#t7d-r').value)/100);
+  function piezas(){
+    const y=y0(),r=rad();
+    if(y===0)return {n:1,tipo:'base'};
+    if(r<=y)return {n:Infinity,tipo:'lejos'};
+    const c=Math.sqrt(r*r-y*y);let k=0;
+    for(let n=Math.ceil(1/r+1e-12);n<=1e6;n++){const x=1/n;if(x>=r)continue;if(x<c)break;k++;}
+    return {n:1+k,tipo:'base',sueltos:k,c};
+  }
+  const dibujar=canvasWidget($('#t7d-cv'),w=>w<520?1:0.8,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const y=y0(),r=rad(),xa=-r,xb=2*r,s=w/(xb-xa),yc=y,ya=yc-(h/2)/s,yb=yc+(h/2)/s;
+    const X=x=>(x-xa)*s,Y=v=>h/2-(v-yc)*s;
+    const dibPeine=(col,lw,alfa)=>{
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.globalAlpha=alfa;
+      const top=Math.min(1,yb),bot=Math.max(0,ya);
+      if(bot<top){ctx.beginPath();ctx.moveTo(X(0),Y(bot));ctx.lineTo(X(0),Y(top));ctx.stroke();}
+      if(ya<=0&&yb>=0){ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(Math.min(1,xb)),Y(0));ctx.stroke();}
+      if(bot<top){
+        let n=Math.max(1,Math.ceil(1/xb));let franja=null;
+        for(;n<1e7;n++){const x=1/n;if(x>xb)continue;
+          if((1/n-1/(n+1))*s<1.6){franja=x;break;}
+          ctx.beginPath();ctx.moveTo(X(x),Y(bot));ctx.lineTo(X(x),Y(top));ctx.stroke();}
+        if(franja!==null){ctx.globalAlpha=alfa*0.55;ctx.fillRect(X(0),Y(top),X(franja)-X(0),Y(bot)-Y(top));}
+      }
+      ctx.globalAlpha=1;
+    };
+    dibPeine(tok('--muted'),1.2,0.8);
+    ctx.save();ctx.beginPath();ctx.arc(X(0),Y(y),r*s,0,7);ctx.clip();dibPeine(tok('--accent'),2.6,1);ctx.restore();
+    ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(X(0),Y(y),r*s,0,7);ctx.stroke();ctx.restore();
+    // camino: del punto a un diente dentro de la vecindad, bajando por la base
+    const n=Math.ceil(1/r+1e-12)+1,xd=1/n;
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2.4;ctx.setLineDash([7,4]);ctx.beginPath();
+    ctx.moveTo(X(0)+2,Y(y));ctx.lineTo(X(0)+2,Y(0)-2);ctx.lineTo(X(xd)-2,Y(0)-2);ctx.lineTo(X(xd)-2,Y(y));ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(X(xd),Y(y),4.5,0,7);ctx.fillStyle=tok('--good');ctx.fill();
+    ctx.beginPath();ctx.arc(X(0),Y(y),5.5,0,7);ctx.fillStyle=tok('--warm');ctx.fill();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('ventana: x de −'+sci(r)+' a '+sci(xb),6,6);
+  });
+  function leer(){
+    const y=y0(),r=rad(),p=piezas(),n=Math.ceil(1/r+1e-12)+1;
+    $('#t7d-y-o').textContent='y₀ = '+dec(y,2);$('#t7d-r-o').textContent='r = '+sci(r);
+    let h='';
+    if(y===0)h+='<span class="big">Punto de la base: la vecindad es de una pieza</span><span class="ok">✓ Cada diente que entra en la bola baja hasta la base, que los une. En (0, 0) el peine sí es localmente conexo.</span>';
+    else if(p.n===Infinity)h+='<span class="big">r = '+sci(r)+' ≤ y₀ = '+dec(y,2)+': infinitos trozos</span><span class="warn">✗ La vecindad no toca la base. Lo que queda dentro son segmentos verticales, uno por cada diente con 1/n &lt; r (todos los n ≥ '+Math.ceil(1/r+1e-12)+') más el del cero, sin nada que los una. Ninguna vecindad abierta más chica arregla esto: el peine no es localmente conexo en (0, '+dec(y,2)+').</span>';
+    else h+='<span class="big">r = '+sci(r)+' &gt; y₀: la base entra en la vecindad</span><span>La base une al diente del cero con los dientes que bajan hasta ella dentro de la bola'+(p.sueltos?', pero quedan '+p.sueltos+' trozos sueltos (dientes que entran en la bola sin llegar a la base dentro de ella)':'')+'. Achica r por debajo de y₀ y la vecindad se rompe en infinitos trozos.</span>';
+    if(y>0)h+='<span class="ok">✓ El peine es conexo por caminos: el camino verde va de (0, '+dec(y,2)+') al diente 1/'+n+' bajando hasta la base y subiendo, pero sale de la vecindad. Conexo por caminos no da conexidad local.</span>';
+    $('#t7d-out').innerHTML=h;dibujar();
+  }
+  ['#t7d-y','#t7d-r'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>

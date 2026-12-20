@@ -4,7 +4,7 @@ Espacios métricos y topológicos, de la topología de Rⁿ a los axiomas de sep
 
 **Ver en línea:** https://aaramirez.github.io/mate-topologia/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 10 capítulos con laboratorios interactivos, diagramas, ejercicios resueltos y prácticas.
 
 | # | Capítulo |
 |---|---|

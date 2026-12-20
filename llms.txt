@@ -9,3 +9,25 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-topologia/temario.md)
+
+## Parte 1 · Espacios métricos
+
+- [01. Espacios métricos](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.md)
+- [02. Convergencia y completitud](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.md)
+- [03. Compacidad en Rⁿ](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.md)
+
+## Parte 2 · Espacios topológicos
+
+- [04. Espacios topológicos](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.md)
+- [05. Productos y cocientes](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.md)
+- [06. Axiomas de separación](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.md)
+
+## Parte 3 · Conexidad y compacidad
+
+- [07. Conexidad](https://aaramirez.github.io/mate-topologia/07-conexidad.md)
+- [08. Compacidad](https://aaramirez.github.io/mate-topologia/08-compacidad.md)
+
+## Parte 4 · Estructuras sobre la topología
+
+- [09. Grupos topológicos](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.md)
+- [10. Espacios de funciones](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.md)

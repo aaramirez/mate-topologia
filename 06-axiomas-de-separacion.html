@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Axiomas de separación · Topología · Topología</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Espacios métricos y topológicos, de la topología de Rⁿ a los axiomas de separación, la conexidad, la compacidad, los grupos topológicos y los espacios de funciones, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="axiomas-de-separacion">
+<header class="topbar"><a class="brand" href="index.html"><b>Topología</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 10</span><h1>Axiomas de separación: Hausdorff, regulares y normales</h1><p class="lede">En la topología cofinita de la recta, la sucesión 1, 2, 3, … converge a 0, a π y a cualquier otro número a la vez. Los axiomas de separación miden cuánto se pueden apartar los puntos y los cerrados con abiertos, y ordenan los espacios en una escalera: T₀, T₁, Hausdorff, regular y normal. Arriba de todo están los espacios métricos. El capítulo demuestra que en un Hausdorff los límites son únicos, que todo métrico es normal y los dos teoremas que convierten la separación con abiertos en separación con funciones: el lema de Urysohn, con los racionales diádicos, y el teorema de extensión de Tietze. Cierra con la pregunta de cuándo una topología viene de una métrica.</p><p class="descargas"><a href="06-axiomas-de-separacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="04-espacios-topologicos.html">cap. 4</a> aparecieron espacios donde la intuición de <span class="math">\mathbb R^n</span> falla: la topología cofinita, el espacio de Sierpinski, la de Zariski. En el <a href="05-productos-y-cocientes.html">cap. 5</a>, la recta con dos orígenes. Lo que les falta es la capacidad de <b>separar</b>: apartar dos puntos, o un punto y un cerrado, o dos cerrados, con abiertos disjuntos. Este capítulo ordena esa capacidad en una escalera y muestra qué se gana en cada escalón. El premio está arriba: en un espacio normal hay funciones continuas que valen <span class="math">0</span> en un cerrado y <span class="math">1</span> en otro, y toda función continua en un cerrado se extiende a todo el espacio.</p></div></section>
+<section><h2>T₀, T₁ y Hausdorff: separar puntos con abiertos</h2><div class="analogia"><b>Imagínalo así</b><p>Dos personas en un edificio. Con la exigencia mínima, al menos una tiene un cuarto donde la otra no entra. Con una más fuerte, cada una tiene un cuarto sin la otra, aunque los cuartos se crucen. Con la más fuerte, cada una tiene su cuarto y los dos cuartos no comparten nada: se puede cerrar una puerta entre ellas. Los cuartos son los abiertos, y las tres exigencias son T₀, T₁ y Hausdorff.</p></div><div class="enunciado enunciado-definicion" id="top06-t012"><p class="enunciado-t"><b>Definición 6.1</b> <span class="nombre">(T₀, T₁ y Hausdorff)</span></p><p>Un espacio topológico <span class="math">X</span> es:</p><ul><li><b>T₀</b> (<i>Kolmogorov space</i>) si para cada par de puntos distintos hay un abierto que contiene a uno y no al otro;</li><li><b>T₁</b> (<i>Fréchet space</i>, <i>accessible space</i>) si para cada par <span class="math">x\neq y</span> hay un abierto que contiene a <span class="math">x</span> y no a <span class="math">y</span> (y otro con los papeles cambiados);</li><li><b>de Hausdorff</b> o <b>T₂</b> (<i>Hausdorff space</i>) si para cada par <span class="math">x\neq y</span> hay abiertos disjuntos <span class="math">U\ni x</span> y <span class="math">V\ni y</span>.</li></ul></div><div class="prose"><p>Cada propiedad implica la anterior. Felix Hausdorff puso la tercera entre los axiomas de los espacios topológicos en su libro <i>Grundzüge der Mengenlehre</i> (1914); hoy es una propiedad aparte, porque los espacios que no la cumplen (como la topología de Zariski de la geometría algebraica) también importan.</p></div><figure class="fig fig-comparacion" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 270" role="img" aria-label="Tres paneles con los mismos dos puntos x, en azul, e y, en verde. En T0, una sola mancha azul alrededor de x que deja fuera a y. En T1, dos manchas que se superponen en el medio: la azul contiene a x y no a y, la verde contiene a y y no a x. En Hausdorff, dos manchas separadas por un espacio en blanco.">
+<rect x="20.0" y="40.0" width="220.0" height="170.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="130.0" y="28.0" class="t t-b" text-anchor="middle">T₀</text>
+<ellipse cx="85" cy="125" rx="52" ry="40" transform="rotate(0 85 125)" style="fill:var(--accent-soft);fill-opacity:.55;stroke:var(--accent);stroke-width:1.8"/>
+<circle cx="90.0" cy="125.0" r="5.0" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<circle cx="170.0" cy="125.0" r="5.0" style="fill:var(--good);stroke:none;stroke-width:1.4"/>
+<text x="90.0" y="147.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">x</text>
+<text x="170.0" y="147.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">y</text>
+<text x="130.0" y="235.0" class="t t-s t-m" text-anchor="middle">un abierto distingue</text>
+<rect x="270.0" y="40.0" width="220.0" height="170.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="380.0" y="28.0" class="t t-b" text-anchor="middle">T₁</text>
+<ellipse cx="352" cy="125" rx="62" ry="44" transform="rotate(0 352 125)" style="fill:var(--accent-soft);fill-opacity:.55;stroke:var(--accent);stroke-width:1.8"/>
+<ellipse cx="408" cy="125" rx="62" ry="44" transform="rotate(0 408 125)" style="fill:var(--good-soft);fill-opacity:.55;stroke:var(--good);stroke-width:1.8"/>
+<circle cx="340.0" cy="125.0" r="5.0" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<circle cx="420.0" cy="125.0" r="5.0" style="fill:var(--good);stroke:none;stroke-width:1.4"/>
+<text x="340.0" y="147.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">x</text>
+<text x="420.0" y="147.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">y</text>
+<text x="380.0" y="235.0" class="t t-s t-m" text-anchor="middle">cada uno con su abierto</text>
+<rect x="520.0" y="40.0" width="220.0" height="170.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630.0" y="28.0" class="t t-b" text-anchor="middle">Hausdorff (T₂)</text>
+<ellipse cx="582" cy="125" rx="36" ry="40" transform="rotate(0 582 125)" style="fill:var(--accent-soft);fill-opacity:.55;stroke:var(--accent);stroke-width:1.8"/>
+<ellipse cx="678" cy="125" rx="36" ry="40" transform="rotate(0 678 125)" style="fill:var(--good-soft);fill-opacity:.55;stroke:var(--good);stroke-width:1.8"/>
+<circle cx="590.0" cy="125.0" r="5.0" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<circle cx="670.0" cy="125.0" r="5.0" style="fill:var(--good);stroke:none;stroke-width:1.4"/>
+<text x="590.0" y="147.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">x</text>
+<text x="670.0" y="147.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">y</text>
+<text x="630.0" y="235.0" class="t t-s t-m" text-anchor="middle">abiertos disjuntos</text>
+<text x="380.0" y="262.0" class="t t-s t-m" text-anchor="middle">cada panel implica al de su izquierda</text>
+</svg></div><figcaption><b>Separar dos puntos: tres grados.</b> Tres paneles con los mismos dos puntos <span class="math">x</span> (azul) e <span class="math">y</span> (verde). En T₀, un solo abierto, una mancha azul alrededor de <span class="math">x</span> que deja fuera a <span class="math">y</span>. En T₁, dos manchas que se superponen en el medio: la azul contiene a <span class="math">x</span> y no a <span class="math">y</span>, la verde contiene a <span class="math">y</span> y no a <span class="math">x</span>. En Hausdorff, dos manchas separadas por un espacio en blanco.</figcaption></figure><div class="enunciado enunciado-proposicion" id="top06-t1-cerrados"><p class="enunciado-t"><b>Proposición 6.2</b> <span class="nombre">(T₁ es tener los puntos cerrados)</span></p><p><span class="math">X</span> es T₁ si y solo si cada conjunto <span class="math">\{x\}</span> es cerrado.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-t1-cerrados">Proposición 6.2</a></summary><p>(⇒) Si <span class="math">y\neq x</span>, hay un abierto <span class="math">U_y</span> con <span class="math">y\in U_y</span> y <span class="math">x\notin U_y</span>. Entonces <span class="math">X\setminus\{x\}=\bigcup_{y\neq x}U_y</span> es abierto. (⇐) Si <span class="math">\{y\}</span> es cerrado, <span class="math">X\setminus\{y\}</span> es un abierto que contiene a <span class="math">x</span> y no a <span class="math">y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="top06-hausdorff-hereda"><p class="enunciado-t"><b>Proposición 6.3</b> <span class="nombre">(subespacios y productos de Hausdorff)</span></p><p>Todo subespacio de un Hausdorff es Hausdorff, y un producto de espacios de Hausdorff, con la topología producto, es Hausdorff.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-hausdorff-hereda">Proposición 6.3</a></summary><p>Si <span class="math">A\subseteq X</span> y <span class="math">x\neq y</span> están en <span class="math">A</span>, los abiertos disjuntos <span class="math">U</span>, <span class="math">V</span> de <span class="math">X</span> dan los abiertos relativos disjuntos <span class="math">U\cap A</span>, <span class="math">V\cap A</span>. En un producto, si <span class="math">x\neq y</span>, difieren en alguna coordenada <span class="math">\beta</span>: <span class="math">x_\beta\neq y_\beta</span>. Si <span class="math">U</span>, <span class="math">V</span> son abiertos disjuntos de <span class="math">X_\beta</span> con <span class="math">x_\beta\in U</span> e <span class="math">y_\beta\in V</span>, entonces <span class="math">\pi_\beta^{-1}(U)</span> y <span class="math">\pi_\beta^{-1}(V)</span> son abiertos disjuntos del producto (<a href="05-productos-y-cocientes.html">cap. 5</a>) que separan a <span class="math">x</span> y a <span class="math">y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los cocientes no heredan la propiedad: la recta con dos orígenes es un cociente de dos rectas.</p></div><div class="enunciado enunciado-observacion" id="top06-zoo-puntos"><p class="enunciado-t"><b>Observación 6.4</b> <span class="nombre">(Zoológico de espacios: cuatro visitas en el escalón de los puntos)</span></p><ul><li><b>El espacio de Sierpinski</b> <span class="math">\{0,1\}</span>, con abiertos <span class="math">\varnothing,\{1\},\{0,1\}</span>, es <b>T₀ y no T₁</b>: <span class="math">\{1\}</span> contiene a <span class="math">1</span> y no a <span class="math">0</span>, pero el único abierto que contiene a <span class="math">0</span> es el espacio entero. Ilustra que T₀ no basta para que los puntos sean cerrados: <span class="math">\{1\}</span> no lo es.</li><li><b>El espacio de cuatro puntos</b> <span class="math">X=\{a,b,c,d\}</span>, cuyos abiertos son <span class="math">\varnothing</span>, <span class="math">\{a\}</span>, <span class="math">\{a,b\}</span>, <span class="math">\{c\}</span>, <span class="math">\{a,c\}</span>, <span class="math">\{a,b,c\}</span> y <span class="math">X</span> (el del laboratorio del <a href="04-espacios-topologicos.html">cap. 4</a>) es T₀ y <b>no es T₁</b>: todo abierto que contiene a <span class="math">d</span> es <span class="math">X</span>, y contiene a <span class="math">a</span>.</li><li><b>La topología de Zariski</b> en <span class="math">\mathbb R</span>, que coincide con la cofinita, es T₁ y <b>no es Hausdorff</b> (lo demuestra la sección siguiente). Ilustra por qué la geometría algebraica trabaja con espacios que no son Hausdorff.</li><li><b>La recta con dos orígenes</b> del <a href="05-productos-y-cocientes.html">cap. 5</a> es <b>T₁ y no Hausdorff</b>. Es T₁: el complemento de <span class="math">\{0\}</span> tiene como preimagen la unión de <span class="math">(\mathbb R\setminus\{0\})\times\{0\}</span> y <span class="math">\mathbb R\times\{1\}</span>, que es abierta, y lo mismo para los demás puntos. No es Hausdorff: las vecindades de <span class="math">0</span> y <span class="math">0'</span> siempre se cortan. Como es localmente euclídea, ilustra por qué la definición de <b>variedad</b> (<i>manifold</i>) exige además la propiedad de Hausdorff (<a href="https://aaramirez.github.io/mate-geometria-diferencial/temario.html" target="_blank" rel="noopener">Geometría diferencial</a>).</li></ul></div></section>
+<section><h2>En un Hausdorff los límites son únicos; en la cofinita no</h2><div class="prose"><p>En la recta, una sucesión no puede acercarse a dos números a la vez, porque a la larga tendría que estar en dos intervalos disjuntos. El argumento solo usa abiertos disjuntos.</p></div><div class="enunciado enunciado-teorema" id="top06-limites-unicos"><p class="enunciado-t"><b>Teorema 6.5</b> <span class="nombre">(unicidad de los límites)</span></p><p>En un espacio de Hausdorff, una sucesión converge a lo sumo a un punto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-limites-unicos">Teorema 6.5</a></summary><p>Supón <span class="math">x_n\to x</span> y <span class="math">x_n\to y</span> con <span class="math">x\neq y</span>. Sean <span class="math">U\ni x</span> y <span class="math">V\ni y</span> abiertos disjuntos. Hay un <span class="math">N_1</span> con <span class="math">x_n\in U</span> para <span class="math">n\ge N_1</span> y un <span class="math">N_2</span> con <span class="math">x_n\in V</span> para <span class="math">n\ge N_2</span>. Para <span class="math">n\ge\max(N_1,N_2)</span>, <span class="math">x_n\in U\cap V=\varnothing</span>: imposible. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="A la izquierda, en un espacio de Hausdorff, dos abiertos disjuntos alrededor de L y de L prima, y una sucesión cuyos puntos se amontonan dentro del abierto de L: la cola no puede estar también en el de L prima. A la derecha, en la topología cofinita, la recta con los enteros 1, 2, 3 y siguientes marcados y dos abiertos dibujados como bandas con unos pocos huecos: los dos contienen a todos los enteros desde uno en adelante.">
+<text x="190.0" y="28.0" class="t t-b" text-anchor="middle">Hausdorff: un solo límite</text>
+<ellipse cx="130" cy="150" rx="70" ry="60" transform="rotate(0 130 150)" style="fill:var(--accent-soft);fill-opacity:.55;stroke:var(--accent);stroke-width:1.8"/>
+<ellipse cx="285" cy="150" rx="60" ry="55" transform="rotate(0 285 150)" style="fill:var(--good-soft);fill-opacity:.55;stroke:var(--good);stroke-width:1.8"/>
+<circle cx="130.0" cy="150.0" r="5.0" style="fill:var(--ink);stroke:none;stroke-width:1.4"/>
+<text x="130.0" y="172.0" class="t t-b" text-anchor="middle">L</text>
+<circle cx="285.0" cy="150.0" r="5.0" style="fill:var(--ink);stroke:none;stroke-width:1.4"/>
+<text x="285.0" y="172.0" class="t t-b" text-anchor="middle">L′</text>
+<circle cx="102.5" cy="187.7" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="111.6" cy="123.9" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="158.6" cy="150.4" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="118.0" cy="165.8" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="120.8" cy="136.4" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="146.7" cy="150.4" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="122.2" cy="159.9" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="124.0" cy="140.7" r="3.0" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<text x="190.0" y="250.0" class="t t-s t-m" text-anchor="middle">la cola está en el abierto de L,</text>
+<text x="190.0" y="266.0" class="t t-s t-m" text-anchor="middle">que no toca al de L′</text>
+<text x="570.0" y="28.0" class="t t-b" text-anchor="middle">cofinita: todos los límites</text>
+<rect x="400.0" y="100.0" width="340.0" height="14.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="400.0" y="206.0" width="340.0" height="14.0" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<circle cx="430.0" cy="107.0" r="5.0" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="520.0" cy="107.0" r="5.0" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="690.0" cy="107.0" r="5.0" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="470.0" cy="213.0" r="5.0" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<circle cx="600.0" cy="213.0" r="5.0" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<circle cx="640.0" cy="213.0" r="5.0" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<path d="M400.0 160.0 L740.0 160.0" class="ln" style="stroke:var(--muted);stroke-width:1.3"/>
+<circle cx="415.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="443.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="471.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="499.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="527.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="555.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="583.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="611.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="639.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="667.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<circle cx="695.0" cy="160.0" r="3.5" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<text x="415.0" y="180.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="695.0" y="180.0" class="t t-s t-mono" text-anchor="middle">11</text>
+<text x="570.0" y="255.0" class="t t-s t-m" text-anchor="middle">cada abierto excluye finitos puntos:</text>
+<text x="570.0" y="271.0" class="t t-s t-m" text-anchor="middle">contiene a todos los términos desde algún n</text>
+</svg></div><figcaption><b>Por qué el límite es único, y cuándo deja de serlo.</b> A la izquierda, en un Hausdorff, dos abiertos disjuntos alrededor de <span class="math">L</span> y de <span class="math">L'</span> y una sucesión cuyos puntos se amontonan en el de <span class="math">L</span>: la cola no puede estar también en el de <span class="math">L'</span>. A la derecha, en la cofinita, la recta con los enteros <span class="math">1,2,3,\dots</span> marcados y dos abiertos, cada uno la recta menos unos pocos puntos (dibujados como huecos): los dos contienen todos los enteros desde uno en adelante.</figcaption></figure><div class="prose"><p>La cofinita es el ejemplo opuesto: es T₁, porque los finitos son cerrados, pero dos abiertos no vacíos nunca son disjuntos.</p></div><div class="enunciado enunciado-observacion" id="top06-zoo-cofinita"><p class="enunciado-t"><b>Observación 6.6</b> <span class="nombre">(Zoológico de espacios: vuelve la topología cofinita)</span></p><p>Esta visita ilustra la hipótesis «Hausdorff» del <a class="ref" href="#top06-limites-unicos">Teorema 6.5</a>. En <span class="math">\mathbb R</span> con la cofinita, si <span class="math">U=\mathbb R\setminus F</span> y <span class="math">V=\mathbb R\setminus G</span> con <span class="math">F</span>, <span class="math">G</span> finitos, entonces <span class="math">U\cap V=\mathbb R\setminus(F\cup G)</span>, que es infinito: <b>T₁ y no Hausdorff</b>. Y la sucesión <span class="math">x_n=n</span> <b>converge a todos los puntos</b>. Sea <span class="math">p\in\mathbb R</span> y <span class="math">U=\mathbb R\setminus F</span> un abierto que contiene a <span class="math">p</span>. Como <span class="math">F</span> es finito, solo finitos términos <span class="math">x_n</span> están en <span class="math">F</span>; si <span class="math">N</span> es mayor que todos ellos, para <span class="math">n\ge N</span> se tiene <span class="math">x_n\in U</span>. Así <span class="math">x_n\to p</span> para todo <span class="math">p</span>. La única forma de que una sucesión no converja aquí es que repita un valor infinitas veces.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una sucesión en la topología cofinita que converge a todos los puntos a la vez</h3></div><p class="hint">Elige un punto <span class="math">p</span> y arma un abierto cofinito que lo contiene: toca la recta para agregar o quitar puntos del conjunto finito <span class="math">F</span> que se excluye. La lectura dice desde qué <span class="math">n</span> todos los términos <span class="math">x_n=n</span> están en <span class="math">\mathbb R\setminus F</span>. Cambia a la topología usual y mira lo contrario: con el intervalo <span class="math">(p-\varepsilon,p+\varepsilon)</span>, la sucesión se va y no vuelve.</p><style>
+[id="06-lab-2"] canvas{max-width:720px;margin:0 auto;display:block;touch-action:manipulation}
+</style>
+<div class="opciones">
+  <label>Topología de la recta
+    <select id="t6b-top">
+      <option value="cof" selected>cofinita: abiertos ℝ ∖ F, con F finito</option>
+      <option value="usu">usual: el intervalo (p − ε, p + ε)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">El punto p <output id="t6b-p-o"></output>
+    <input id="t6b-p" type="range" min="-2" max="20" step="0.5" value="2.5"></label>
+  <label class="ctl" id="t6b-le">Radio ε (usual) <output id="t6b-e-o"></output>
+    <input id="t6b-e" type="range" min="0.5" max="6" step="0.5" value="2"></label>
+</div>
+<div class="btns"><button type="button" id="t6b-azar">F al azar</button><button type="button" id="t6b-vacio">Vaciar F</button><button type="button" id="t6b-mucho">F con 8 enteros</button></div>
+<canvas id="t6b-cv" role="img" aria-label="La recta de menos 2 a 21 con los términos de la sucesión x n igual a n en los enteros 1 a 20. El abierto que contiene a p se dibuja como una banda azul: en la cofinita, toda la recta con huecos blancos en los puntos de F; en la usual, un intervalo. Los términos dentro del abierto son verdes y los de afuera, naranjas."></canvas>
+<p class="hint">Toca la recta para agregar o quitar un punto de F (cerca de un entero, se toma el entero). En la cofinita, los términos de afuera son los que caíste en F: siempre finitos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el abierto que contiene a p</span><span><i style="background:var(--good)"></i>término dentro</span><span><i style="background:var(--warm)"></i>término fuera</span><span><i style="background:var(--ink)"></i>el punto p</span></div>
+<div class="readout texto" id="t6b-out" aria-live="polite"></div></div><div class="prose"><p>El recíproco del <a class="ref" href="#top06-limites-unicos">Teorema 6.5</a> es falso en general: hay espacios que no son Hausdorff donde toda sucesión tiene a lo sumo un límite. Pero en los primer numerables es cierto (un ejercicio lo pide), porque ahí las sucesiones bastan para describir la topología (<a href="05-productos-y-cocientes.html">cap. 5</a>).</p></div></section>
+<section><h2>Espacios regulares y normales: separar cerrados</h2><div class="prose"><p>Un punto es el cerrado más chico. El siguiente paso es separar un punto de un cerrado, y luego dos cerrados.</p></div><div class="enunciado enunciado-definicion" id="top06-regular-normal"><p class="enunciado-t"><b>Definición 6.7</b> <span class="nombre">(regular y normal)</span></p><p>Sea <span class="math">X</span> un espacio T₁.</p><ul><li><span class="math">X</span> es <b>regular</b> (<i>regular space</i>) si para cada cerrado <span class="math">C</span> y cada punto <span class="math">x\notin C</span> hay abiertos disjuntos <span class="math">U\ni x</span> y <span class="math">V\supseteq C</span>.</li><li><span class="math">X</span> es <b>normal</b> (<i>normal space</i>) si para cada par de cerrados disjuntos <span class="math">A</span>, <span class="math">B</span> hay abiertos disjuntos <span class="math">U\supseteq A</span> y <span class="math">V\supseteq B</span>.</li></ul></div><div class="enunciado enunciado-observacion" id="top06-convencion"><p class="enunciado-t"><b>Observación 6.8</b> <span class="nombre">(la convención de este curso)</span></p><p>Aquí «regular» y «normal» incluyen T₁, como en el libro de Munkres. Así los puntos son cerrados y la escalera es una cadena: normal ⇒ regular ⇒ Hausdorff ⇒ T₁ ⇒ T₀ (para la segunda flecha, se separa <span class="math">x</span> del cerrado <span class="math">\{y\}</span>). Algunos textos llaman T₃ y T₄ a las versiones sin T₁, y otros al revés; al leer otro libro, conviene mirar su definición. En mathlib, <code>RegularSpace</code> y <code>NormalSpace</code> no incluyen T₁, y <code>T3Space</code> y <code>T4Space</code> sí.</p></div><figure class="fig fig-comparacion" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 270" role="img" aria-label="Dos paneles. A la izquierda, regular: un punto x y un cerrado C con forma de riñón, cada uno dentro de su abierto dibujado con línea discontinua, y los dos abiertos sin tocarse. A la derecha, normal: dos cerrados A y B, uno alargado y otro con forma de media luna, cada uno envuelto por un abierto discontinuo, con una franja vacía entre los dos abiertos.">
+<rect x="20.0" y="40.0" width="345.0" height="190.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="192.0" y="28.0" class="t t-b" text-anchor="middle">regular: punto y cerrado</text>
+<rect x="395.0" y="40.0" width="345.0" height="190.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="567.0" y="28.0" class="t t-b" text-anchor="middle">normal: dos cerrados</text>
+<circle cx="110.0" cy="135.0" r="5.0" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="110.0" y="157.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">x</text>
+<circle cx="110.0" cy="135.0" r="40.0" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 4"/>
+<path d="M215 80 C 300 70, 330 120, 300 150 C 280 170, 300 200, 250 200 C 200 200, 190 150, 215 130 C 235 115, 190 90, 215 80 Z" style="stroke:var(--good);stroke-width:1.8;fill:var(--good-soft)"/>
+<path d="M200 65 C 320 50, 360 120, 325 155 C 315 175, 330 220, 250 218 C 175 218, 165 150, 190 125 C 205 110, 160 75, 200 65 Z" style="stroke:var(--good);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<text x="255.0" y="145.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">C</text>
+<path d="M440 90 C 480 70, 560 100, 540 140 C 525 170, 450 180, 440 150 C 432 125, 425 98, 440 90 Z" style="stroke:var(--accent);stroke-width:1.8;fill:var(--accent-soft)"/>
+<path d="M425 75 C 490 50, 585 95, 560 148 C 540 190, 440 198, 425 158 C 412 125, 400 85, 425 75 Z" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<text x="488.0" y="132.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">A</text>
+<path d="M650 70 C 720 90, 720 190, 650 205 C 690 170, 690 110, 650 70 Z" style="stroke:var(--good);stroke-width:1.8;fill:var(--good-soft)"/>
+<path d="M640 55 C 745 80, 745 205, 640 222 C 668 175, 668 105, 640 55 Z" style="stroke:var(--good);stroke-width:1.6;fill:none;stroke-dasharray:5 4"/>
+<text x="625.0" y="140.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">B</text>
+<text x="600.0" y="252.0" class="t t-s t-m" text-anchor="middle">abiertos disjuntos alrededor de cada cerrado</text>
+<text x="190.0" y="252.0" class="t t-s t-m" text-anchor="middle">el punto y el cerrado, cada uno en su abierto</text>
+</svg></div><figcaption><b>Separar cerrados.</b> Dos paneles. A la izquierda, regular: un punto <span class="math">x</span> y un cerrado <span class="math">C</span> con forma de riñón, cada uno dentro de su abierto (líneas discontinuas) y los dos abiertos sin tocarse. A la derecha, normal: dos cerrados <span class="math">A</span> y <span class="math">B</span>, uno alargado y otro con forma de media luna, cada uno envuelto por un abierto, y entre los dos abiertos una franja vacía.</figcaption></figure><div class="prose"><p>Una reformulación con clausuras, que es la que se usa en las demostraciones:</p></div><div class="enunciado enunciado-lema" id="top06-reformulacion"><p class="enunciado-t"><b>Lema 6.9</b> <span class="nombre">(separar con una clausura en medio)</span></p><p>Sea <span class="math">X</span> un espacio T₁. Entonces <span class="math">X</span> es normal si y solo si para cada cerrado <span class="math">A</span> y cada abierto <span class="math">U\supseteq A</span> hay un abierto <span class="math">V</span> con</p><div class="math-display" id="eq:top06-encaje">A\subseteq V\subseteq\overline V\subseteq U.\tag{6.1}</div><p>Lo mismo con «regular», cambiando <span class="math">A</span> por un punto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-reformulacion">Lema 6.9</a></summary><p>(⇒) <span class="math">A</span> y <span class="math">B=X\setminus U</span> son cerrados disjuntos. Sean <span class="math">V\supseteq A</span> y <span class="math">W\supseteq B</span> abiertos disjuntos. Como <span class="math">V\subseteq X\setminus W</span>, que es cerrado, <span class="math">\overline V\subseteq X\setminus W\subseteq X\setminus B=U</span>.</p><p>(⇐) Si <span class="math">A</span>, <span class="math">B</span> son cerrados disjuntos, <span class="math">U=X\setminus B</span> es un abierto que contiene a <span class="math">A</span>. Con <span class="math">V</span> como en <a class="ref" href="#eq:top06-encaje">(6.1)</a>, <span class="math">V</span> y <span class="math">X\setminus\overline V</span> son abiertos disjuntos, <span class="math">A\subseteq V</span> y <span class="math">B=X\setminus U\subseteq X\setminus\overline V</span>. Para «regular» la prueba es la misma con <span class="math">A=\{x\}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Una escalera de cinco escalones de abajo hacia arriba: T0, T1, Hausdorff, regular y normal, con métrico en lo más alto. Junto a cada escalón, el ejemplo que lo alcanza pero no sube al siguiente: la indiscreta en dos puntos no llega ni a T0; el espacio de Sierpinski se queda en T0; la cofinita, en T1; la topología R K, en Hausdorff (solo se nombra); el plano de Sorgenfrey, en regular; la recta de Sorgenfrey y todo métrico llegan a normal.">
+<defs><marker id="top06-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="40.0" y="330.0" width="150.0" height="44.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="115.0" y="357.0" class="t t-b" text-anchor="middle">T₀</text>
+<text x="205.0" y="357.0" class="t t-s" text-anchor="start">Sierpinski se queda aquí</text>
+<rect x="80.0" y="272.0" width="150.0" height="44.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="155.0" y="299.0" class="t t-b" text-anchor="middle">T₁</text>
+<text x="245.0" y="299.0" class="t t-s" text-anchor="start">la cofinita y la recta con dos orígenes se quedan aquí</text>
+<rect x="120.0" y="214.0" width="150.0" height="44.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="195.0" y="241.0" class="t t-b" text-anchor="middle">Hausdorff</text>
+<text x="285.0" y="241.0" class="t t-s" text-anchor="start">la topología ℝ<tspan baseline-shift="sub" style="font-size:75%">K</tspan> se queda aquí; solo se nombra</text>
+<rect x="160.0" y="156.0" width="150.0" height="44.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="235.0" y="183.0" class="t t-b" text-anchor="middle">regular</text>
+<text x="325.0" y="183.0" class="t t-s" text-anchor="start">el plano de Sorgenfrey se queda aquí</text>
+<rect x="200.0" y="98.0" width="150.0" height="44.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="275.0" y="125.0" class="t t-b" text-anchor="middle">normal</text>
+<text x="365.0" y="125.0" class="t t-s" text-anchor="start">la recta de Sorgenfrey y todos los métricos llegan</text>
+<rect x="200.0" y="22.0" width="150.0" height="40.0" rx="4" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="275.0" y="47.0" class="t t-b" text-anchor="middle">métrico</text>
+<path d="M275.0 62.0 L275.0 96.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d4-muted)"/>
+<text x="40.0" y="390.0" class="t t-s t-m" text-anchor="start">debajo de T₀: la indiscreta en dos puntos, que no distingue ningún par</text>
+</svg></div><figcaption><b>La escalera de separación.</b> Cinco escalones de abajo hacia arriba: T₀, T₁, Hausdorff, regular y normal, con «métrico» en lo más alto. Junto a cada escalón, el ejemplo que lo alcanza pero no sube al siguiente: la indiscreta en dos puntos no llega ni a T₀; Sierpinski se queda en T₀; la cofinita, en T₁; la topología <span class="math">\mathbb R_K</span>, en Hausdorff (se nombra); el plano de Sorgenfrey, en regular; la recta de Sorgenfrey y todo métrico llegan a normal.</figcaption></figure><div class="enunciado enunciado-observacion" id="top06-zoo-sorgenfrey"><p class="enunciado-t"><b>Observación 6.10</b> <span class="nombre">(Zoológico de espacios: vuelve la recta de Sorgenfrey)</span></p><p>Esta visita ilustra que normal no implica metrizable. <span class="math">\mathbb R_\ell</span> es <b>normal</b>. Es T₁ (sus abiertos contienen a los de la usual). Sean <span class="math">A</span>, <span class="math">B</span> cerrados disjuntos. Para cada <span class="math">a\in A</span>, como <span class="math">X\setminus B</span> es abierto, hay un <span class="math">[a,x_a)</span> que no corta a <span class="math">B</span>; para cada <span class="math">b\in B</span>, un <span class="math">[b,x_b)</span> que no corta a <span class="math">A</span>. Sean <span class="math">U=\bigcup_{a}[a,x_a)</span> y <span class="math">V=\bigcup_b[b,x_b)</span>. Si se cortaran, habría <span class="math">[a,x_a)\cap[b,x_b)\neq\varnothing</span>; si <span class="math">a&lt;b</span>, eso obliga a <span class="math">b\in[a,x_a)</span>, que no corta a <span class="math">B</span>; si <span class="math">b&lt;a</span>, a <span class="math">a\in[b,x_b)</span>, que no corta a <span class="math">A</span>. Así <span class="math">U</span> y <span class="math">V</span> separan. Pero <span class="math">\mathbb R_\ell</span> no es metrizable (<a href="05-productos-y-cocientes.html">cap. 5</a>). Y el producto de dos normales puede no serlo: el <b>plano de Sorgenfrey</b> <span class="math">\mathbb R_\ell\times\mathbb R_\ell</span> es regular y no es normal, como mostró Robert Sorgenfrey en 1947. Aquí solo se nombra: la antidiagonal del ejercicio del cap. 5 es la pieza clave.</p></div><figure class="fig fig-comparacion" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Una tabla con una fila por espacio y una columna por axioma: T0, T1, T2, regular y normal. Filas: indiscreta, Sierpinski, cuatro puntos, cofinita, Zariski en R, recta con dos orígenes, recta de Sorgenfrey, plano de Sorgenfrey, R omega con la producto y los métricos. Cada celda tiene un sí verde o un no naranja; en cada fila los síes van de izquierda a derecha sin huecos.">
+<text x="298.0" y="36.0" class="t t-b" text-anchor="middle">T₀</text>
+<text x="394.0" y="36.0" class="t t-b" text-anchor="middle">T₁</text>
+<text x="490.0" y="36.0" class="t t-b" text-anchor="middle">T₂</text>
+<text x="586.0" y="36.0" class="t t-b" text-anchor="middle">regular</text>
+<text x="682.0" y="36.0" class="t t-b" text-anchor="middle">normal</text>
+<rect x="20.0" y="52.0" width="720.0" height="32.0" rx="4" style="fill:var(--paper);stroke:none;stroke-width:0"/>
+<text x="30.0" y="72.0" class="t t-s" text-anchor="start">indiscreta en {a, b}</text>
+<rect x="268.0" y="57.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="298.0" y="72.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="364.0" y="57.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="394.0" y="72.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="460.0" y="57.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="490.0" y="72.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="556.0" y="57.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="586.0" y="72.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="652.0" y="57.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="682.0" y="72.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="88.0" width="720.0" height="32.0" rx="4" style="fill:var(--card);stroke:none;stroke-width:0"/>
+<text x="30.0" y="108.0" class="t t-s" text-anchor="start">Sierpinski</text>
+<rect x="268.0" y="93.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="108.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="93.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="394.0" y="108.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="460.0" y="93.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="490.0" y="108.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="556.0" y="93.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="586.0" y="108.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="652.0" y="93.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="682.0" y="108.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="124.0" width="720.0" height="32.0" rx="4" style="fill:var(--paper);stroke:none;stroke-width:0"/>
+<text x="30.0" y="144.0" class="t t-s" text-anchor="start">cuatro puntos</text>
+<rect x="268.0" y="129.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="129.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="394.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="460.0" y="129.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="490.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="556.0" y="129.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="586.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="652.0" y="129.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="682.0" y="144.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="160.0" width="720.0" height="32.0" rx="4" style="fill:var(--card);stroke:none;stroke-width:0"/>
+<text x="30.0" y="180.0" class="t t-s" text-anchor="start">cofinita en ℝ</text>
+<rect x="268.0" y="165.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="180.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="165.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="394.0" y="180.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="460.0" y="165.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="490.0" y="180.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="556.0" y="165.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="586.0" y="180.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="652.0" y="165.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="682.0" y="180.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="196.0" width="720.0" height="32.0" rx="4" style="fill:var(--paper);stroke:none;stroke-width:0"/>
+<text x="30.0" y="216.0" class="t t-s" text-anchor="start">Zariski en ℝ</text>
+<rect x="268.0" y="201.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="216.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="201.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="394.0" y="216.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="460.0" y="201.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="490.0" y="216.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="556.0" y="201.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="586.0" y="216.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="652.0" y="201.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="682.0" y="216.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="232.0" width="720.0" height="32.0" rx="4" style="fill:var(--card);stroke:none;stroke-width:0"/>
+<text x="30.0" y="252.0" class="t t-s" text-anchor="start">recta con dos orígenes</text>
+<rect x="268.0" y="237.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="252.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="237.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="394.0" y="252.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="460.0" y="237.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="490.0" y="252.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="556.0" y="237.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="586.0" y="252.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="652.0" y="237.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="682.0" y="252.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="268.0" width="720.0" height="32.0" rx="4" style="fill:var(--paper);stroke:none;stroke-width:0"/>
+<text x="30.0" y="288.0" class="t t-s" text-anchor="start">recta de Sorgenfrey</text>
+<rect x="268.0" y="273.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="288.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="273.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="394.0" y="288.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="460.0" y="273.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="490.0" y="288.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="556.0" y="273.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="586.0" y="288.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="652.0" y="273.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="682.0" y="288.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="20.0" y="304.0" width="720.0" height="32.0" rx="4" style="fill:var(--card);stroke:none;stroke-width:0"/>
+<text x="30.0" y="324.0" class="t t-s" text-anchor="start">plano de Sorgenfrey</text>
+<rect x="268.0" y="309.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="324.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="309.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="394.0" y="324.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="460.0" y="309.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="490.0" y="324.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="556.0" y="309.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="586.0" y="324.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="652.0" y="309.0" width="60.0" height="22.0" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="682.0" y="324.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="340.0" width="720.0" height="32.0" rx="4" style="fill:var(--paper);stroke:none;stroke-width:0"/>
+<text x="30.0" y="360.0" class="t t-s" text-anchor="start">ℝ<tspan baseline-shift="super" style="font-size:75%">ω</tspan> con la producto</text>
+<rect x="268.0" y="345.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="360.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="345.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="394.0" y="360.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="460.0" y="345.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="490.0" y="360.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="556.0" y="345.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="586.0" y="360.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="652.0" y="345.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="682.0" y="360.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="20.0" y="376.0" width="720.0" height="32.0" rx="4" style="fill:var(--card);stroke:none;stroke-width:0"/>
+<text x="30.0" y="396.0" class="t t-s" text-anchor="start">espacios métricos</text>
+<rect x="268.0" y="381.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="298.0" y="396.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="364.0" y="381.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="394.0" y="396.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="460.0" y="381.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="490.0" y="396.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="556.0" y="381.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="586.0" y="396.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="652.0" y="381.0" width="60.0" height="22.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="682.0" y="396.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="380.0" y="422.0" class="t t-s t-m" text-anchor="middle">la escalera es una cadena: cada fila es una racha de síes y luego todo no</text>
+</svg></div><figcaption><b>El zoológico frente a la escalera.</b> Una tabla con una fila por espacio (indiscreta, Sierpinski, cuatro puntos, cofinita, Zariski en <span class="math">\mathbb R</span>, recta con dos orígenes, recta de Sorgenfrey, plano de Sorgenfrey, <span class="math">\mathbb R^\omega</span> producto, métricos) y una columna por axioma (T₀, T₁, T₂, regular, normal). Cada celda tiene un sí verde o un no naranja; en cada fila los síes van de izquierda a derecha sin huecos, porque la escalera es una cadena.</figcaption></figure><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La escalera de separación: elige un espacio, predice qué axiomas cumple de T₀ a normal y mira la página mostrar el par de puntos o de cerrados que no se separa</h3></div><p class="hint">Elige un espacio, marca los axiomas que crees que cumple y pulsa «Comprobar». La página pinta la escalera con tus aciertos y errores y, en el primer escalón que falla, dibuja el testigo: los dos puntos que ningún par de abiertos separa, o el punto y el cerrado. Los espacios son la indiscreta, Sierpinski, el espacio de cuatro puntos, la cofinita, la recta con dos orígenes, la recta y el plano de Sorgenfrey y la recta usual.</p><style>
+[id="06-lab-3"] canvas{max-width:720px;margin:0 auto;display:block}
+[id="06-lab-3"] .t6c-pred{display:flex;flex-wrap:wrap;gap:8px 16px;font:500 .9rem var(--f-display);color:var(--ink)}
+[id="06-lab-3"] .t6c-pred label{display:flex;gap:6px;align-items:center}
+</style>
+<div class="opciones">
+  <label>Espacio
+    <select id="t6c-esp">
+      <option value="ind">indiscreta en {a, b}</option>
+      <option value="sie">espacio de Sierpinski</option>
+      <option value="cua">espacio de cuatro puntos</option>
+      <option value="cof" selected>cofinita en ℝ (= Zariski en ℝ)</option>
+      <option value="dos">recta con dos orígenes</option>
+      <option value="sor">recta de Sorgenfrey</option>
+      <option value="so2">plano de Sorgenfrey</option>
+      <option value="usu">recta usual (métrica)</option>
+    </select></label>
+</div>
+<div class="t6c-pred" role="group" aria-label="Tu predicción">
+  <span>Tu predicción:</span>
+  <label><input type="checkbox" id="t6c-p0" checked> T₀</label>
+  <label><input type="checkbox" id="t6c-p1" checked> T₁</label>
+  <label><input type="checkbox" id="t6c-p2"> Hausdorff</label>
+  <label><input type="checkbox" id="t6c-p3"> regular</label>
+  <label><input type="checkbox" id="t6c-p4"> normal</label>
+</div>
+<div class="btns"><button type="button" id="t6c-ok">Comprobar</button></div>
+<canvas id="t6c-cv" role="img" aria-label="A la izquierda, una escalera de cinco escalones: T0, T1, Hausdorff, regular y normal. Después de comprobar, cada escalón se pinta de verde si el espacio lo cumple o de naranja si no, con una marca de acierto o error junto a tu predicción. A la derecha, el testigo: el par de puntos, o de cerrados, que el espacio no logra separar, o los abiertos que los separan si llega hasta arriba."></canvas>
+<p class="hint">Marca lo que crees y pulsa «Comprobar». Recuerda que la escalera es una cadena: si un escalón falla, fallan todos los de arriba.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>lo cumple</span><span><i style="background:var(--warm)"></i>no lo cumple</span><span><i style="background:var(--accent)"></i>abiertos del testigo</span></div>
+<div class="readout texto" id="t6c-out" aria-live="polite"></div></div></section>
+<section><h2>Todo espacio métrico es normal</h2><div class="prose"><p>En un espacio métrico hay una manera explícita de separar: cada punto va del lado del cerrado que tiene más cerca. Se usa la distancia a un conjunto <span class="math">d(x,A)=\inf_{a\in A}d(x,a)</span> del <a href="01-espacios-metricos.html">cap. 1</a>, que cumple <span class="math">d(x,A)=0</span> si y solo si <span class="math">x\in\overline A</span>, y es una función de Lipschitz de constante <span class="math">1</span> (<a href="02-convergencia-y-completitud.html">cap. 2</a>), así que es continua.</p></div><div class="enunciado enunciado-teorema" id="top06-metrico-normal"><p class="enunciado-t"><b>Teorema 6.11</b> <span class="nombre">(todo métrico es normal)</span></p><p>Todo espacio métrico es normal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-metrico-normal">Teorema 6.11</a></summary><p><span class="math">X</span> es T₁ porque <span class="math">X\setminus\{x\}=\bigcup_{n}\{y:\ d(x,y)&gt;1/n\}</span> es abierto. Sean <span class="math">A</span>, <span class="math">B</span> cerrados disjuntos y no vacíos (si uno es vacío, <span class="math">U=X</span> y <span class="math">V=\varnothing</span> sirven). Define</p><div class="math-display" id="eq:top06-UV">U=\{x:\ d(x,A)&lt;d(x,B)\},\qquad V=\{x:\ d(x,B)&lt;d(x,A)\}.\tag{6.2}</div><p>Son abiertos, porque <span class="math">x\mapsto d(x,A)-d(x,B)</span> es continua y <span class="math">U</span>, <span class="math">V</span> son las preimágenes de <span class="math">(-\infty,0)</span> y <span class="math">(0,\infty)</span>. Son disjuntos por definición. Si <span class="math">a\in A</span>, entonces <span class="math">d(a,A)=0</span>, y <span class="math">d(a,B)&gt;0</span> porque <span class="math">a\notin B=\overline B</span>: así <span class="math">a\in U</span>. Del mismo modo <span class="math">B\subseteq V</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Dos cerrados del plano: un disco A en azul y un segmento grueso B en verde. La curva naranja de los puntos que están a la misma distancia de los dos parte el rectángulo: del lado de A, el abierto U, el de los puntos más cerca de A que de B, sombreado en azul claro; del lado de B, el abierto V, en verde claro. Un punto suelto muestra sus dos distancias, a A y a B, como segmentos punteados.">
+<path d="M20 20 L382.5 20 L382.5 20 L383.3 25 L384.1 30 L384.9 35 L385.8 40 L386.6 45 L387.5 50 L388.4 55 L389.3 60 L390.2 65 L391.2 70 L392.2 75 L393.2 80 L394.2 85 L395.2 90 L396.1 95 L397.0 100 L397.8 105 L398.6 110 L399.3 115 L399.9 120 L400.4 125 L400.9 130 L401.3 135 L401.7 140 L402.0 145 L402.2 150 L402.4 155 L402.5 160 L402.5 165 L402.5 170 L402.4 175 L402.2 180 L402.0 185 L401.7 190 L401.3 195 L400.9 200 L400.4 205 L399.9 210 L399.3 215 L398.6 220 L397.8 225 L397.0 230 L396.1 235 L395.2 240 L394.2 245 L393.2 250 L392.2 255 L391.2 260 L390.2 265 L389.3 270 L388.4 275 L387.5 280 L386.6 285 L385.8 290 L384.9 295 L384.1 300 L383.3 305 L382.5 310 L382.5 310 L20 310 Z" style="stroke:none;stroke-width:0;fill:var(--accent-soft);opacity:.8"/>
+<path d="M740 20 L382.5 20 L382.5 20 L383.3 25 L384.1 30 L384.9 35 L385.8 40 L386.6 45 L387.5 50 L388.4 55 L389.3 60 L390.2 65 L391.2 70 L392.2 75 L393.2 80 L394.2 85 L395.2 90 L396.1 95 L397.0 100 L397.8 105 L398.6 110 L399.3 115 L399.9 120 L400.4 125 L400.9 130 L401.3 135 L401.7 140 L402.0 145 L402.2 150 L402.4 155 L402.5 160 L402.5 165 L402.5 170 L402.4 175 L402.2 180 L402.0 185 L401.7 190 L401.3 195 L400.9 200 L400.4 205 L399.9 210 L399.3 215 L398.6 220 L397.8 225 L397.0 230 L396.1 235 L395.2 240 L394.2 245 L393.2 250 L392.2 255 L391.2 260 L390.2 265 L389.3 270 L388.4 275 L387.5 280 L386.6 285 L385.8 290 L384.9 295 L384.1 300 L383.3 305 L382.5 310 L382.5 310 L740 310 Z" style="stroke:none;stroke-width:0;fill:var(--good-soft);opacity:.8"/>
+<path d="M382.5 20 L383.3 25 L384.1 30 L384.9 35 L385.8 40 L386.6 45 L387.5 50 L388.4 55 L389.3 60 L390.2 65 L391.2 70 L392.2 75 L393.2 80 L394.2 85 L395.2 90 L396.1 95 L397.0 100 L397.8 105 L398.6 110 L399.3 115 L399.9 120 L400.4 125 L400.9 130 L401.3 135 L401.7 140 L402.0 145 L402.2 150 L402.4 155 L402.5 160 L402.5 165 L402.5 170 L402.4 175 L402.2 180 L402.0 185 L401.7 190 L401.3 195 L400.9 200 L400.4 205 L399.9 210 L399.3 215 L398.6 220 L397.8 225 L397.0 230 L396.1 235 L395.2 240 L394.2 245 L393.2 250 L392.2 255 L391.2 260 L390.2 265 L389.3 270 L388.4 275 L387.5 280 L386.6 285 L385.8 290 L384.9 295 L384.1 300 L383.3 305 L382.5 310" style="stroke:var(--warm);stroke-width:2.4;fill:none"/>
+<circle cx="210.0" cy="165.0" r="55.0" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.6;fill-opacity:.85"/>
+<path d="M540.0 85.0 L540.0 245.0" class="ln" style="stroke:var(--good);stroke-width:9"/>
+<text x="210.0" y="170.0" class="t t-b" text-anchor="middle" style="fill:var(--card)">A</text>
+<text x="560.0" y="170.0" class="t t-b" text-anchor="start" style="fill:var(--good)">B</text>
+<text x="60.0" y="50.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">U = {d(x, A) &lt; d(x, B)}</text>
+<text x="720.0" y="50.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">V = {d(x, B) &lt; d(x, A)}</text>
+<circle cx="330.0" cy="270.0" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:1.4"/>
+<text x="322.0" y="286.0" class="t t-b" text-anchor="end">x</text>
+<path d="M330.0 270.0 L251.4 201.2" class="ln" style="stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4"/>
+<path d="M330.0 270.0 L540.0 245.0" class="ln" style="stroke:var(--good);stroke-width:1.4;stroke-dasharray:5 4"/>
+<text x="275.0" y="245.0" class="t t-s t-mono" text-anchor="end" style="fill:var(--accent)">d(x, A)</text>
+<text x="440.0" y="280.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--good)">d(x, B)</text>
+<text x="392.1" y="34.0" class="t t-s" text-anchor="start" style="fill:var(--warm)">d(x, A) = d(x, B)</text>
+</svg></div><figcaption><b>La separación de un métrico.</b> Dos cerrados del plano: un disco <span class="math">A</span> en azul y un segmento grueso <span class="math">B</span> en verde. La curva naranja de los puntos que están a la misma distancia de los dos parte el plano: del lado de <span class="math">A</span>, el abierto <span class="math">U=\{d(x,A)&lt;d(x,B)\}</span>, sombreado en azul claro; del lado de <span class="math">B</span>, el abierto <span class="math">V</span>, en verde claro. Un punto suelto muestra sus dos distancias, a <span class="math">A</span> y a <span class="math">B</span>, como segmentos punteados.</figcaption></figure><div class="enunciado enunciado-corolario" id="top06-no-metrizables"><p class="enunciado-t"><b>Corolario 6.12</b> <span class="nombre">(tres espacios que no vienen de ninguna métrica)</span></p><p>La topología cofinita de <span class="math">\mathbb R</span>, la recta con dos orígenes y el espacio de Sierpinski no son metrizables.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-no-metrizables">Corolario 6.12</a></summary><p>Todo métrico es normal y por lo tanto Hausdorff, y ninguno de los tres lo es. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="top06-zoo-romega"><p class="enunciado-t"><b>Observación 6.13</b> <span class="nombre">(Zoológico de espacios: vuelve ℝ^ω)</span></p><p>Esta visita ilustra el lado bueno de la topología producto. Con ella, <span class="math">\mathbb R^\omega</span> es <b>metrizable</b>, y por lo tanto normal: la métrica <span class="math">D(x,y)=\sup_k\min(|x_k-y_k|,1)/k</span> da la topología producto (se nombra sin demostración). Con la topología de cajas, en cambio, no es primer numerable en <span class="math">0</span> (un ejercicio del <a href="05-productos-y-cocientes.html">cap. 5</a>) y por eso no es metrizable.</p></div></section>
+<section><h2>El lema de Urysohn, con la demostración por los racionales diádicos</h2><div class="analogia"><b>Imagínalo así</b><p>Un mapa topográfico entre un valle <span class="math">A</span> a nivel <span class="math">0</span> y una meseta <span class="math">B</span> a nivel <span class="math">1</span>. Las curvas de nivel <span class="math">\tfrac12</span>, <span class="math">\tfrac14</span>, <span class="math">\tfrac34</span>, … van encerrando regiones cada vez más grandes alrededor del valle, una dentro de otra. Si hay curvas para tantos niveles que entre dos cualesquiera cabe otra, la altura de cada punto queda definida y cambia sin saltos. La normalidad es justamente lo que permite dibujar una curva de nivel entre otras dos.</p></div><div class="prose"><p>En un métrico, la función <span class="math">f(x)=\dfrac{d(x,A)}{d(x,A)+d(x,B)}</span> vale <span class="math">0</span> en <span class="math">A</span>, <span class="math">1</span> en <span class="math">B</span> y es continua: la práctica la dibuja. Sin métrica no hay fórmula, pero la normalidad basta.</p></div><div class="enunciado enunciado-teorema" id="top06-urysohn"><p class="enunciado-t"><b>Teorema 6.14</b> <span class="nombre">(lema de Urysohn)</span></p><p>Sea <span class="math">X</span> normal y <span class="math">A</span>, <span class="math">B</span> cerrados disjuntos. Existe una función continua <span class="math">f:X\to[0,1]</span> con <span class="math">f=0</span> en <span class="math">A</span> y <span class="math">f=1</span> en <span class="math">B</span>.</p></div><div class="prose"><p>La idea: se construyen abiertos <span class="math">U_r</span>, uno para cada racional diádico <span class="math">r=k/2^n</span> de <span class="math">[0,1]</span>, encajados con clausuras en medio (<span class="math">\overline{U_p}\subseteq U_q</span> si <span class="math">p&lt;q</span>), y <span class="math">f(x)</span> es el primer nivel en que <span class="math">x</span> entra. El <a class="ref" href="#top06-reformulacion">Lema 6.9</a> es la herramienta para meter un abierto nuevo entre dos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-urysohn">Teorema 6.14</a></summary><p><b>Construcción.</b> Sea <span class="math">D_n=\{k/2^n:\ 0\le k\le2^n\}</span> y <span class="math">D=\bigcup_nD_n</span>, los diádicos de <span class="math">[0,1]</span>. Sea <span class="math">U_1=X\setminus B</span>, abierto que contiene a <span class="math">A</span>, y por el <a class="ref" href="#top06-reformulacion">Lema 6.9</a> elige un abierto <span class="math">U_0</span> con <span class="math">A\subseteq U_0\subseteq\overline{U_0}\subseteq U_1</span>. Supón definidos <span class="math">U_r</span> para <span class="math">r\in D_{n-1}</span> de modo que, para dos elementos <b>consecutivos</b> <span class="math">p&lt;q</span> de <span class="math">D_{n-1}</span>, <span class="math">\overline{U_p}\subseteq U_q</span>. Cada <span class="math">r\in D_n\setminus D_{n-1}</span> es el punto medio de dos consecutivos <span class="math">p&lt;q</span> de <span class="math">D_{n-1}</span>; aplicando el lema al cerrado <span class="math">\overline{U_p}</span> y al abierto <span class="math">U_q</span>, elige <span class="math">U_r</span> con</p><div class="math-display" id="eq:top06-medio">\overline{U_p}\subseteq U_r\subseteq\overline{U_r}\subseteq U_q .\tag{6.3}</div><p>Así, para consecutivos de <span class="math">D_n</span> también vale <span class="math">\overline{U_p}\subseteq U_q</span>. Si <span class="math">p&lt;q</span> están en <span class="math">D</span>, se toma <span class="math">n</span> con los dos en <span class="math">D_n</span> y la cadena de consecutivos <span class="math">p=r_0&lt;r_1&lt;\cdots&lt;r_m=q</span> de <span class="math">D_n</span>:</p><div class="math-display">\overline{U_{r_0}}\subseteq U_{r_1}\subseteq\overline{U_{r_1}}\subseteq U_{r_2}\subseteq\cdots\subseteq U_{r_m}.</div><p>Se completa con <span class="math">U_r=\varnothing</span> para los diádicos <span class="math">r&lt;0</span> y <span class="math">U_r=X</span> para los <span class="math">r&gt;1</span>. Para todos los diádicos <span class="math">p&lt;q</span> queda</p><div class="math-display" id="eq:top06-estrella">p&lt;q\ \Longrightarrow\ \overline{U_p}\subseteq U_q .\tag{6.4}</div><p><b>La función.</b> Sea <span class="math">f(x)=\inf\{r\text{ diádico}:\ x\in U_r\}</span>. Como <span class="math">x\in U_r</span> para todo <span class="math">r&gt;1</span> y <span class="math">x\notin U_r</span> para todo <span class="math">r&lt;0</span>, <span class="math">0\le f(x)\le1</span>. Si <span class="math">x\in A\subseteq U_0</span>, <span class="math">f(x)=0</span>. Si <span class="math">x\in B</span>, <span class="math">x\notin U_1</span> y, por <a class="ref" href="#eq:top06-estrella">(6.4)</a>, <span class="math">x\notin U_r</span> para <span class="math">r\le1</span>: <span class="math">f(x)=1</span>.</p><p><b>Dos observaciones.</b> (i) Si <span class="math">x\in\overline{U_r}</span>, entonces <span class="math">f(x)\le r</span>: para todo diádico <span class="math">s&gt;r</span>, <span class="math">x\in\overline{U_r}\subseteq U_s</span>, y los diádicos mayores que <span class="math">r</span> se acercan a <span class="math">r</span> tanto como se quiera. (ii) Si <span class="math">x\notin U_r</span>, entonces <span class="math">f(x)\ge r</span>: para <span class="math">s&lt;r</span>, <span class="math">U_s\subseteq U_r</span>, así que <span class="math">x\notin U_s</span>, y los niveles en que <span class="math">x</span> está son todos <span class="math">\ge r</span>.</p><p><b>Continuidad.</b> Sea <span class="math">x_0\in X</span> y <span class="math">(c,d)</span> un intervalo que contiene a <span class="math">f(x_0)</span>. Elige diádicos <span class="math">p</span>, <span class="math">q</span> con <span class="math">c&lt;p&lt;f(x_0)&lt;q&lt;d</span> y sea <span class="math">W=U_q\setminus\overline{U_p}</span>, abierto. Por (ii), <span class="math">f(x_0)&lt;q</span> da <span class="math">x_0\in U_q</span>; por (i), <span class="math">f(x_0)&gt;p</span> da <span class="math">x_0\notin\overline{U_p}</span>: así <span class="math">x_0\in W</span>. Si <span class="math">x\in W</span>, entonces <span class="math">x\in U_q\subseteq\overline{U_q}</span> y por (i) <span class="math">f(x)\le q</span>; y <span class="math">x\notin\overline{U_p}\supseteq U_p</span>, así que por (ii) <span class="math">f(x)\ge p</span>. Luego <span class="math">f(W)\subseteq[p,q]\subseteq(c,d)</span>, y <span class="math">f</span> es continua en <span class="math">x_0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="El cerrado A en el centro, en azul oscuro, rodeado por cinco curvas cerradas anidadas rotuladas U 0, U un cuarto, U un medio, U tres cuartos y U 1 igual al complemento de B, con tonos que van del azul al verde. El cerrado B, en verde, queda afuera de todas. A la derecha, una escala de 0 a 1 con los diádicos marcados y una flecha que dice: f de x es el primer nivel cuyo abierto contiene a x.">
+<defs><marker id="top06-d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="20.0" width="520.0" height="290.0" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<ellipse cx="230.0" cy="165.0" rx="202.0" ry="132.0" style="fill:none;stroke:var(--good);stroke-width:2.2;stroke-dasharray:6 4"/>
+<text x="375.4" y="66.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">U<tspan baseline-shift="sub" style="font-size:75%">1</tspan> = X ∖ B</text>
+<ellipse cx="230.0" cy="165.0" rx="167.0" ry="110.5" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<text x="350.2" y="81.4" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">U<tspan baseline-shift="sub" style="font-size:75%">3/4</tspan></text>
+<ellipse cx="230.0" cy="165.0" rx="132.0" ry="89.0" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<text x="325.0" y="96.9" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">U<tspan baseline-shift="sub" style="font-size:75%">1/2</tspan></text>
+<ellipse cx="230.0" cy="165.0" rx="97.0" ry="67.5" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+<text x="299.8" y="112.4" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">U<tspan baseline-shift="sub" style="font-size:75%">1/4</tspan></text>
+<ellipse cx="230.0" cy="165.0" rx="62.0" ry="46.0" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+<text x="274.6" y="127.9" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">U<tspan baseline-shift="sub" style="font-size:75%">0</tspan></text>
+<ellipse cx="230.0" cy="165.0" rx="42.0" ry="30.0" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.4"/>
+<text x="230.0" y="170.0" class="t t-b" text-anchor="middle" style="fill:var(--card)">A</text>
+<circle cx="490.0" cy="270.0" r="22.0" style="fill:var(--good);stroke:var(--good);stroke-width:1.4"/>
+<text x="490.0" y="275.0" class="t t-b" text-anchor="middle" style="fill:var(--card)">B</text>
+<path d="M610.0 50.0 L610.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<path d="M604.0 290.0 L616.0 290.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="626.0" y="294.0" class="t t-s t-mono" text-anchor="start">0</text>
+<path d="M604.0 260.0 L616.0 260.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M604.0 230.0 L616.0 230.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="626.0" y="234.0" class="t t-s t-mono" text-anchor="start">1/4</text>
+<path d="M604.0 200.0 L616.0 200.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M604.0 170.0 L616.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="626.0" y="174.0" class="t t-s t-mono" text-anchor="start">1/2</text>
+<path d="M604.0 140.0 L616.0 140.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M604.0 110.0 L616.0 110.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="626.0" y="114.0" class="t t-s t-mono" text-anchor="start">3/4</text>
+<path d="M604.0 80.0 L616.0 80.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<path d="M604.0 50.0 L616.0 50.0" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="626.0" y="54.0" class="t t-s t-mono" text-anchor="start">1</text>
+<path d="M678.0 172.0 L640.0 172.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#top06-d7-muted)"/>
+<text x="682.0" y="165.0" class="t t-s" text-anchor="start">f(x) = inf { r :</text>
+<text x="682.0" y="182.0" class="t t-s" text-anchor="start">x ∈ U<tspan baseline-shift="sub" style="font-size:75%">r</tspan> }</text>
+<text x="610.0" y="36.0" class="t t-s t-b" text-anchor="middle">niveles diádicos</text>
+</svg></div><figcaption><b>Los abiertos de Urysohn, uno dentro de otro.</b> El cerrado <span class="math">A</span> en el centro, en azul oscuro, rodeado por cinco curvas cerradas anidadas rotuladas <span class="math">U_0</span>, <span class="math">U_{1/4}</span>, <span class="math">U_{1/2}</span>, <span class="math">U_{3/4}</span> y <span class="math">U_1=X\setminus B</span>, con tonos que van del azul al verde. El cerrado <span class="math">B</span>, en verde, queda afuera de todas. A la derecha, una escala de <span class="math">0</span> a <span class="math">1</span> con los diádicos marcados y una flecha que dice: <span class="math">f(x)</span> es el primer nivel cuyo abierto contiene a <span class="math">x</span>.</figcaption></figure><figure class="fig fig-flujo" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="Diagrama de flujo de la demostración del lema de Urysohn. Primera caja: U 1 es el complemento de B y U 0 cumple A contenido en U 0, clausura de U 0 contenida en U 1. Segunda caja: en el nivel n, para cada par consecutivo p menor que q, meter U del punto medio con el lema de la clausura en medio; una flecha de vuelta repite para n más 1. Tercera: clausura de U p contenida en U q para todos los diádicos p menor que q. Cuarta: f de x igual al ínfimo de los r con x en U r. Al final, dos cajas paralelas: si x está en la clausura de U r, f de x es menor o igual que r; si x no está en U r, f de x es mayor o igual que r. Se juntan en: f lleva U q menos la clausura de U p dentro de p, q, y es continua.">
+<defs><marker id="top06-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="180.0" y="20.0" width="400.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="41.0" class="t t-s" text-anchor="middle">U₁ = X ∖ B;  A ⊆ U₀ ⊆ cl U₀ ⊆ U₁</text>
+<text x="380.0" y="57.0" class="t t-s" text-anchor="middle">(normalidad: el lema de la clausura en medio)</text>
+<path d="M380.0 70.0 L380.0 92.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d8-muted)"/>
+<rect x="180.0" y="96.0" width="400.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="117.0" class="t t-s" text-anchor="middle">nivel n: para cada par consecutivo p &lt; q,</text>
+<text x="380.0" y="133.0" class="t t-s" text-anchor="middle">meter U<tspan baseline-shift="sub" style="font-size:75%">(p+q)/2</tspan> con cl U<tspan baseline-shift="sub" style="font-size:75%">p</tspan> ⊆ U<tspan baseline-shift="sub" style="font-size:75%">(p+q)/2</tspan>, su cl ⊆ U<tspan baseline-shift="sub" style="font-size:75%">q</tspan></text>
+<path d="M580 121 C 650 121, 650 60, 590 50" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#top06-d8-muted)"/>
+<text x="655.0" y="92.0" class="t t-s t-m" text-anchor="start">n + 1</text>
+<path d="M380.0 146.0 L380.0 168.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d8-muted)"/>
+<rect x="180.0" y="172.0" width="400.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="198.0" class="t t-s" text-anchor="middle">para todos los diádicos p &lt; q:  cl U<tspan baseline-shift="sub" style="font-size:75%">p</tspan> ⊆ U<tspan baseline-shift="sub" style="font-size:75%">q</tspan></text>
+<path d="M380.0 216.0 L380.0 238.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d8-muted)"/>
+<rect x="180.0" y="242.0" width="400.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="268.0" class="t t-s" text-anchor="middle">f(x) = inf { r : x ∈ U<tspan baseline-shift="sub" style="font-size:75%">r</tspan> },  f = 0 en A,  f = 1 en B</text>
+<path d="M330.0 286.0 L220.0 316.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d8-muted)"/>
+<path d="M430.0 286.0 L540.0 316.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d8-muted)"/>
+<rect x="60.0" y="320.0" width="300.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="210.0" y="346.0" class="t t-s" text-anchor="middle">(i)  x ∈ cl U<tspan baseline-shift="sub" style="font-size:75%">r</tspan>  ⇒  f(x) ≤ r</text>
+<rect x="400.0" y="320.0" width="300.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="550.0" y="346.0" class="t t-s" text-anchor="middle">(ii)  x ∉ U<tspan baseline-shift="sub" style="font-size:75%">r</tspan>  ⇒  f(x) ≥ r</text>
+<path d="M210.0 364.0 L330.0 392.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d8-muted)"/>
+<path d="M550.0 364.0 L430.0 392.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d8-muted)"/>
+<rect x="180.0" y="396.0" width="400.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="380.0" y="422.0" class="t t-s t-b" text-anchor="middle">f(U<tspan baseline-shift="sub" style="font-size:75%">q</tspan> ∖ cl U<tspan baseline-shift="sub" style="font-size:75%">p</tspan>) ⊆ [p, q]:  f es continua</text>
+</svg></div><figcaption><b>La demostración de Urysohn como diagrama de flujo.</b> Cajas en secuencia: «<span class="math">U_1=X\setminus B</span> y <span class="math">U_0</span> con <span class="math">A\subseteq U_0\subseteq\overline{U_0}\subseteq U_1</span>», «nivel <span class="math">n</span>: para cada par consecutivo <span class="math">p&lt;q</span>, meter <span class="math">U_{(p+q)/2}</span> con el lema de la clausura en medio», una flecha de vuelta que repite para <span class="math">n+1</span>, «<span class="math">\overline{U_p}\subseteq U_q</span> para todos los diádicos <span class="math">p&lt;q</span>», «<span class="math">f(x)=\inf\{r: x\in U_r\}</span>» y, al final, dos cajas paralelas: «(i) <span class="math">x\in\overline{U_r}\Rightarrow f(x)\le r</span>» y «(ii) <span class="math">x\notin U_r\Rightarrow f(x)\ge r</span>», que se juntan en «<span class="math">f(U_q\setminus\overline{U_p})\subseteq[p,q]</span>: continua».</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La función de Urysohn construida paso a paso: dos cerrados en el plano y los abiertos de cada racional diádico que se van anidando hasta dar una función continua de 0 a 1</h3></div><p class="hint">Elige los cerrados <span class="math">A</span> y <span class="math">B</span> y sube el nivel <span class="math">n</span>: en cada nivel la página mete un abierto nuevo entre cada par de abiertos consecutivos, con el lema de la clausura en medio, y colorea el plano con la función <span class="math">f_n(x)</span>, el primer diádico de <span class="math">D_n</span> cuyo abierto contiene a <span class="math">x</span>. Mueve el deslizador del diádico <span class="math">r</span> para resaltar un abierto <span class="math">U_r</span>. La lectura muestra cuántos abiertos hay y el salto más grande de <span class="math">f_n</span> entre dos puntos vecinos, que se reduce a la mitad en cada nivel.</p><style>
+[id="06-lab-1"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="opciones">
+  <label>Cerrados A y B
+    <select id="t6a-pre">
+      <option value="0" selected>dos discos</option>
+      <option value="1">un anillo y un disco adentro</option>
+      <option value="2">una L y un punto</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Nivel n (diádicos k/2ⁿ) <output id="t6a-n-o"></output>
+    <input id="t6a-n" type="range" min="0" max="6" step="1" value="2"></label>
+  <label class="ctl">Abierto resaltado U<sub>r</sub> <output id="t6a-r-o"></output>
+    <input id="t6a-r" type="range" min="0" max="4" step="1" value="2"></label>
+</div>
+<canvas id="t6a-cv" role="img" aria-label="Un rectángulo del plano coloreado por la función de Urysohn del nivel n, de azul (valor 0) a verde (valor 1), con escalones visibles en los niveles bajos. Los bordes de los cerrados A y B van en negro y el borde del abierto resaltado U r, en naranja."></canvas>
+<p class="hint">Cada color es un escalón de f<sub>n</sub>: el primer diádico k/2ⁿ cuyo abierto contiene al punto. Al subir n los escalones se parten en dos y la función se suaviza.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f = 0</span><span><i style="background:var(--good)"></i>f = 1</span><span><i style="background:var(--ink)"></i>borde de A y de B</span><span><i style="background:var(--warm)"></i>borde del abierto U<sub>r</sub></span></div>
+<div class="readout texto" id="t6a-out" aria-live="polite"></div></div><div class="prose"><p>El recíproco es inmediato: si para cada par de cerrados disjuntos hay una tal <span class="math">f</span>, los abiertos <span class="math">f^{-1}([0,\tfrac12))</span> y <span class="math">f^{-1}((\tfrac12,1])</span> los separan. <b>Normal equivale a separar cerrados con funciones continuas.</b></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La función de Urysohn de un espacio métrico</h3></div><p>Vas a calcular <span class="math">f(x)=d(x,A)/(d(x,A)+d(x,B))</span> para dos cerrados del plano, con la distancia a un conjunto calculada en una cuadrícula. Trabaja en la carpeta <code>topologia</code> del <a href="01-espacios-metricos.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\topologia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/topologia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>urysohn_metrico.py</code> y ejecútalo con <code>python urysohn_metrico.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La función de Urysohn de un espacio métrico: f = d(x, A) / (d(x, A) + d(x, B)).</span>
+<span class="ln"></span>
+<span class="ln">Uso: python urysohn_metrico.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">from scipy.ndimage import distance_transform_edt</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def funcion(n):</span>
+<span class="ln">    """Cuadrícula de n x n en [-2, 2]^2; A es el disco de centro (-0.8, 0) y radio 0.5, B el segmento x = 1, |y| &lt;= 1."""</span>
+<span class="ln">    h = 4 / (n - 1)</span>
+<span class="ln">    x, y = np.meshgrid(np.linspace(-2, 2, n), np.linspace(-2, 2, n))</span>
+<span class="ln">    A = (x + 0.8) ** 2 + y ** 2 &lt;= 0.25</span>
+<span class="ln">    B = (np.abs(x - 1) &lt;= h / 2) &amp; (np.abs(y) &lt;= 1)</span>
+<span class="ln">    dA = distance_transform_edt(~A) * h       # distancia de cada celda a la celda más cercana de A</span>
+<span class="ln">    dB = distance_transform_edt(~B) * h</span>
+<span class="ln">    return x, y, A, B, dA / (dA + dB)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for n in (101, 201, 401, 801):</span>
+<span class="ln">    x, y, A, B, f = funcion(n)</span>
+<span class="ln">    salto = max(np.abs(np.diff(f, axis=0)).max(), np.abs(np.diff(f, axis=1)).max())</span>
+<span class="ln">    print(f"n = {n:3d}: f en A = {f[A].min():.0f}..{f[A].max():.0f}, f en B = {f[B].min():.0f}..{f[B].max():.0f}, "</span>
+<span class="ln">          f"salto máximo entre vecinas = {salto:.4f}")</span>
+<span class="ln"></span>
+<span class="ln">x, y, A, B, f = funcion(401)</span>
+<span class="ln">plt.figure(figsize=(6.4, 5.2))</span>
+<span class="ln">plt.contourf(x, y, f, levels=np.linspace(0, 1, 21), cmap="viridis")</span>
+<span class="ln">plt.colorbar(label="f(x)")</span>
+<span class="ln">plt.contour(x, y, f, levels=[0.25, 0.5, 0.75], colors="white", linewidths=1)</span>
+<span class="ln">plt.contour(x, y, A.astype(float), levels=[0.5], colors="red")</span>
+<span class="ln">plt.contour(x, y, B.astype(float), levels=[0.5], colors="red")</span>
+<span class="ln">plt.gca().set_aspect("equal")</span>
+<span class="ln">plt.title("f = d(x, A) / (d(x, A) + d(x, B))")</span>
+<span class="ln">plt.savefig("urysohn_metrico.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 37 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>En esta máquina, la salida fue:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">n = 101: f en A = 0..0, f en B = 1..1, salto máximo entre vecinas = 0.0303</span>
+<span class="ln">n = 201: f en A = 0..0, f en B = 1..1, salto máximo entre vecinas = 0.0154</span>
+<span class="ln">n = 401: f en A = 0..0, f en B = 1..1, salto máximo entre vecinas = 0.0077</span>
+<span class="ln">n = 801: f en A = 0..0, f en B = 1..1, salto máximo entre vecinas = 0.0038</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <span class="math">f</span> vale exactamente <span class="math">0</span> en todo el disco <span class="math">A</span> y <span class="math">1</span> en todo el segmento <span class="math">B</span>, y el salto más grande entre dos celdas vecinas se reduce a la mitad cada vez que la cuadrícula se afina al doble: <span class="math">f</span> no tiene saltos, es continua (de hecho, de Lipschitz, porque <span class="math">d(A,B)&gt;0</span>). En la figura, la curva blanca del medio, <span class="math">f=\tfrac12</span>, es la frontera entre los abiertos <span class="math">\{d(x,A)&lt;d(x,B)\}</span> y <span class="math">\{d(x,B)&lt;d(x,A)\}</span> de la demostración de que los métricos son normales, y las curvas <span class="math">f=\tfrac14</span> y <span class="math">f=\tfrac34</span> hacen el papel de los abiertos <span class="math">U_{1/4}</span> y <span class="math">U_{3/4}</span> de Urysohn, ahora con fórmula.</p></div></section>
+<section><h2>El teorema de extensión de Tietze</h2><div class="prose"><p>El lema de Urysohn fabrica una función continua a partir de dos cerrados. Tietze va más lejos: toda función continua definida en un cerrado se extiende a todo el espacio.</p></div><div class="enunciado enunciado-teorema" id="top06-tietze"><p class="enunciado-t"><b>Teorema 6.15</b> <span class="nombre">(teorema de extensión de Tietze)</span></p><p>Sea <span class="math">X</span> normal, <span class="math">A\subseteq X</span> cerrado y <span class="math">f:A\to[-1,1]</span> continua. Existe <span class="math">F:X\to[-1,1]</span> continua con <span class="math">F=f</span> en <span class="math">A</span>. Lo mismo vale con <span class="math">\mathbb R</span> en lugar de <span class="math">[-1,1]</span>.</p></div><div class="prose"><p>Heinrich Tietze lo demostró en 1915 para espacios métricos, y la versión para normales sale del lema de Urysohn. La idea: con Urysohn se fabrica una primera aproximación que reduce el error a <span class="math">2/3</span> del original; se repite con el error, y la serie de las aproximaciones converge uniformemente a una extensión.</p></div><div class="enunciado enunciado-lema" id="top06-tietze-paso"><p class="enunciado-t"><b>Lema 6.16</b> <span class="nombre">(un paso de Tietze)</span></p><p>Si <span class="math">X</span> es normal, <span class="math">A</span> es cerrado y <span class="math">h:A\to[-r,r]</span> es continua, hay <span class="math">g:X\to[-\tfrac r3,\tfrac r3]</span> continua con <span class="math">|h-g|\le\tfrac{2r}3</span> en <span class="math">A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-tietze-paso">Lema 6.16</a></summary><p>Los conjuntos <span class="math">A_-=h^{-1}([-r,-\tfrac r3])</span> y <span class="math">A_+=h^{-1}([\tfrac r3,r])</span> son cerrados en <span class="math">A</span>, luego en <span class="math">X</span> (porque <span class="math">A</span> es cerrado), y disjuntos. Por el lema de Urysohn hay <span class="math">\varphi:X\to[0,1]</span> continua con <span class="math">\varphi=0</span> en <span class="math">A_-</span> y <span class="math">\varphi=1</span> en <span class="math">A_+</span> (si uno es vacío, sirve una constante). Sea <span class="math">g=\tfrac r3(2\varphi-1)</span>, con valores en <span class="math">[-\tfrac r3,\tfrac r3]</span>. En <span class="math">A_-</span>, <span class="math">g=-\tfrac r3</span> y <span class="math">h\in[-r,-\tfrac r3]</span>; en <span class="math">A_+</span>, <span class="math">g=\tfrac r3</span> y <span class="math">h\in[\tfrac r3,r]</span>; en el resto de <span class="math">A</span>, <span class="math">h</span> y <span class="math">g</span> están en <span class="math">[-\tfrac r3,\tfrac r3]</span>. En los tres casos <span class="math">|h-g|\le\tfrac{2r}3</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-lema" id="top06-limite-uniforme"><p class="enunciado-t"><b>Lema 6.17</b> <span class="nombre">(el límite uniforme de continuas es continuo)</span></p><p>Si <span class="math">F_n:X\to\mathbb R</span> son continuas y <span class="math">\sup_X|F_n-F|\to0</span>, entonces <span class="math">F</span> es continua.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-limite-uniforme">Lema 6.17</a></summary><p>Sea <span class="math">x_0\in X</span> y <span class="math">\varepsilon&gt;0</span>. Elige <span class="math">n</span> con <span class="math">|F_n-F|&lt;\varepsilon/3</span> en todo <span class="math">X</span>, y un abierto <span class="math">W\ni x_0</span> con <span class="math">|F_n(x)-F_n(x_0)|&lt;\varepsilon/3</span> para <span class="math">x\in W</span>. Para <span class="math">x\in W</span>, <span class="math">|F(x)-F(x_0)|\le|F(x)-F_n(x)|+|F_n(x)-F_n(x_0)|+|F_n(x_0)-F(x_0)|&lt;\varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La convergencia uniforme de funciones reales es de <a href="https://aaramirez.github.io/mate-sucesiones-y-series/07-convergencia-uniforme.html" target="_blank" rel="noopener">Sucesiones y series</a>, y el <a href="10-espacios-de-funciones.html">cap. 10</a> la estudia como convergencia en una métrica.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#top06-tietze">Teorema 6.15</a></summary><p><b>El caso <span class="math">[-1,1]</span>.</b> Por el <a class="ref" href="#top06-tietze-paso">Lema 6.16</a> con <span class="math">r=1</span>, hay <span class="math">g_1</span> con <span class="math">|g_1|\le\tfrac13</span> y <span class="math">|f-g_1|\le\tfrac23</span> en <span class="math">A</span>. Aplicado a <span class="math">f-g_1</span> con <span class="math">r=\tfrac23</span>, da <span class="math">g_2</span> con <span class="math">|g_2|\le\tfrac13\cdot\tfrac23</span> y <span class="math">|f-g_1-g_2|\le(\tfrac23)^2</span> en <span class="math">A</span>. Por inducción hay <span class="math">g_n</span> continuas con</p><div class="math-display" id="eq:top06-tietze">|g_n|\le\tfrac13\left(\tfrac23\right)^{n-1}\ \text{en }X,\qquad \Bigl|f-\sum_{k=1}^ng_k\Bigr|\le\left(\tfrac23\right)^n\ \text{en }A .\tag{6.5}</div><p>La serie <span class="math">F=\sum_kg_k</span> converge en cada punto, y uniformemente: la cola desde <span class="math">n+1</span> está acotada por <span class="math">\sum_{k&gt;n}\tfrac13(\tfrac23)^{k-1}=(\tfrac23)^n</span>. Por el <a class="ref" href="#top06-limite-uniforme">Lema 6.17</a>, <span class="math">F</span> es continua. Además <span class="math">|F|\le\sum_k\tfrac13(\tfrac23)^{k-1}=1</span>, y en <span class="math">A</span>, haciendo <span class="math">n\to\infty</span> en <a class="ref" href="#eq:top06-tietze">(6.5)</a>, <span class="math">F=f</span>.</p><p><b>El caso <span class="math">\mathbb R</span>.</b> Sea <span class="math">\eta(t)=t/(1+|t|)</span>, un homeomorfismo de <span class="math">\mathbb R</span> en <span class="math">(-1,1)</span>. Por el caso anterior, <span class="math">\eta\circ f</span> tiene una extensión continua <span class="math">G:X\to[-1,1]</span>. El conjunto <span class="math">C=G^{-1}(\{-1,1\})</span> es cerrado y no corta a <span class="math">A</span>, donde <span class="math">G=\eta\circ f</span> toma valores en <span class="math">(-1,1)</span>. Por Urysohn hay <span class="math">\varphi:X\to[0,1]</span> con <span class="math">\varphi=1</span> en <span class="math">A</span> y <span class="math">\varphi=0</span> en <span class="math">C</span>. La función <span class="math">\varphi G</span> es continua, vale <span class="math">\eta\circ f</span> en <span class="math">A</span> y toma valores en <span class="math">(-1,1)</span>: en <span class="math">C</span> vale <span class="math">0</span>, y fuera de <span class="math">C</span> es <span class="math">|\varphi G|\le|G|&lt;1</span>. Entonces <span class="math">F=\eta^{-1}\circ(\varphi G)</span> es la extensión buscada. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="A la izquierda, el intervalo de menos r a r de los valores de h, partido en tercios: el de abajo naranja, A menos; el del medio gris; el de arriba verde, A más. En el centro, la función de Urysohn phi que vale 0 en A menos y 1 en A más, reescalada a g con valores entre menos r tercios y r tercios. A la derecha, el error h menos g, que cabe entre menos dos r tercios y dos r tercios. Debajo, la serie: barras de largo 1, dos tercios, dos tercios al cuadrado y siguientes, cada vez más cortas, que se suman hasta la extensión.">
+<defs><marker id="top06-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="60.0" y="50.0" width="40.0" height="60.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<rect x="60.0" y="110.0" width="40.0" height="60.0" rx="0" style="fill:var(--paper);stroke:var(--muted);stroke-width:1.2"/>
+<rect x="60.0" y="170.0" width="40.0" height="60.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="80.0" y="36.0" class="t t-s t-b" text-anchor="middle">valores de h</text>
+<text x="110.0" y="54.0" class="t t-s t-mono" text-anchor="start">r</text>
+<text x="110.0" y="114.0" class="t t-s t-mono" text-anchor="start">r/3</text>
+<text x="110.0" y="174.0" class="t t-s t-mono" text-anchor="start">−r/3</text>
+<text x="110.0" y="234.0" class="t t-s t-mono" text-anchor="start">−r</text>
+<text x="150.0" y="82.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">A₊</text>
+<text x="150.0" y="205.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">A₋</text>
+<path d="M210.0 140.0 L270.0 140.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d9-muted)"/>
+<text x="240.0" y="128.0" class="t t-s t-m" text-anchor="middle">Urysohn</text>
+<rect x="290.0" y="110.0" width="40.0" height="60.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="310.0" y="96.0" class="t t-s t-b" text-anchor="middle">g = (r/3)(2φ − 1)</text>
+<text x="340.0" y="114.0" class="t t-s t-mono" text-anchor="start">r/3</text>
+<text x="340.0" y="174.0" class="t t-s t-mono" text-anchor="start">−r/3</text>
+<text x="310.0" y="196.0" class="t t-s t-m" text-anchor="middle">φ = 0 en A₋, 1 en A₊</text>
+<path d="M420.0 140.0 L480.0 140.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d9-muted)"/>
+<text x="450.0" y="128.0" class="t t-s t-m" text-anchor="middle">restar</text>
+<rect x="500.0" y="80.0" width="40.0" height="120.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="520.0" y="66.0" class="t t-s t-b" text-anchor="middle">error h − g</text>
+<text x="550.0" y="84.0" class="t t-s t-mono" text-anchor="start">2r/3</text>
+<text x="550.0" y="204.0" class="t t-s t-mono" text-anchor="start">−2r/3</text>
+<text x="650.0" y="140.0" class="t t-s t-m" text-anchor="middle">se repite con</text>
+<text x="650.0" y="156.0" class="t t-s t-m t-mono" text-anchor="middle">r ← 2r/3</text>
+<text x="30.0" y="268.0" class="t t-s t-b" text-anchor="start">la serie: |gₖ| ≤ (1/3)(2/3)ᵏ⁻¹, error en A ≤ (2/3)ⁿ</text>
+<rect x="30.0" y="290.0" width="100.0" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="80.0" y="324.0" class="t t-s t-mono" text-anchor="middle">g₁</text>
+<rect x="133.0" y="290.0" width="66.7" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="166.3" y="324.0" class="t t-s t-mono" text-anchor="middle">g₂</text>
+<rect x="202.7" y="290.0" width="44.4" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="224.9" y="324.0" class="t t-s t-mono" text-anchor="middle">g₃</text>
+<rect x="250.1" y="290.0" width="29.6" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="282.7" y="290.0" width="19.8" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="305.5" y="290.0" width="13.2" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="321.7" y="290.0" width="8.8" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<rect x="333.4" y="290.0" width="5.9" height="18.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="356.3" y="303.0" class="t t-s t-m" text-anchor="start">… suma ≤ 1</text>
+</svg></div><figcaption><b>Un paso de Tietze.</b> A la izquierda, el intervalo <span class="math">[-r,r]</span> de los valores de <span class="math">h</span>, partido en tercios: el de abajo naranja (<span class="math">A_-</span>), el del medio gris y el de arriba verde (<span class="math">A_+</span>). En el centro, la función de Urysohn <span class="math">\varphi</span> que vale <span class="math">0</span> en <span class="math">A_-</span> y <span class="math">1</span> en <span class="math">A_+</span>, reescalada a <span class="math">g</span> con valores en <span class="math">[-r/3,r/3]</span>. A la derecha, el error <span class="math">h-g</span>, que cabe en <span class="math">[-2r/3,2r/3]</span>. Debajo, la serie: <span class="math">r=1</span>, <span class="math">\tfrac23</span>, <span class="math">(\tfrac23)^2</span>, … como barras cada vez más cortas que se suman hasta la extensión.</figcaption></figure><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tietze en acción: define una función continua en un cerrado del plano (unos puntos y un segmento) y mira la extensión continua a todo el plano que construye la página, sin rebasar la cota original</h3></div><p class="hint">El cerrado <span class="math">A</span> son tres puntos y un segmento; la función vale lo que marcan los deslizadores en los puntos y una onda a lo largo del segmento, siempre en <span class="math">[-1,1]</span>. Sube el número de pasos <span class="math">n</span>: la página aplica el paso de Tietze <span class="math">n</span> veces, con la función de Urysohn métrica en cada uno, y colorea el plano con la suma <span class="math">g_1+\cdots+g_n</span>. La lectura muestra el error en <span class="math">A</span>, que baja como <span class="math">(2/3)^n</span>, y el valor más grande de la extensión en el plano, que nunca pasa de <span class="math">1</span>.</p><style>
+[id="06-lab-4"] canvas{max-width:720px;margin:0 auto;display:block}
+</style>
+<div class="ctls">
+  <label class="ctl">Pasos de Tietze n <output id="t6d-n-o"></output>
+    <input id="t6d-n" type="range" min="0" max="12" step="1" value="1"></label>
+  <label class="ctl">Valor en el punto P₁ <output id="t6d-v1-o"></output>
+    <input id="t6d-v1" type="range" min="-1" max="1" step="0.05" value="0.9"></label>
+  <label class="ctl">Valor en el punto P₂ <output id="t6d-v2-o"></output>
+    <input id="t6d-v2" type="range" min="-1" max="1" step="0.05" value="-0.8"></label>
+  <label class="ctl">Valor en el punto P₃ <output id="t6d-v3-o"></output>
+    <input id="t6d-v3" type="range" min="-1" max="1" step="0.05" value="-0.2"></label>
+  <label class="ctl">Ondas a lo largo del segmento <output id="t6d-k-o"></output>
+    <input id="t6d-k" type="range" min="0" max="3" step="0.5" value="1.5"></label>
+</div>
+<canvas id="t6d-cv" role="img" aria-label="Un rectángulo del plano coloreado por la extensión parcial de Tietze: azul donde es positiva, naranja donde es negativa y blanco cerca de cero. Encima, el cerrado A: tres puntos y un segmento, cada uno pintado con el valor que le da la función original."></canvas>
+<p class="hint">En n = 0 la extensión es 0. Cada paso suma g<sub>k</sub>, que vale a lo sumo (1/3)(2/3)<sup>k−1</sup>, y acerca la extensión a la función en A.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>valor positivo</span><span><i style="background:var(--warm)"></i>valor negativo</span><span><i style="background:var(--ink)"></i>borde de los puntos y del segmento de A</span></div>
+<div class="readout texto" id="t6d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Separar y extender en el cómputo.</b> La función <span class="math">d(x,A)-d(x,B)</span> de la demostración de que los métricos son normales es una <b>función de distancia con signo</b> (<i>signed distance function</i>), la representación de formas que usan los métodos de conjuntos de nivel y muchos motores gráficos; <code>scipy.ndimage.distance_transform_edt</code>, la de la práctica, la calcula sobre una imagen. Extender una función conocida en un cerrado es lo que hace la interpolación de datos dispersos: <code>scipy.interpolate.RBFInterpolator</code> extiende valores medidos en unos puntos a todo el plano, como un Tietze con fórmula. En el asistente de demostración Lean, mathlib tiene <code>T2Space</code>, <code>RegularSpace</code>, <code>NormalSpace</code>, el lema de Urysohn como <code>exists_continuous_zero_one_of_isClosed</code>, el teorema de Tietze como <code>ContinuousMap.exists_extension</code> y el de metrización de Urysohn como <code>TopologicalSpace.metrizableSpace_of_t3_secondCountable</code>. La base de datos π-Base registra cientos de espacios con sus axiomas de separación y busca contraejemplos.</p></div></section>
+<section><h2>Hacia la metrización: cuándo una topología viene de una métrica (el teorema de Urysohn, enunciado)</h2><div class="prose"><p>Un espacio es <b>metrizable</b> (<i>metrizable</i>) si alguna métrica da su topología. Ya hay varias condiciones necesarias: un metrizable es normal (por lo tanto Hausdorff) y primer numerable, y si es separable, es segundo numerable (<a href="05-productos-y-cocientes.html">cap. 5</a>). La pregunta es cuáles bastan.</p></div><div class="enunciado enunciado-teorema" id="top06-metrizacion"><p class="enunciado-t"><b>Teorema 6.18</b> <span class="nombre">(teorema de metrización de Urysohn)</span></p><p>Todo espacio regular y segundo numerable es metrizable.</p></div><div class="prose"><p>Aquí solo se enuncia. La idea de la demostración usa todo lo de este capítulo y del anterior: un regular segundo numerable es normal (un ejercicio lo pide); con una base numerable y el lema de Urysohn se fabrica una sucesión de funciones <span class="math">f_n:X\to[0,1]</span> que distinguen puntos de cerrados, y <span class="math">x\mapsto(f_1(x),f_2(x),\dots)</span> resulta un homeomorfismo de <span class="math">X</span> sobre un subespacio del <b>cubo de Hilbert</b> <span class="math">[0,1]^\omega</span> con la topología producto, que es metrizable. Urysohn lo publicó en 1925 para espacios normales; Tijonov observó en 1926 que basta pedir regular. La caracterización completa, sin numerabilidad, es el teorema de Nagata-Smirnov.</p></div><div class="enunciado enunciado-corolario" id="top06-variedades"><p class="enunciado-t"><b>Corolario 6.19</b> <span class="nombre">(las variedades son metrizables)</span></p><p>Un espacio localmente euclídeo, de Hausdorff y segundo numerable es metrizable.</p></div><div class="prose"><p>La prueba de que un espacio así es regular usa la compacidad local del <a href="08-compacidad.html">cap. 8</a>, y entonces se aplica el <a class="ref" href="#top06-metrizacion">Teorema 6.18</a>. Por eso la definición de variedad pide justamente Hausdorff y segundo numerable: la recta con dos orígenes, localmente euclídea y segundo numerable, muestra que sin Hausdorff el resultado falla.</p></div><figure class="fig fig-flujo" id="06-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 500" role="img" aria-label="Diagrama de flujo para decidir qué axioma de separación cumple un espacio y si es metrizable. Rombo: ¿viene de una métrica? Si sí, es normal. Si no: ¿es compacto y Hausdorff? Si sí, normal, por el capítulo 8. Si no: ¿dos puntos cualesquiera tienen abiertos disjuntos? Si no, buscar el escalón con los puntos: ¿los puntos son cerrados? (T1); ¿algún abierto distingue cada par? (T0). Si sí: ¿se separan un punto y un cerrado? (regular) y ¿dos cerrados? (normal). Al final, un recuadro: regular y segundo numerable implica metrizable (Urysohn).">
+<defs><marker id="top06-d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="top06-d10-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="top06-d10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M200 15.0 L315.0 50 L200 85.0 L85.0 50Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="200.0" y="47.0" class="t t-s" text-anchor="middle">¿Viene de una</text>
+<text x="200.0" y="61.0" class="t t-s" text-anchor="middle">métrica?</text>
+<path d="M315.0 50.0 L560.0 50.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#top06-d10-good)"/>
+<text x="430.0" y="42.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="565.0" y="28.0" width="170.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="650.0" y="54.0" class="t t-b" text-anchor="middle">normal</text>
+<path d="M200.0 85.0 L200.0 112.0" class="ln" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#top06-d10-warm)"/>
+<text x="210.0" y="102.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<path d="M200 115.0 L315.0 150 L200 185.0 L85.0 150Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="200.0" y="147.0" class="t t-s" text-anchor="middle">¿Compacto y</text>
+<text x="200.0" y="161.0" class="t t-s" text-anchor="middle">Hausdorff?</text>
+<path d="M315.0 150.0 L650.0 150.0" class="ln" style="stroke:var(--good);stroke-width:1.6"/>
+<path d="M650.0 150.0 L650.0 76.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#top06-d10-good)"/>
+<text x="430.0" y="142.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí (cap. 8)</text>
+<path d="M200.0 185.0 L200.0 212.0" class="ln" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#top06-d10-warm)"/>
+<text x="210.0" y="202.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<path d="M200 217.0 L325.0 255 L200 293.0 L75.0 255Z" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="200.0" y="252.0" class="t t-s" text-anchor="middle">¿Dos puntos cualesquiera</text>
+<text x="200.0" y="266.0" class="t t-s" text-anchor="middle">tienen abiertos disjuntos?</text>
+<path d="M75.0 255.0 L40.0 255.0" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<path d="M40.0 255.0 L40.0 330.0" class="ln" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#top06-d10-warm)"/>
+<text x="58.0" y="246.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="20.0" y="334.0" width="230.0" height="66.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="135.0" y="355.0" class="t t-s" text-anchor="middle">¿los puntos son cerrados? → T₁</text>
+<text x="135.0" y="371.0" class="t t-s" text-anchor="middle">¿un abierto distingue cada par?</text>
+<text x="135.0" y="387.0" class="t t-s" text-anchor="middle">→ T₀; si no, ni eso</text>
+<path d="M325.0 255.0 L420.0 255.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#top06-d10-good)"/>
+<text x="372.0" y="246.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="424.0" y="230.0" width="300.0" height="50.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="574.0" y="251.0" class="t t-s" text-anchor="middle">Hausdorff. ¿Se separan un punto y un</text>
+<text x="574.0" y="267.0" class="t t-s" text-anchor="middle">cerrado? → regular. ¿Dos cerrados? → normal</text>
+<path d="M574.0 280.0 L574.0 330.0" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#top06-d10-muted)"/>
+<rect x="424.0" y="334.0" width="300.0" height="66.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="574.0" y="355.0" class="t t-s" text-anchor="middle">regular + segundo numerable</text>
+<text x="574.0" y="371.0" class="t t-s" text-anchor="middle">⇒ metrizable</text>
+<text x="574.0" y="387.0" class="t t-s" text-anchor="middle">(teorema de metrización de Urysohn)</text>
+<text x="380.0" y="455.0" class="t t-s t-m" text-anchor="middle">metrizable ⇒ normal y primer numerable; separable y metrizable ⇒ segundo numerable</text>
+<text x="380.0" y="475.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">si falla alguna de esas, no hay métrica posible</text>
+</svg></div><figcaption><b>¿Qué axioma de separación cumple, y es metrizable?</b> Un diagrama de flujo. Rombo: ¿viene de una métrica? Si sí, normal. Si no: ¿es compacto y Hausdorff? Si sí, normal (<a href="08-compacidad.html">cap. 8</a>). Si no: ¿dos puntos cualesquiera tienen abiertos disjuntos? Si no, buscar el escalón con los puntos (T₁: ¿los puntos son cerrados?; T₀: ¿algún abierto distingue cada par?). Si sí: ¿se separan un punto y un cerrado? y ¿dos cerrados? Al final, un recuadro: regular y segundo numerable ⇒ metrizable (Urysohn).</figcaption></figure></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="top06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide qué axiomas de la escalera cumple cada espacio: la indiscreta en dos puntos, la discreta en cualquier conjunto y la cofinita en un conjunto <b>finito</b>.</p></div><details class="pista"><summary>Pista</summary><p>En un conjunto finito, ¿qué conjuntos son cofinitos?</p></details><details class="solucion"><summary>Solución</summary><p>La indiscreta en <span class="math">\{a,b\}</span> no es ni T₀: el único abierto no vacío contiene a los dos. La discreta es metrizable (con la métrica discreta) y por lo tanto normal. En un conjunto finito todo subconjunto tiene complemento finito, así que la cofinita es la discreta: normal.</p></details><div class="ejercicio" id="top06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que un espacio T₁ finito es discreto.</p></div><details class="pista"><summary>Pista</summary><p>Todo subconjunto es una unión finita de puntos.</p></details><details class="solucion"><summary>Solución</summary><p>Los puntos son cerrados (<a class="ref" href="#top06-t1-cerrados">Proposición 6.2</a>), y una unión finita de cerrados es cerrada: todo subconjunto es cerrado, y por lo tanto todo subconjunto es abierto (su complemento es cerrado).</p></details><div class="ejercicio" id="top06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">X</span> es Hausdorff si y solo si la diagonal <span class="math">\Delta=\{(x,x):x\in X\}</span> es cerrada en <span class="math">X\times X</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(x,y)\notin\Delta</span> quiere decir <span class="math">x\neq y</span>. Un abierto básico alrededor de <span class="math">(x,y)</span> es <span class="math">U\times V</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">U\times V</span> no corta a <span class="math">\Delta</span> si y solo si <span class="math">U\cap V=\varnothing</span>. Así, <span class="math">X\times X\setminus\Delta</span> es abierto (todo <span class="math">(x,y)</span> con <span class="math">x\neq y</span> tiene un <span class="math">U\times V</span> fuera de <span class="math">\Delta</span>) exactamente cuando todo par <span class="math">x\neq y</span> tiene abiertos disjuntos.</p></details><div class="ejercicio" id="top06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sean <span class="math">f,g:X\to Y</span> continuas con <span class="math">Y</span> Hausdorff. Demuestra que <span class="math">\{x:\ f(x)=g(x)\}</span> es cerrado, y que si <span class="math">f</span> y <span class="math">g</span> coinciden en un denso, son iguales.</p></div><details class="pista"><summary>Pista</summary><p>Es la preimagen de la diagonal por <span class="math">x\mapsto(f(x),g(x))</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La función <span class="math">h(x)=(f(x),g(x))</span> es continua por la propiedad universal del producto, y <span class="math">\{f=g\}=h^{-1}(\Delta)</span> es cerrado por el ejercicio anterior. Si contiene a un denso <span class="math">D</span>, contiene a <span class="math">\overline D=X</span>.</p></details><div class="ejercicio" id="top06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">X</span> primer numerable y tal que toda sucesión converge a lo sumo a un punto. Demuestra que <span class="math">X</span> es Hausdorff.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">x\neq y</span> no se separan, usa bases locales encajadas <span class="math">U_n</span> de <span class="math">x</span> y <span class="math">V_n</span> de <span class="math">y</span> y elige un punto en cada <span class="math">U_n\cap V_n</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">U_1\supseteq U_2\supseteq\cdots</span> y <span class="math">V_1\supseteq V_2\supseteq\cdots</span> bases locales encajadas en <span class="math">x</span> y en <span class="math">y</span> (se encajan tomando intersecciones finitas). Si <span class="math">x</span> e <span class="math">y</span> no se separan, cada <span class="math">U_n\cap V_n</span> tiene un punto <span class="math">z_n</span>. Todo abierto que contiene a <span class="math">x</span> contiene un <span class="math">U_k</span> y con él a <span class="math">z_n</span> para <span class="math">n\ge k</span>: <span class="math">z_n\to x</span>. Del mismo modo <span class="math">z_n\to y</span>, y por la hipótesis <span class="math">x=y</span>.</p></details><div class="ejercicio" id="top06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Muestra con un ejemplo que la hipótesis «<span class="math">A</span> cerrado» del teorema de Tietze no se puede quitar.</p></div><details class="pista"><summary>Pista</summary><p>Una función continua y acotada en <span class="math">(0,1]</span> que oscila cerca de <span class="math">0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">A=(0,1]\subseteq[0,1]</span>, que no es cerrado, y <span class="math">f(x)=\operatorname{sen}(1/x)</span>, continua y con valores en <span class="math">[-1,1]</span>. Una extensión continua <span class="math">F</span> a <span class="math">[0,1]</span> tendría que cumplir <span class="math">F(0)=\lim F(x_n)</span> para toda sucesión <span class="math">x_n\to0</span>, pero con <span class="math">x_n=1/(2\pi n+\pi/2)</span> los valores valen <span class="math">1</span> y con <span class="math">x_n=1/(2\pi n)</span> valen <span class="math">0</span>.</p></details><div class="ejercicio" id="top06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en un espacio métrico todo cerrado <span class="math">A</span> es el conjunto de ceros de una función continua, y que todo cerrado es una intersección numerable de abiertos.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">d(x,A)</span> y los abiertos <span class="math">\{d(x,A)&lt;1/n\}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">d(\cdot,A)</span> es continua y se anula exactamente en <span class="math">\overline A=A</span>. Entonces <span class="math">A=\bigcap_n\{x:\ d(x,A)&lt;1/n\}</span>, y cada uno de esos conjuntos es abierto por ser la preimagen de <span class="math">(-\infty,1/n)</span>.</p></details><div class="ejercicio" id="top06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que todo espacio regular y segundo numerable es normal.</p></div><details class="pista"><summary>Pista</summary><p>Cubre <span class="math">A</span> con abiertos básicos <span class="math">U_n</span> cuyas clausuras no tocan a <span class="math">B</span>, y <span class="math">B</span> con <span class="math">V_n</span> cuyas clausuras no tocan a <span class="math">A</span>. Después recorta: a cada <span class="math">U_n</span> quítale las clausuras de <span class="math">V_1,\dots,V_n</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">A</span>, <span class="math">B</span> cerrados disjuntos. Por la regularidad (en la forma del <a class="ref" href="#top06-reformulacion">Lema 6.9</a>), cada <span class="math">a\in A</span> tiene un abierto básico <span class="math">W</span> con <span class="math">a\in W</span> y <span class="math">\overline W\cap B=\varnothing</span>; como la base es numerable, estos forman una sucesión <span class="math">U_1,U_2,\dots</span> que cubre <span class="math">A</span>. Del mismo modo, <span class="math">V_1,V_2,\dots</span> cubren <span class="math">B</span> con <span class="math">\overline{V_n}\cap A=\varnothing</span>. Sean los abiertos</p><div class="math-display">U_n'=U_n\setminus\bigcup_{k\le n}\overline{V_k},\qquad V_n'=V_n\setminus\bigcup_{k\le n}\overline{U_k}.</div><p><span class="math">U'=\bigcup U_n'</span> contiene a <span class="math">A</span>: si <span class="math">a\in U_n</span>, <span class="math">a</span> no está en ningún <span class="math">\overline{V_k}</span>. Del mismo modo <span class="math">V'=\bigcup V_n'\supseteq B</span>. Si <span class="math">x\in U_j'\cap V_k'</span> con <span class="math">j\le k</span>, entonces <span class="math">x\in U_j\subseteq\overline{U_j}</span>, que <span class="math">V_k'</span> excluye; si <span class="math">j&gt;k</span>, <span class="math">x\in V_k\subseteq\overline{V_k}</span>, que <span class="math">U_j'</span> excluye. Así <span class="math">U'\cap V'=\varnothing</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a prueba con la escalera</h3></div><div class="code-copia"><pre><code>Dame un espacio topológico concreto (finito con su lista de abiertos, o una topología en la recta) sin decirme qué cumple. Yo diré hasta qué escalón llega entre T₀, T₁, Hausdorff, regular y normal. Si me equivoco, pídeme el par de puntos o de cerrados que no se separa, o los abiertos que separan, según el caso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración del lema de Urysohn</h3></div><div class="code-copia"><pre><code>Te voy a pasar mi demostración del lema de Urysohn. Revisa que use la normalidad para meter cada abierto nuevo entre dos consecutivos, que pruebe $\overline{U_p}\subseteq U_q$ para todos los $p&lt;q$ y no solo para los consecutivos, y que la continuidad use las dos observaciones sobre $f$. Señala el primer hueco sin escribir la demostración por mí.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los axiomas de separación forman una escalera: T₀ distingue los puntos, T₁ los hace cerrados, Hausdorff los separa con abiertos disjuntos y da límites únicos, regular separa un punto de un cerrado y normal separa dos cerrados. Los métricos son normales, con los abiertos <span class="math">\{d(x,A)&lt;d(x,B)\}</span>. El lema de Urysohn convierte la normalidad en funciones: con abiertos encajados por los diádicos se construye una continua que vale <span class="math">0</span> en un cerrado y <span class="math">1</span> en otro, y el teorema de Tietze, sumando pasos de Urysohn, extiende cualquier continua definida en un cerrado. El teorema de metrización de Urysohn cierra el círculo: regular y segundo numerable ya da una métrica. <b>Separar cerrados con abiertos equivale a separarlos con una función continua: esa es la fuerza de la normalidad.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué axioma de separación es lo mismo que tener los puntos cerrados?</summary><p>T₁.</p></details><details><summary>¿Por qué la sucesión <span class="math">x_n=n</span> converge a <span class="math">0</span> en la cofinita?</summary><p>Porque un abierto que contiene a <span class="math">0</span> excluye solo finitos puntos, y a partir de algún <span class="math">n</span> ningún término está entre ellos.</p></details><details><summary>¿Por qué todo métrico es Hausdorff?</summary><p>Porque es normal, o directamente: <span class="math">B(x,r)</span> y <span class="math">B(y,r)</span> con <span class="math">r=d(x,y)/2</span> son disjuntas.</p></details><details><summary>¿Qué abiertos separan dos cerrados disjuntos <span class="math">A</span> y <span class="math">B</span> de un métrico?</summary><p><span class="math">\{d(x,A)&lt;d(x,B)\}</span> y <span class="math">\{d(x,B)&lt;d(x,A)\}</span>.</p></details><details><summary>¿Cómo se define la función de Urysohn a partir de los abiertos <span class="math">U_r</span>?</summary><p><span class="math">f(x)=\inf\{r:\ x\in U_r\}</span>, el primer nivel cuyo abierto contiene a <span class="math">x</span>.</p></details><details><summary>¿Cuánto se reduce el error en cada paso de Tietze?</summary><p>A <span class="math">2/3</span> del anterior.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la topología <span class="math">\mathbb R_K</span> y por qué es Hausdorff pero no regular?<small>Pista: busca «K-topology Hausdorff not regular Munkres».</small></li><li>¿Qué dice el lema de Jones y cómo muestra que el plano de Sorgenfrey no es normal?<small>Pista: busca «Jones lemma Sorgenfrey plane not normal».</small></li><li>¿Qué es un espacio completamente regular (de Tijonov) y dónde queda en la escalera?<small>Pista: busca «completely regular space Tychonoff T3½».</small></li><li>¿Qué es una partición de la unidad y por qué los espacios paracompactos la tienen?<small>Pista: busca «partition of unity paracompact Hausdorff».</small></li><li>¿Qué es una base σ-localmente finita, la condición del teorema de Nagata-Smirnov?<small>Pista: busca «Nagata–Smirnov metrization theorem sigma locally finite base».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Separation_axiom" target="_blank" rel="noopener">Separation axiom <small>la escalera completa con sus nombres y convenciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Urysohn%27s_lemma" target="_blank" rel="noopener">Urysohn's lemma <small>el lema y su demostración con los diádicos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Tietze_extension_theorem" target="_blank" rel="noopener">Tietze extension theorem <small>el teorema de extensión y sus variantes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Urysohn_metrization_theorem" target="_blank" rel="noopener">Urysohn metrization theorem <small>el teorema de metrización y la inmersión en el cubo de Hilbert, en inglés</small></a><a class="vid" href="https://topology.pi-base.org/" target="_blank" rel="noopener">π-Base <small>base de datos de espacios con sus axiomas de separación, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UrysohnsLemma.html" target="_blank" rel="noopener">mathlib: Topology.UrysohnsLemma <small>el lema de Urysohn formalizado en Lean, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Urysohn/" target="_blank" rel="noopener">Pavel Urysohn en MacTutor <small>la vida breve del matemático del lema, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=v=>String(Math.round(v*100)/100).replace('.',',').replace('-','−');
+  const L=-2.5,R=23,NT=20;
+  let F=new Set([3,7,8,12]);
+  const dibujar=canvasWidget($('#t6b-cv'),w=>w<520?0.42:0.22,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const pad=12,W=w-2*pad,P=v=>pad+(v-L)/(R-L)*W,y=h*0.62;
+    const cof=$('#t6b-top').value==='cof',p=+$('#t6b-p').value,e=+$('#t6b-e').value;
+    const ac=tok('--accent');
+    ctx.fillStyle=ac;ctx.globalAlpha=0.22;
+    if(cof)ctx.fillRect(P(L),y-30,P(R)-P(L),14);else ctx.fillRect(P(p-e),y-30,P(p+e)-P(p-e),14);
+    ctx.globalAlpha=1;ctx.strokeStyle=ac;ctx.lineWidth=1.6;
+    if(cof){ctx.beginPath();ctx.moveTo(P(L),y-30);ctx.lineTo(P(R),y-30);ctx.moveTo(P(L),y-16);ctx.lineTo(P(R),y-16);ctx.stroke();
+      F.forEach(v=>{ctx.fillStyle=tok('--card');ctx.beginPath();ctx.arc(P(v),y-23,6,0,7);ctx.fill();ctx.strokeStyle=ac;ctx.stroke();});}
+    else{ctx.strokeRect(P(p-e),y-30,P(p+e)-P(p-e),14);}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(pad+W,y);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let k=-2;k<=21;k++){ctx.beginPath();ctx.moveTo(P(k),y-3);ctx.lineTo(P(k),y+3);ctx.stroke();if(k%5===0||k===-2)ctx.fillText(String(k).replace('-','−'),P(k),y+16);}
+    const dentro=n=>cof?!F.has(n):Math.abs(n-p)<e;
+    for(let n=1;n<=NT;n++)Lab.dot(ctx,P(n),y,dentro(n)?tok('--good'):tok('--warm'),Math.min(5,W/90));
+    ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText('…',P(20.8),y-4);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(P(p),y-8);ctx.lineTo(P(p),y+8);ctx.stroke();
+    ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('p',P(p),y-34);
+  });
+  function leer(){
+    const cof=$('#t6b-top').value==='cof',p=+$('#t6b-p').value,e=+$('#t6b-e').value;
+    $('#t6b-p-o').textContent=coma(p);$('#t6b-e-o').textContent=coma(e);
+    $('#t6b-le').style.opacity=cof?0.4:1;$('#t6b-e').disabled=cof;
+    const lista=[...F].sort((a,b)=>a-b);let s;
+    if(cof){
+      s='<span class="big">U = ℝ ∖ F, con F = {'+lista.map(coma).join(', ')+'}</span>';
+      if(F.has(p))s+='<span class="warn">p = '+coma(p)+' está en F: este U no contiene a p, así que no sirve como vecindad de p. Quita p de F.</span>';
+      else{const fuera=lista.filter(v=>Number.isInteger(v)&&v>=1),N=fuera.length?Math.max(...fuera)+1:1;
+        s+='<span>Términos fuera de U: '+(fuera.length?fuera.map(v=>'x<sub>'+v+'</sub>').join(', ')+' (los enteros positivos de F)':'ninguno')+'.</span>';
+        s+='<span class="ok">Desde n = '+N+', todos los xₙ están en U. Como esto pasa con todo abierto que contiene a p, xₙ → '+coma(p)+'.</span>';
+        s+='<span>Mueve p: el argumento no depende de p. La sucesión converge a todos los puntos a la vez, y por eso la cofinita no es Hausdorff.</span>';}
+    }else{
+      const den=[];for(let n=1;n<=NT;n++)if(Math.abs(n-p)<e)den.push(n);
+      s='<span class="big">U = ('+coma(p-e)+', '+coma(p+e)+')</span>';
+      s+='<span>Términos dentro de U: '+(den.length?den.map(v=>'x<sub>'+v+'</sub>').join(', '):'ninguno')+'. Los demás, infinitos, quedan fuera.</span>';
+      s+='<span class="warn">La cola se va a la derecha y no vuelve: xₙ no converge a '+coma(p)+', ni a ningún número, en la topología usual.</span>';
+    }
+    $('#t6b-out').innerHTML=s;dibujar();
+  }
+  const cv=$('#t6b-cv');
+  cv.addEventListener('click',ev=>{if($('#t6b-top').value!=='cof')return;const rc=cv.getBoundingClientRect(),W=rc.width-24;let v=L+(ev.clientX-rc.left-12)/W*(R-L);
+    const ent=Math.round(v);v=Math.abs(v-ent)<0.3?ent:Math.round(v*2)/2;if(F.has(v))F.delete(v);else if(F.size<14)F.add(v);leer();});
+  $('#t6b-azar').addEventListener('click',()=>{F=new Set();const k=2+Math.floor(Math.random()*5);while(F.size<k)F.add(1+Math.floor(Math.random()*NT));leer();});
+  $('#t6b-vacio').addEventListener('click',()=>{F=new Set();leer();});
+  $('#t6b-mucho').addEventListener('click',()=>{F=new Set([2,4,5,9,11,13,16,19]);leer();});
+  ['#t6b-p','#t6b-e'].forEach(id=>$(id).addEventListener('input',leer));
+  $('#t6b-top').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const AX=['T₀','T₁','Hausdorff','regular','normal'];
+  const E={
+    ind:{v:[0,0,0,0,0],nom:'la indiscreta en {a, b}',t:'Los únicos abiertos son ∅ y {a, b}: ningún abierto contiene a a sin contener a b. Ni siquiera T₀.'},
+    sie:{v:[1,0,0,0,0],nom:'el espacio de Sierpinski',t:'Abiertos ∅, {1}, {0, 1}. {1} distingue a 1 de 0 (T₀), pero el único abierto que contiene a 0 es todo el espacio, y contiene a 1: no es T₁, y {1} no es cerrado.'},
+    cua:{v:[1,0,0,0,0],nom:'el espacio de cuatro puntos',t:'Cada par se distingue con algún abierto (T₀), pero el único abierto que contiene a d es X, que contiene a a: no es T₁.'},
+    cof:{v:[1,1,0,0,0],nom:'la cofinita en ℝ',t:'Los puntos son cerrados (T₁), pero dos abiertos no vacíos ℝ ∖ F y ℝ ∖ G se cortan en ℝ ∖ (F ∪ G), que es infinito: 0 y 1 no se separan. En ℝ la topología de Zariski es esta misma.'},
+    dos:{v:[1,1,0,0,0],nom:'la recta con dos orígenes',t:'Los puntos son cerrados (T₁), pero toda vecindad de 0 y toda vecindad de 0′ comparten un intervalo (−δ, 0): no es Hausdorff, aunque cerca de cada punto parezca ℝ.'},
+    sor:{v:[1,1,1,1,1],nom:'la recta de Sorgenfrey',t:'Es normal: para cerrados disjuntos A y B, las uniones de los [a, xₐ) y de los [b, x_b) que no tocan al otro cerrado son abiertos disjuntos. Llega arriba sin ser metrizable.'},
+    so2:{v:[1,1,1,1,0],nom:'el plano de Sorgenfrey',t:'Es regular (como producto de regulares), pero no normal: los puntos de la antidiagonal {(x, −x)} con x racional y con x irracional son dos cerrados disjuntos que ningún par de abiertos separa (Sorgenfrey, 1947; aquí solo se nombra: la prueba usa el lema de Jones).'},
+    usu:{v:[1,1,1,1,1],nom:'la recta usual',t:'Es métrica, y todo métrico es normal: los abiertos {d(x, A) < d(x, B)} y {d(x, B) < d(x, A)} separan dos cerrados disjuntos.'}
+  };
+  let visto=false;
+  const pred=()=>[0,1,2,3,4].map(i=>$('#t6c-p'+i).checked?1:0);
+  function testigo(ctx,x0,y0,W,H,k){
+    const ac=tok('--accent'),go=tok('--good'),wa=tok('--warm'),ink=tok('--ink'),mu=tok('--muted');
+    const pt=(x,y,t,c)=>{Lab.dot(ctx,x,y,c||ink,5);ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=c||ink;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(t,x,y-8);};
+    const blob=(cx,cy,rx,ry,c,dash)=>{ctx.save();ctx.strokeStyle=c;ctx.lineWidth=2;ctx.setLineDash(dash?[5,4]:[]);ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();ctx.restore();};
+    const tx=(s,y,c)=>{ctx.font='12px '+tok('--f-body');ctx.fillStyle=c||mu;ctx.textAlign='center';ctx.textBaseline='top';
+      const pal=s.split(' '),lin=[];let l='';pal.forEach(w=>{const t=l?l+' '+w:w;if(ctx.measureText(t).width>W-16&&l){lin.push(l);l=w;}else l=t;});lin.push(l);
+      lin.forEach((t,i)=>ctx.fillText(t,x0+W/2,y+15*i));};
+    const cx=x0+W/2,cy=y0+H*0.42;
+    if(k==='ind'){blob(cx,cy,W*0.36,H*0.22,ac);pt(cx-W*0.15,cy,'a');pt(cx+W*0.15,cy,'b');tx('el único abierto no vacío contiene a los dos',y0+H*0.7,wa);}
+    else if(k==='sie'){blob(cx,cy,W*0.4,H*0.25,ac);blob(cx+W*0.17,cy,W*0.12,H*0.15,ac,true);pt(cx-W*0.17,cy,'0',wa);pt(cx+W*0.17,cy,'1');tx('todo abierto con 0 contiene a 1',y0+H*0.7,wa);}
+    else if(k==='cua'){blob(cx,cy,W*0.44,H*0.3,ac);blob(cx-W*0.2,cy-H*0.05,W*0.12,H*0.13,ac,true);blob(cx+W*0.02,cy-H*0.05,W*0.1,H*0.13,ac,true);
+      pt(cx-W*0.24,cy,'a');pt(cx-W*0.14,cy,'b');pt(cx+W*0.02,cy,'c');pt(cx+W*0.28,cy,'d',wa);tx('el único abierto con d es X, y contiene a a',y0+H*0.7,wa);}
+    else if(k==='cof'||k==='dos'){
+      const L=x0+10,R=x0+W-10,y=cy;ctx.strokeStyle=mu;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+      if(k==='cof'){ctx.fillStyle=ac;ctx.globalAlpha=0.2;ctx.fillRect(L,y-30,R-L,12);ctx.fillRect(L,y+18,R-L,12);ctx.globalAlpha=1;
+        [[0.15,-24],[0.62,-24],[0.8,-24],[0.3,24],[0.48,24],[0.9,24]].forEach(([f,dy])=>{ctx.fillStyle=tok('--card');ctx.beginPath();ctx.arc(L+f*(R-L),y+dy,5,0,7);ctx.fill();ctx.strokeStyle=ac;ctx.lineWidth=1.4;ctx.stroke();});
+        pt(L+0.38*(R-L),y,'0');pt(L+0.7*(R-L),y,'1');tx('U ∋ 0 y V ∋ 1 excluyen finitos puntos: se cortan',y0+H*0.7,wa);}
+      else{const m=(L+R)/2;ctx.fillStyle=ac;ctx.globalAlpha=0.22;ctx.fillRect(m-W*0.25,y-30,W*0.5,12);ctx.fillStyle=go;ctx.fillRect(m-W*0.18,y+18,W*0.36,12);ctx.globalAlpha=1;
+        Lab.dot(ctx,m,y-5,ac,5);Lab.dot(ctx,m,y+5,go,5);ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=ac;ctx.textAlign='left';ctx.fillText('0',m+8,y-10);ctx.fillStyle=go;ctx.fillText('0′',m+8,y+12);
+        tx('las vecindades de 0 y de 0′ comparten (−δ, 0) y (0, δ)',y0+H*0.7,wa);}
+    }
+    else if(k==='sor'||k==='usu'){
+      const L=x0+10,R=x0+W-10,y=cy,P=f=>L+f*(R-L);ctx.strokeStyle=mu;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();
+      ctx.fillStyle=ink;ctx.fillRect(P(0.08),y-3,P(0.3)-P(0.08),6);ctx.fillRect(P(0.55),y-3,P(0.8)-P(0.55),6);
+      ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=ink;ctx.fillText('A',P(0.19),y+8);ctx.fillText('B',P(0.67),y+8);
+      if(k==='usu'){ctx.fillStyle=ac;ctx.globalAlpha=0.22;ctx.fillRect(L,y-28,P(0.425)-L,12);ctx.fillStyle=go;ctx.fillRect(P(0.425),y-28,R-P(0.425),12);ctx.globalAlpha=1;tx('U = {d(x, A) < d(x, B)} y V = {d(x, B) < d(x, A)}',y0+H*0.7,go);}
+      else{ctx.strokeStyle=ac;ctx.lineWidth=2;[0.08,0.14,0.2,0.26,0.3].forEach(f=>{ctx.beginPath();ctx.moveTo(P(f),y-30);ctx.lineTo(P(f),y-20);ctx.moveTo(P(f),y-25);ctx.lineTo(P(Math.min(f+0.08,0.5)),y-25);ctx.stroke();});
+        ctx.strokeStyle=go;[0.55,0.62,0.7,0.76,0.8].forEach(f=>{ctx.beginPath();ctx.moveTo(P(f),y-30);ctx.lineTo(P(f),y-20);ctx.moveTo(P(f),y-25);ctx.lineTo(P(Math.min(f+0.08,0.98)),y-25);ctx.stroke();});
+        tx('intervalos [a, xₐ) y [b, x_b) que no tocan al otro cerrado',y0+H*0.7,go);}
+    }
+    else if(k==='so2'){const s=Math.min(W,H)*0.5,qx=cx-s/2,qy=cy-s/2;ctx.strokeStyle=mu;ctx.lineWidth=1.2;ctx.strokeRect(qx,qy,s,s);
+      for(let i=0;i<=16;i++){const f=i/16;Lab.dot(ctx,qx+f*s,qy+f*s,i%2?wa:ac,3.5);}
+      tx('antidiagonal: puntos racionales (azul) e irracionales (naranja)',y0+H*0.8,wa);}
+  }
+  const dibujar=canvasWidget($('#t6c-cv'),w=>w<520?0.95:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const k=$('#t6c-esp').value,v=E[k].v,p=pred();
+    const ancho=w>=520,LW=ancho?w*0.42:w,LH=ancho?h:h*0.55;
+    const n=5,sh=(LH-20)/n;
+    for(let i=0;i<n;i++){const y=LH-10-(i+1)*sh,x=10+i*(LW-20)*0.07,ww=(LW-20)*0.5;
+      const c=!visto?tok('--paper'):v[i]?tok('--good-soft'):tok('--warm-soft'),b=!visto?tok('--line'):v[i]?tok('--good'):tok('--warm');
+      ctx.fillStyle=c;ctx.fillRect(x,y+3,ww,sh-6);ctx.strokeStyle=b;ctx.lineWidth=1.6;ctx.strokeRect(x,y+3,ww,sh-6);
+      ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(AX[i],x+10,y+sh/2);
+      ctx.font='12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';
+      const corto=LW<480,m=visto?(p[i]===v[i]?(corto?'✓':'✓ acertaste'):(corto?'✗ dijiste '+(p[i]?'sí':'no'):'✗ predijiste '+(p[i]?'sí':'no'))):'tú: '+(p[i]?'sí':'no');
+      ctx.fillStyle=visto?(p[i]===v[i]?tok('--good'):tok('--warm')):tok('--muted');ctx.fillText(m,x+ww+8,y+sh/2);}
+    if(visto){const ox=ancho?LW+10:0,oy=ancho?0:LH,ww=ancho?w-LW-10:w,hh=ancho?h:h-LH;
+      ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.strokeRect(ox+4,oy+4,ww-8,hh-8);testigo(ctx,ox+4,oy+4,ww-8,hh-8,k);}
+  });
+  function leer(){
+    const k=$('#t6c-esp').value,e=E[k],p=pred();
+    let s;
+    if(!visto)s='<span class="big">Predice qué cumple '+e.nom+' y pulsa «Comprobar».</span>';
+    else{const ac=p.filter((x,i)=>x===e.v[i]).length,f=e.v.indexOf(0);
+      s='<span class="big">'+e.nom.charAt(0).toUpperCase()+e.nom.slice(1)+': '+(f<0?'llega hasta normal':'llega hasta '+(f===0?'ningún escalón':AX[f-1])+' y falla en '+AX[f])+'</span>';
+      s+='<span class="'+(ac===5?'ok':'warn')+'">Acertaste '+ac+' de 5.</span><span>'+e.t+'</span>';
+      if(p.some((x,i)=>x&&i>0&&!p[i-1]))s+='<span class="warn">Tu predicción tiene un hueco: marcaste un escalón sin el de abajo, y la escalera es una cadena (normal ⇒ regular ⇒ Hausdorff ⇒ T₁ ⇒ T₀).</span>';}
+    $('#t6c-out').innerHTML=s;dibujar();
+  }
+  $('#t6c-esp').addEventListener('change',()=>{visto=false;leer();});
+  [0,1,2,3,4].forEach(i=>$('#t6c-p'+i).addEventListener('change',()=>{visto=false;leer();}));
+  $('#t6c-ok').addEventListener('click',()=>{visto=true;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=(n,d)=>(Object.is(+n.toFixed(d),-0)?0:n).toFixed(d).replace('.',',');
+  const NX=150,NY=100,X0=-3,X1=3,Y0=-2,Y1=2,K=64,NMAX=6;
+  const cx=i=>X0+(i+0.5)*(X1-X0)/NX,cy=j=>Y1-(j+0.5)*(Y1-Y0)/NY;
+  const PRE=[
+    {A:(x,y)=>Math.hypot(x+1.5,y)<=0.6,B:(x,y)=>Math.hypot(x-1.6,y-0.3)<=0.8},
+    {A:(x,y)=>{const r=Math.hypot(x,y);return r>=1.4&&r<=1.8;},B:(x,y)=>Math.hypot(x-0.2,y+0.1)<=0.35},
+    {A:(x,y)=>(x>=-2.4&&x<=-2.0&&y>=-1.4&&y<=1.2)||(x>=-2.4&&x<=-0.6&&y>=-1.4&&y<=-1.0),B:(x,y)=>Math.hypot(x-1.8,y-0.9)<=0.07}
+  ];
+  // distancia aproximada (en celdas) al conjunto S: dos pasadas de chaflán
+  function dist(S){const D=new Float32Array(NX*NY),INF=1e9,s2=Math.SQRT2;
+    for(let k=0;k<NX*NY;k++)D[k]=S[k]?0:INF;
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i;let d=D[k];
+      if(i>0)d=Math.min(d,D[k-1]+1);if(j>0){d=Math.min(d,D[k-NX]+1);if(i>0)d=Math.min(d,D[k-NX-1]+s2);if(i<NX-1)d=Math.min(d,D[k-NX+1]+s2);}D[k]=d;}
+    for(let j=NY-1;j>=0;j--)for(let i=NX-1;i>=0;i--){const k=j*NX+i;let d=D[k];
+      if(i<NX-1)d=Math.min(d,D[k+1]+1);if(j<NY-1){d=Math.min(d,D[k+NX]+1);if(i<NX-1)d=Math.min(d,D[k+NX+1]+s2);if(i>0)d=Math.min(d,D[k+NX-1]+s2);}D[k]=d;}
+    return D;}
+  let A,B,U;
+  function construir(){
+    const p=PRE[+$('#t6a-pre').value];A=new Uint8Array(NX*NY);B=new Uint8Array(NX*NY);
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){A[j*NX+i]=p.A(cx(i),cy(j))?1:0;B[j*NX+i]=p.B(cx(i),cy(j))?1:0;}
+    U=new Array(K+1);const dA=dist(A),dB=dist(B);
+    U[K]=B.map(b=>1-b);
+    U[0]=new Uint8Array(NX*NY);for(let k=0;k<NX*NY;k++)U[0][k]=dA[k]<0.18*dB[k]?1:0;
+    for(let n=1;n<=NMAX;n++){const st=K>>n;for(let k=st;k<K;k+=2*st){
+      const C=U[k-st],Wc=U[k+st].map(v=>1-v),dC=dist(C),dW=dist(Wc),V=new Uint8Array(NX*NY);
+      for(let q=0;q<NX*NY;q++)V[q]=dC[q]<dW[q]?1:0;U[k]=V;}}
+  }
+  function fn(n){const st=K>>n,F=new Float32Array(NX*NY).fill(1);
+    for(let k=K;k>=0;k-=st){const S=U[k];for(let q=0;q<NX*NY;q++)if(S[q])F[q]=k/K;}return F;}
+  const borde=(S,q)=>{if(!S[q])return false;const i=q%NX,j=(q/NX)|0;return (i>0&&!S[q-1])||(i<NX-1&&!S[q+1])||(j>0&&!S[q-NX])||(j<NY-1&&!S[q+NX]);};
+  let off=document.createElement('canvas');off.width=NX;off.height=NY;
+  const dibujar=canvasWidget($('#t6a-cv'),w=>w<520?0.72:NY/NX,(ctx,w,h)=>{
+    if(!U)return;const n=+$('#t6a-n').value,F=fn(n),r=+$('#t6a-r').value*(K>>n);
+    const a=hexRgb(tok('--accent')),g=hexRgb(tok('--good')),ink=hexRgb(tok('--ink')),wa=hexRgb(tok('--warm'));
+    const oc=off.getContext('2d'),img=oc.createImageData(NX,NY);
+    for(let q=0;q<NX*NY;q++){let c=Lab.lerp(a,g,F[q]);
+      if(borde(A,q)||borde(B,q))c=ink;else if(borde(U[r],q)&&!B[q])c=wa;
+      img.data[4*q]=c[0];img.data[4*q+1]=c[1];img.data[4*q+2]=c[2];img.data[4*q+3]=255;}
+    oc.putImageData(img,0,0);
+    ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
+    const s=Math.min(w/NX,h/NY),ox=(w-NX*s)/2,oy=(h-NY*s)/2;ctx.drawImage(off,ox,oy,NX*s,NY*s);
+    const p=PRE[+$('#t6a-pre').value];ctx.font='600 14px '+tok('--f-body');ctx.fillStyle=tok('--card');ctx.textAlign='center';ctx.textBaseline='middle';
+    const ETQ=[[[-1.5,0,'A'],[1.6,0.3,'B']],[[0,1.6,'A'],[0.2,-0.1,'B']],[[-2.2,1.45,'A'],[1.8,0.55,'B']]][+$('#t6a-pre').value];
+    ETQ.forEach(([x,y,t])=>{ctx.fillStyle=tok('--ink');ctx.fillText(t,ox+(x-X0)/(X1-X0)*NX*s,oy+(Y1-y)/(Y1-Y0)*NY*s);});
+  });
+  function leer(){
+    const n=+$('#t6a-n').value,m=1<<n,rs=$('#t6a-r');rs.max=m;if(+rs.value>m)rs.value=m;
+    const r=+rs.value*(K>>n),F=fn(n);
+    $('#t6a-n-o').textContent=n;$('#t6a-r-o').textContent=(+rs.value===0?'0':+rs.value===m?'1':rs.value+'/'+m);
+    let salto=0;for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const q=j*NX+i;if(i<NX-1)salto=Math.max(salto,Math.abs(F[q]-F[q+1]));if(j<NY-1)salto=Math.max(salto,Math.abs(F[q]-F[q+NX]));}
+    let enA=true,enB=true;for(let q=0;q<NX*NY;q++){if(A[q]&&F[q]!==0)enA=false;if(B[q]&&F[q]!==1)enB=false;}
+    let celdas=0;for(let q=0;q<NX*NY;q++)celdas+=U[r][q];
+    let s='<span class="big">Nivel '+n+': '+(m+1)+' abiertos U₀ ⊂ … ⊂ U₁, salto máximo de fₙ entre vecinos = '+coma(salto,4)+'</span>';
+    s+='<span>Valores de fₙ: 0, 1/'+m+', 2/'+m+', …, 1. El salto entre escalones vecinos es a lo sumo 1/2ⁿ = '+coma(1/m,4)+'; al pasar al nivel siguiente se parte por la mitad.</span>';
+    s+='<span class="'+(enA&&enB?'ok':'warn')+'">fₙ = 0 en A: '+(enA?'sí':'no')+' · fₙ = 1 en B: '+(enB?'sí':'no')+'</span>';
+    s+='<span>U<sub>'+(+rs.value===0?'0':+rs.value===m?'1':rs.value+'/'+m)+'</sub> (borde naranja) tiene '+celdas+' celdas'+(r===K?': es el complemento de B.':r===0?': contiene a A.':'; se metió entre sus dos vecinos con el lema de la clausura en medio: d(x, U<sub>p</sub>) < d(x, complemento de U<sub>q</sub>).')+'</span>';
+    if(salto>1/m+1e-9)s+='<span>En la cuadrícula ya no siempre cabe un abierto nuevo entre dos vecinos (las celdas tienen tamaño fijo); en el plano de verdad siempre cabe, y f = lím fₙ es continua.</span>';
+    else s+='<span>En el límite, f(x) = inf { r : x ∈ U<sub>r</sub> } toma todos los valores de [0, 1] y no tiene saltos: es continua.</span>';
+    $('#t6a-out').innerHTML=s;dibujar();
+  }
+  $('#t6a-pre').addEventListener('change',()=>{construir();leer();});
+  ['#t6a-n','#t6a-r'].forEach(id=>$(id).addEventListener('input',leer));
+  construir();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=(n,d)=>(Object.is(+n.toFixed(d),-0)?0:n).toFixed(d).replace('.',',').replace('-','−');
+  const NX=96,NY=64,X0=-3,X1=3,Y0=-2,Y1=2,NS=90;
+  const PTS=[[-2.1,1.1],[-1.7,-1.2],[0.1,1.45]],S0=[0.5,-1.3],S1=[2.4,0.7];
+  // muestras del cerrado A: los tres puntos y el segmento
+  function muestras(){const v=[+$('#t6d-v1').value,+$('#t6d-v2').value,+$('#t6d-v3').value],k=+$('#t6d-k').value,M=[];
+    PTS.forEach((p,i)=>M.push({x:p[0],y:p[1],f:v[i]}));
+    for(let i=0;i<=NS;i++){const t=i/NS;M.push({x:S0[0]+t*(S1[0]-S0[0]),y:S0[1]+t*(S1[1]-S0[1]),f:0.95*Math.sin(2*Math.PI*k*t+0.6)});}
+    return M;}
+  function distA(x,y,lista){let d=Infinity;for(const m of lista){const e=Math.hypot(x-m.x,y-m.y);if(e<d)d=e;}return d;}
+  // Urysohn métrica entre A- y A+, reescalada a [-r/3, r/3]
+  function paso(r,Am,Ap){return (x,y)=>{if(!Am.length&&!Ap.length)return 0;if(!Am.length)return r/3;if(!Ap.length)return -r/3;
+    const a=distA(x,y,Am),b=distA(x,y,Ap);return r/3*(2*(a/(a+b))-1);};}
+  let cache=null;
+  function calcular(){
+    const n=+$('#t6d-n').value,M=muestras(),h=M.map(m=>m.f),G=new Float32Array(NX*NY),errores=[Math.max(...h.map(Math.abs))];
+    let r=1;
+    for(let k=1;k<=n;k++){const Am=[],Ap=[];M.forEach((m,i)=>{if(h[i]<=-r/3)Am.push(m);else if(h[i]>=r/3)Ap.push(m);});
+      const g=paso(r,Am,Ap);
+      for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const x=X0+(i+0.5)*(X1-X0)/NX,y=Y1-(j+0.5)*(Y1-Y0)/NY;G[j*NX+i]+=g(x,y);}
+      M.forEach((m,i)=>{h[i]-=g(m.x,m.y);});
+      errores.push(Math.max(...h.map(Math.abs)));r*=2/3;}
+    let mx=0;for(const v of G)mx=Math.max(mx,Math.abs(v));
+    cache={n,M,G,errores,mx};
+  }
+  const off=document.createElement('canvas');off.width=NX;off.height=NY;
+  const dibujar=canvasWidget($('#t6d-cv'),w=>w<520?0.72:NY/NX,(ctx,w,h)=>{
+    if(!cache)return;const {G,M}=cache;
+    const a=hexRgb(tok('--accent')),wa=hexRgb(tok('--warm')),pa=hexRgb(tok('--card'));
+    const col=v=>v>=0?Lab.lerp(pa,a,Math.min(1,v)):Lab.lerp(pa,wa,Math.min(1,-v));
+    const oc=off.getContext('2d'),img=oc.createImageData(NX,NY);
+    for(let q=0;q<NX*NY;q++){const c=col(G[q]);img.data[4*q]=c[0];img.data[4*q+1]=c[1];img.data[4*q+2]=c[2];img.data[4*q+3]=255;}
+    oc.putImageData(img,0,0);ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=true;
+    const s=Math.min(w/NX,h/NY),ox=(w-NX*s)/2,oy=(h-NY*s)/2;ctx.drawImage(off,ox,oy,NX*s,NY*s);
+    const P=(x,y)=>[ox+(x-X0)/(X1-X0)*NX*s,oy+(Y1-y)/(Y1-Y0)*NY*s];
+    const rgb=c=>'rgb('+c.join(',')+')';
+    // segmento: trazo negro y encima el color de f
+    for(let i=3;i<M.length-1;i++){const p=P(M[i].x,M[i].y),q=P(M[i+1].x,M[i+1].y);
+      ctx.strokeStyle=tok('--ink');ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}
+    for(let i=3;i<M.length-1;i++){const p=P(M[i].x,M[i].y),q=P(M[i+1].x,M[i+1].y);
+      ctx.strokeStyle=rgb(col(M[i].f));ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}
+    M.slice(0,3).forEach((m,i)=>{const p=P(m.x,m.y);ctx.beginPath();ctx.arc(p[0],p[1],8,0,7);ctx.fillStyle=rgb(col(m.f));ctx.fill();ctx.strokeStyle=tok('--ink');ctx.lineWidth=2.4;ctx.stroke();
+      ctx.font='600 12px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('P'+(i+1),p[0]+11,p[1]);});
+  });
+  function leer(){
+    ['v1','v2','v3'].forEach(k=>$('#t6d-'+k+'-o').textContent=coma(+$('#t6d-'+k).value,2));
+    $('#t6d-k-o').textContent=coma(+$('#t6d-k').value,1);$('#t6d-n-o').textContent=$('#t6d-n').value;
+    calcular();const {n,errores,mx}=cache,cota=Math.pow(2/3,n);
+    let s='<span class="big">'+(n===0?'Antes de empezar: F₀ = 0':'Después de '+n+' paso'+(n>1?'s':'')+': F'+n+' = g₁ + … + g'+n)+'</span>';
+    s+='<span>Error en A: máx |f − F'+n+'| = '+coma(errores[n],4)+' ≤ (2/3)^'+n+' = '+coma(cota,4)+'.</span>';
+    s+='<span>Valor más grande de la extensión en el plano: '+coma(mx,4)+' ≤ 1 − (2/3)^'+n+' = '+coma(1-cota,4)+(n?'':'')+'.</span>';
+    s+='<span class="ok">Sin rebasar la cota: la extensión nunca sale de [−1, 1], como la función original.</span>';
+    if(n>=1){s+='<span>Errores paso a paso: '+errores.slice(0,n+1).map(e=>coma(e,3)).join(' → ')+'.</span>';}
+    s+='<span>'+(n<8?'Sube n: el error se multiplica por 2/3 o menos en cada paso, y la suma converge uniformemente a una extensión continua.':'Con n = '+n+' el error ya es menor que '+coma(cota,4)+': la serie de los gₖ converge uniformemente a la extensión F.')+'</span>';
+    $('#t6d-out').innerHTML=s;dibujar();
+  }
+  ['#t6d-n','#t6d-v1','#t6d-v2','#t6d-v3','#t6d-k'].forEach(id=>$(id).addEventListener('input',leer));
+  leer();
+})();
+</script>
+</body>
+</html>
