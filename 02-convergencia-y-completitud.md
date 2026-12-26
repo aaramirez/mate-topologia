@@ -29,7 +29,7 @@ Como en la recta, el límite es único; en el [cap. 6](https://aaramirez.github.
 
 **Proposición 2.2** (el límite es único). Si $x_n\to x$ y $x_n\to y$, entonces $x=y$.
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unico).** Para cada $n$, $d(x,y)\le d(x,x_n)+d(x_n,y)$, y los dos términos de la derecha tienden a $0$. Un número fijo $d(x,y)\ge0$ que es menor que cualquier número positivo vale $0$, y por (M1) $x=y$. $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unico).** Para cada $n$, $d(x,y)\le d(x,x_n)+d(x_n,y)$, y los dos términos de la derecha tienden a $0$. Un número fijo $d(x,y)\ge0$ que es menor que cualquier número positivo vale $0$, y por (M1) $x=y$.
 
 ∎
 
@@ -43,7 +43,7 @@ Las sucesiones dan una tercera manera de describir la clausura, además de las b
 
 **Proposición 2.4** (clausura y cerrados con sucesiones). Sea $A\subseteq X$. Un punto $x$ está en $\overline A$ si y solo si hay una sucesión de puntos de $A$ que converge a $x$. En consecuencia, $A$ es cerrado si y solo si contiene los límites de todas sus sucesiones convergentes.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc).** Si $x\in\overline A$, cada bola $B(x,1/n)$ corta a $A$; elige $a_n$ en esa intersección. Entonces $d(a_n,x)<1/n$, y $a_n\to x$. Al revés, si $a_n\in A$ y $a_n\to x$, cada bola $B(x,\varepsilon)$ contiene algún $a_n$, así que corta a $A$, y $x\in\overline A$. Para la segunda parte: $A$ es cerrado si y solo si $\overline A=A$, porque la clausura es el menor cerrado que contiene a $A$; y la primera parte dice que $\overline A$ es el conjunto de los límites de sucesiones de $A$. $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc).** Si $x\in\overline A$, cada bola $B(x,1/n)$ corta a $A$; elige $a_n$ en esa intersección. Entonces $d(a_n,x)<1/n$, y $a_n\to x$. Al revés, si $a_n\in A$ y $a_n\to x$, cada bola $B(x,\varepsilon)$ contiene algún $a_n$, así que corta a $A$, y $x\in\overline A$. Para la segunda parte: $A$ es cerrado si y solo si $\overline A=A$, porque la clausura es el menor cerrado que contiene a $A$; y la primera parte dice que $\overline A$ es el conjunto de los límites de sucesiones de $A$.
 
 ∎
 
@@ -73,7 +73,7 @@ Al revés, supón que $f$ no es continua en $x$: hay un $\varepsilon>0$ para el 
 
 Al revés, sea $x\in X$ y $\varepsilon>0$. La bola $B(f(x),\varepsilon)$ es abierta ([cap. 1](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html)), así que $U=f^{-1}\bigl(B(f(x),\varepsilon)\bigr)$ es abierto, y contiene a $x$. Hay entonces $\delta$ con $B(x,\delta)\subseteq U$, es decir, $f(B(x,\delta))\subseteq B(f(x),\varepsilon)$.
 
-(c) Las preimágenes respetan complementos: $f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$. Así, las preimágenes de los cerrados son cerradas si y solo si las de los abiertos son abiertas, y (c) sale de (b). $\blacksquare$
+(c) Las preimágenes respetan complementos: $f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$. Así, las preimágenes de los cerrados son cerradas si y solo si las de los abiertos son abiertas, y (c) sale de (b).
 
 ∎
 
@@ -95,7 +95,7 @@ En la definición de continuidad, el $\delta$ se elige después del punto: puede
 
 **Proposición 2.9** (Lipschitz implica uniformemente continua). Toda función de Lipschitz es uniformemente continua, y toda función uniformemente continua es continua.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-lip-unif).** Si $f$ es de Lipschitz con $L>0$, dado $\varepsilon$ sirve $\delta=\varepsilon/L$ en todas partes: $d(x,y)<\varepsilon/L$ implica $\rho(f(x),f(y))\le L\,d(x,y)<\varepsilon$ (si $L=0$, $f$ es constante y cualquier $\delta$ sirve). La segunda afirmación es inmediata. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-lip-unif).** Si $f$ es de Lipschitz con $L>0$, dado $\varepsilon$ sirve $\delta=\varepsilon/L$ en todas partes: $d(x,y)<\varepsilon/L$ implica $\rho(f(x),f(y))\le L\,d(x,y)<\varepsilon$ (si $L=0$, $f$ es constante y cualquier $\delta$ sirve). La segunda afirmación es inmediata.
 
 ∎
 
@@ -131,13 +131,13 @@ La definición de Cauchy no menciona ningún límite: solo compara los términos
 
 **Proposición 2.13** (toda convergente es de Cauchy). Si $x_n\to x$, la sucesión $(x_n)$ es de Cauchy. Toda sucesión de Cauchy es acotada.
 
-**Demostración · [Proposición 2.13](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-conv-cauchy).** Dado $\varepsilon$, sea $N$ con $d(x_n,x)<\varepsilon/2$ para $n\ge N$. Para $n,m\ge N$, $d(x_n,x_m)\le d(x_n,x)+d(x,x_m)<\varepsilon$. Si $(x_n)$ es de Cauchy, con $\varepsilon=1$ hay $N$ tal que todos los $x_n$ con $n\ge N$ están en $B(x_N,1)$; los finitos términos anteriores están a distancia finita de $x_N$, y todos caben en una bola de radio $1+\max_{n<N}d(x_n,x_N)$. $\blacksquare$
+**Demostración · [Proposición 2.13](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-conv-cauchy).** Dado $\varepsilon$, sea $N$ con $d(x_n,x)<\varepsilon/2$ para $n\ge N$. Para $n,m\ge N$, $d(x_n,x_m)\le d(x_n,x)+d(x,x_m)<\varepsilon$. Si $(x_n)$ es de Cauchy, con $\varepsilon=1$ hay $N$ tal que todos los $x_n$ con $n\ge N$ están en $B(x_N,1)$; los finitos términos anteriores están a distancia finita de $x_N$, y todos caben en una bola de radio $1+\max_{n<N}d(x_n,x_N)$.
 
 ∎
 
 **Teorema 2.14** (ℝⁿ es completo). $\mathbb R^n$, con cualquiera de las métricas $d_1$, $d_2$ o $d_\infty$, es completo.
 
-**Demostración · [Teorema 2.14](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-rn-completo).** Sea $(x_k)$ de Cauchy en $\mathbb R^n$. Como $|x_{k,i}-x_{m,i}|\le d_\infty(x_k,x_m)\le d_2(x_k,x_m)\le d_1(x_k,x_m)$, cada coordenada $(x_{k,i})_k$ es de Cauchy en $\mathbb R$, y converge a un $x_i$ por la completitud de la recta ([Sucesiones y series, cap. 3](https://aaramirez.github.io/mate-sucesiones-y-series/03-cauchy-y-limites-superiores.html)). Por el ejemplo de la primera sección, convergencia en cada coordenada es convergencia en $\mathbb R^n$: $x_k\to(x_1,\dots,x_n)$. $\blacksquare$
+**Demostración · [Teorema 2.14](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-rn-completo).** Sea $(x_k)$ de Cauchy en $\mathbb R^n$. Como $|x_{k,i}-x_{m,i}|\le d_\infty(x_k,x_m)\le d_2(x_k,x_m)\le d_1(x_k,x_m)$, cada coordenada $(x_{k,i})_k$ es de Cauchy en $\mathbb R$, y converge a un $x_i$ por la completitud de la recta ([Sucesiones y series, cap. 3](https://aaramirez.github.io/mate-sucesiones-y-series/03-cauchy-y-limites-superiores.html)). Por el ejemplo de la primera sección, convergencia en cada coordenada es convergencia en $\mathbb R^n$: $x_k\to(x_1,\dots,x_n)$.
 
 ∎
 
@@ -171,7 +171,7 @@ Que la imagen de una sucesión de Cauchy sea de Cauchy no lo garantiza la contin
 
 **Proposición 2.17** (las uniformemente continuas respetan Cauchy). Si $f$ es uniformemente continua y $(x_n)$ es de Cauchy, entonces $(f(x_n))$ es de Cauchy.
 
-**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unif-cauchy).** Dado $\varepsilon$, sea $\delta$ el de la continuidad uniforme y $N$ con $d(x_n,x_m)<\delta$ para $n,m\ge N$. Entonces $\rho(f(x_n),f(x_m))<\varepsilon$ para $n,m\ge N$. $\blacksquare$
+**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unif-cauchy).** Dado $\varepsilon$, sea $\delta$ el de la continuidad uniforme y $N$ con $d(x_n,x_m)<\delta$ para $n,m\ge N$. Entonces $\rho(f(x_n),f(x_m))<\varepsilon$ para $n,m\ge N$.
 
 ∎
 
@@ -191,7 +191,7 @@ La idea: una sucesión de $A$ que converge en $X$ es de Cauchy en $A$; si $A$ es
 
 **Demostración · [Teorema 2.18](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-cerrado-completo).** (a) Sea $x\in\overline A$. Por la [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc), hay $a_n\in A$ con $a_n\to x$. La sucesión es de Cauchy ([Proposición 2.13](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-conv-cauchy)), y como las distancias en $A$ son las de $X$, también lo es en $A$. Por ser $A$ completo, converge a un $a\in A$. Por la unicidad del límite en $X$, $x=a\in A$. Luego $\overline A=A$.
 
-(b) Sea $(a_n)$ de Cauchy en $A$. Es de Cauchy en $X$, que es completo, así que $a_n\to x$ para algún $x\in X$. Como $A$ es cerrado, la [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc) da $x\in A$, y la sucesión converge en $A$. $\blacksquare$
+(b) Sea $(a_n)$ de Cauchy en $A$. Es de Cauchy en $X$, que es completo, así que $a_n\to x$ para algún $x\in X$. Como $A$ es cerrado, la [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc) da $x\in A$, y la sucesión converge en $A$.
 
 ∎
 
@@ -237,7 +237,7 @@ $$
 
 así que $(z_k)$ es de Cauchy en $X$. Sea $\xi=[z_k]\in\widehat X$. Por el paso 4, $\iota(z_k)\to\xi$, y entonces $\hat d(\xi_k,\xi)\le\hat d(\xi_k,\iota(z_k))+\hat d(\iota(z_k),\xi)<\tfrac1k+\hat d(\iota(z_k),\xi)\to0$.
 
-**Paso 6: unicidad.** Sea $(Y,j)$ otra completación y $\xi\in\widehat X$. Elige $x_n\in X$ con $\iota(x_n)\to\xi$. Las $j(x_n)$ forman una sucesión de Cauchy en $Y$, porque $\rho(j(x_n),j(x_m))=d(x_n,x_m)=\hat d(\iota(x_n),\iota(x_m))$, y convergen, porque $Y$ es completo; sea $\varphi(\xi)$ su límite. No depende de la sucesión elegida: si también $\iota(x_n')\to\xi$, entonces $\rho(j(x_n),j(x_n'))=\hat d(\iota(x_n),\iota(x_n'))\to0$. Pasando al límite en $\rho(j(x_n),j(y_n))=\hat d(\iota(x_n),\iota(y_n))$ sale que $\varphi$ es una isometría, y con sucesiones constantes, que $\varphi\circ\iota=j$. Su imagen es completa (una isometría lleva sucesiones de Cauchy en sucesiones de Cauchy y límites en límites), luego cerrada en $Y$ por el [Teorema 2.18](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-cerrado-completo), y contiene al denso $j(X)$: es todo $Y$. $\blacksquare$
+**Paso 6: unicidad.** Sea $(Y,j)$ otra completación y $\xi\in\widehat X$. Elige $x_n\in X$ con $\iota(x_n)\to\xi$. Las $j(x_n)$ forman una sucesión de Cauchy en $Y$, porque $\rho(j(x_n),j(x_m))=d(x_n,x_m)=\hat d(\iota(x_n),\iota(x_m))$, y convergen, porque $Y$ es completo; sea $\varphi(\xi)$ su límite. No depende de la sucesión elegida: si también $\iota(x_n')\to\xi$, entonces $\rho(j(x_n),j(x_n'))=\hat d(\iota(x_n),\iota(x_n'))\to0$. Pasando al límite en $\rho(j(x_n),j(y_n))=\hat d(\iota(x_n),\iota(y_n))$ sale que $\varphi$ es una isometría, y con sucesiones constantes, que $\varphi\circ\iota=j$. Su imagen es completa (una isometría lleva sucesiones de Cauchy en sucesiones de Cauchy y límites en límites), luego cerrada en $Y$ por el [Teorema 2.18](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-cerrado-completo), y contiene al denso $j(X)$: es todo $Y$.
 
 ∎
 
@@ -277,7 +277,7 @@ que tiende a $0$ cuando $n\to\infty$. Así $(x_n)$ es de Cauchy.
 
 **El límite es fijo.** Como $X$ es completo, $x_n\to x^*$ para algún $x^*$. Una contracción es continua ([Proposición 2.9](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-lip-unif)), así que $f(x_n)\to f(x^*)$ por el [Teorema 2.6](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-continuidad). Pero $f(x_n)=x_{n+1}\to x^*$, y por la unicidad del límite, $f(x^*)=x^*$.
 
-**Las cotas.** En $d(x_n,x_m)\le\frac{k^n}{1-k}d(x_0,x_1)$, haz $m\to\infty$: como $d(x_n,\cdot)$ es continua, sale la primera cota de [(2.2)](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#eq:top02-cotas). La segunda es la primera aplicada a la órbita que empieza en $x_{n-1}$, con un paso: $d(x_n,x^*)\le\frac{k}{1-k}d(x_{n-1},x_n)$. $\blacksquare$
+**Las cotas.** En $d(x_n,x_m)\le\frac{k^n}{1-k}d(x_0,x_1)$, haz $m\to\infty$: como $d(x_n,\cdot)$ es continua, sale la primera cota de [(2.2)](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#eq:top02-cotas). La segunda es la primera aplicada a la órbita que empieza en $x_{n-1}$, con un paso: $d(x_n,x^*)\le\frac{k}{1-k}d(x_{n-1},x_n)$.
 
 ∎
 

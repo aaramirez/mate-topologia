@@ -33,13 +33,13 @@ Cada propiedad implica la anterior. Felix Hausdorff puso la tercera entre los ax
 
 **Proposición 6.2** (T₁ es tener los puntos cerrados). $X$ es T₁ si y solo si cada conjunto $\{x\}$ es cerrado.
 
-**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-t1-cerrados).** (⇒) Si $y\neq x$, hay un abierto $U_y$ con $y\in U_y$ y $x\notin U_y$. Entonces $X\setminus\{x\}=\bigcup_{y\neq x}U_y$ es abierto. (⇐) Si $\{y\}$ es cerrado, $X\setminus\{y\}$ es un abierto que contiene a $x$ y no a $y$. $\blacksquare$
+**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-t1-cerrados).** (⇒) Si $y\neq x$, hay un abierto $U_y$ con $y\in U_y$ y $x\notin U_y$. Entonces $X\setminus\{x\}=\bigcup_{y\neq x}U_y$ es abierto. (⇐) Si $\{y\}$ es cerrado, $X\setminus\{y\}$ es un abierto que contiene a $x$ y no a $y$.
 
 ∎
 
 **Proposición 6.3** (subespacios y productos de Hausdorff). Todo subespacio de un Hausdorff es Hausdorff, y un producto de espacios de Hausdorff, con la topología producto, es Hausdorff.
 
-**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-hausdorff-hereda).** Si $A\subseteq X$ y $x\neq y$ están en $A$, los abiertos disjuntos $U$, $V$ de $X$ dan los abiertos relativos disjuntos $U\cap A$, $V\cap A$. En un producto, si $x\neq y$, difieren en alguna coordenada $\beta$: $x_\beta\neq y_\beta$. Si $U$, $V$ son abiertos disjuntos de $X_\beta$ con $x_\beta\in U$ e $y_\beta\in V$, entonces $\pi_\beta^{-1}(U)$ y $\pi_\beta^{-1}(V)$ son abiertos disjuntos del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) que separan a $x$ y a $y$. $\blacksquare$
+**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-hausdorff-hereda).** Si $A\subseteq X$ y $x\neq y$ están en $A$, los abiertos disjuntos $U$, $V$ de $X$ dan los abiertos relativos disjuntos $U\cap A$, $V\cap A$. En un producto, si $x\neq y$, difieren en alguna coordenada $\beta$: $x_\beta\neq y_\beta$. Si $U$, $V$ son abiertos disjuntos de $X_\beta$ con $x_\beta\in U$ e $y_\beta\in V$, entonces $\pi_\beta^{-1}(U)$ y $\pi_\beta^{-1}(V)$ son abiertos disjuntos del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) que separan a $x$ y a $y$.
 
 ∎
 
@@ -58,7 +58,7 @@ En la recta, una sucesión no puede acercarse a dos números a la vez, porque a 
 
 **Teorema 6.5** (unicidad de los límites). En un espacio de Hausdorff, una sucesión converge a lo sumo a un punto.
 
-**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limites-unicos).** Supón $x_n\to x$ y $x_n\to y$ con $x\neq y$. Sean $U\ni x$ y $V\ni y$ abiertos disjuntos. Hay un $N_1$ con $x_n\in U$ para $n\ge N_1$ y un $N_2$ con $x_n\in V$ para $n\ge N_2$. Para $n\ge\max(N_1,N_2)$, $x_n\in U\cap V=\varnothing$: imposible. $\blacksquare$
+**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limites-unicos).** Supón $x_n\to x$ y $x_n\to y$ con $x\neq y$. Sean $U\ni x$ y $V\ni y$ abiertos disjuntos. Hay un $N_1$ con $x_n\in U$ para $n\ge N_1$ y un $N_2$ con $x_n\in V$ para $n\ge N_2$. Para $n\ge\max(N_1,N_2)$, $x_n\in U\cap V=\varnothing$: imposible.
 
 ∎
 
@@ -103,7 +103,7 @@ Lo mismo con «regular», cambiando $A$ por un punto.
 
 **Demostración · [Lema 6.9](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-reformulacion).** (⇒) $A$ y $B=X\setminus U$ son cerrados disjuntos. Sean $V\supseteq A$ y $W\supseteq B$ abiertos disjuntos. Como $V\subseteq X\setminus W$, que es cerrado, $\overline V\subseteq X\setminus W\subseteq X\setminus B=U$.
 
-(⇐) Si $A$, $B$ son cerrados disjuntos, $U=X\setminus B$ es un abierto que contiene a $A$. Con $V$ como en [(6.1)](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#eq:top06-encaje), $V$ y $X\setminus\overline V$ son abiertos disjuntos, $A\subseteq V$ y $B=X\setminus U\subseteq X\setminus\overline V$. Para «regular» la prueba es la misma con $A=\{x\}$. $\blacksquare$
+(⇐) Si $A$, $B$ son cerrados disjuntos, $U=X\setminus B$ es un abierto que contiene a $A$. Con $V$ como en [(6.1)](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#eq:top06-encaje), $V$ y $X\setminus\overline V$ son abiertos disjuntos, $A\subseteq V$ y $B=X\setminus U\subseteq X\setminus\overline V$. Para «regular» la prueba es la misma con $A=\{x\}$.
 
 ∎
 
@@ -133,7 +133,7 @@ $$
 U=\{x:\ d(x,A)<d(x,B)\},\qquad V=\{x:\ d(x,B)<d(x,A)\}.\tag{6.2}
 $$
 
-Son abiertos, porque $x\mapsto d(x,A)-d(x,B)$ es continua y $U$, $V$ son las preimágenes de $(-\infty,0)$ y $(0,\infty)$. Son disjuntos por definición. Si $a\in A$, entonces $d(a,A)=0$, y $d(a,B)>0$ porque $a\notin B=\overline B$: así $a\in U$. Del mismo modo $B\subseteq V$. $\blacksquare$
+Son abiertos, porque $x\mapsto d(x,A)-d(x,B)$ es continua y $U$, $V$ son las preimágenes de $(-\infty,0)$ y $(0,\infty)$. Son disjuntos por definición. Si $a\in A$, entonces $d(a,A)=0$, y $d(a,B)>0$ porque $a\notin B=\overline B$: así $a\in U$. Del mismo modo $B\subseteq V$.
 
 ∎
 
@@ -141,7 +141,7 @@ Son abiertos, porque $x\mapsto d(x,A)-d(x,B)$ es continua y $U$, $V$ son las pre
 
 **Corolario 6.12** (tres espacios que no vienen de ninguna métrica). La topología cofinita de $\mathbb R$, la recta con dos orígenes y el espacio de Sierpinski no son metrizables.
 
-**Demostración · [Corolario 6.12](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-no-metrizables).** Todo métrico es normal y por lo tanto Hausdorff, y ninguno de los tres lo es. $\blacksquare$
+**Demostración · [Corolario 6.12](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-no-metrizables).** Todo métrico es normal y por lo tanto Hausdorff, y ninguno de los tres lo es.
 
 ∎
 
@@ -179,7 +179,7 @@ $$
 
 **Dos observaciones.** (i) Si $x\in\overline{U_r}$, entonces $f(x)\le r$: para todo diádico $s>r$, $x\in\overline{U_r}\subseteq U_s$, y los diádicos mayores que $r$ se acercan a $r$ tanto como se quiera. (ii) Si $x\notin U_r$, entonces $f(x)\ge r$: para $s<r$, $U_s\subseteq U_r$, así que $x\notin U_s$, y los niveles en que $x$ está son todos $\ge r$.
 
-**Continuidad.** Sea $x_0\in X$ y $(c,d)$ un intervalo que contiene a $f(x_0)$. Elige diádicos $p$, $q$ con $c<p<f(x_0)<q<d$ y sea $W=U_q\setminus\overline{U_p}$, abierto. Por (ii), $f(x_0)<q$ da $x_0\in U_q$; por (i), $f(x_0)>p$ da $x_0\notin\overline{U_p}$: así $x_0\in W$. Si $x\in W$, entonces $x\in U_q\subseteq\overline{U_q}$ y por (i) $f(x)\le q$; y $x\notin\overline{U_p}\supseteq U_p$, así que por (ii) $f(x)\ge p$. Luego $f(W)\subseteq[p,q]\subseteq(c,d)$, y $f$ es continua en $x_0$. $\blacksquare$
+**Continuidad.** Sea $x_0\in X$ y $(c,d)$ un intervalo que contiene a $f(x_0)$. Elige diádicos $p$, $q$ con $c<p<f(x_0)<q<d$ y sea $W=U_q\setminus\overline{U_p}$, abierto. Por (ii), $f(x_0)<q$ da $x_0\in U_q$; por (i), $f(x_0)>p$ da $x_0\notin\overline{U_p}$: así $x_0\in W$. Si $x\in W$, entonces $x\in U_q\subseteq\overline{U_q}$ y por (i) $f(x)\le q$; y $x\notin\overline{U_p}\supseteq U_p$, así que por (ii) $f(x)\ge p$. Luego $f(W)\subseteq[p,q]\subseteq(c,d)$, y $f$ es continua en $x_0$.
 
 ∎
 
@@ -272,13 +272,13 @@ Heinrich Tietze lo demostró en 1915 para espacios métricos, y la versión para
 
 **Lema 6.16** (un paso de Tietze). Si $X$ es normal, $A$ es cerrado y $h:A\to[-r,r]$ es continua, hay $g:X\to[-\tfrac r3,\tfrac r3]$ continua con $|h-g|\le\tfrac{2r}3$ en $A$.
 
-**Demostración · [Lema 6.16](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-tietze-paso).** Los conjuntos $A_-=h^{-1}([-r,-\tfrac r3])$ y $A_+=h^{-1}([\tfrac r3,r])$ son cerrados en $A$, luego en $X$ (porque $A$ es cerrado), y disjuntos. Por el lema de Urysohn hay $\varphi:X\to[0,1]$ continua con $\varphi=0$ en $A_-$ y $\varphi=1$ en $A_+$ (si uno es vacío, sirve una constante). Sea $g=\tfrac r3(2\varphi-1)$, con valores en $[-\tfrac r3,\tfrac r3]$. En $A_-$, $g=-\tfrac r3$ y $h\in[-r,-\tfrac r3]$; en $A_+$, $g=\tfrac r3$ y $h\in[\tfrac r3,r]$; en el resto de $A$, $h$ y $g$ están en $[-\tfrac r3,\tfrac r3]$. En los tres casos $|h-g|\le\tfrac{2r}3$. $\blacksquare$
+**Demostración · [Lema 6.16](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-tietze-paso).** Los conjuntos $A_-=h^{-1}([-r,-\tfrac r3])$ y $A_+=h^{-1}([\tfrac r3,r])$ son cerrados en $A$, luego en $X$ (porque $A$ es cerrado), y disjuntos. Por el lema de Urysohn hay $\varphi:X\to[0,1]$ continua con $\varphi=0$ en $A_-$ y $\varphi=1$ en $A_+$ (si uno es vacío, sirve una constante). Sea $g=\tfrac r3(2\varphi-1)$, con valores en $[-\tfrac r3,\tfrac r3]$. En $A_-$, $g=-\tfrac r3$ y $h\in[-r,-\tfrac r3]$; en $A_+$, $g=\tfrac r3$ y $h\in[\tfrac r3,r]$; en el resto de $A$, $h$ y $g$ están en $[-\tfrac r3,\tfrac r3]$. En los tres casos $|h-g|\le\tfrac{2r}3$.
 
 ∎
 
 **Lema 6.17** (el límite uniforme de continuas es continuo). Si $F_n:X\to\mathbb R$ son continuas y $\sup_X|F_n-F|\to0$, entonces $F$ es continua.
 
-**Demostración · [Lema 6.17](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limite-uniforme).** Sea $x_0\in X$ y $\varepsilon>0$. Elige $n$ con $|F_n-F|<\varepsilon/3$ en todo $X$, y un abierto $W\ni x_0$ con $|F_n(x)-F_n(x_0)|<\varepsilon/3$ para $x\in W$. Para $x\in W$, $|F(x)-F(x_0)|\le|F(x)-F_n(x)|+|F_n(x)-F_n(x_0)|+|F_n(x_0)-F(x_0)|<\varepsilon$. $\blacksquare$
+**Demostración · [Lema 6.17](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limite-uniforme).** Sea $x_0\in X$ y $\varepsilon>0$. Elige $n$ con $|F_n-F|<\varepsilon/3$ en todo $X$, y un abierto $W\ni x_0$ con $|F_n(x)-F_n(x_0)|<\varepsilon/3$ para $x\in W$. Para $x\in W$, $|F(x)-F(x_0)|\le|F(x)-F_n(x)|+|F_n(x)-F_n(x_0)|+|F_n(x_0)-F(x_0)|<\varepsilon$.
 
 ∎
 
@@ -292,7 +292,7 @@ $$
 
 La serie $F=\sum_kg_k$ converge en cada punto, y uniformemente: la cola desde $n+1$ está acotada por $\sum_{k>n}\tfrac13(\tfrac23)^{k-1}=(\tfrac23)^n$. Por el [Lema 6.17](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limite-uniforme), $F$ es continua. Además $|F|\le\sum_k\tfrac13(\tfrac23)^{k-1}=1$, y en $A$, haciendo $n\to\infty$ en [(6.5)](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#eq:top06-tietze), $F=f$.
 
-**El caso $\mathbb R$.** Sea $\eta(t)=t/(1+|t|)$, un homeomorfismo de $\mathbb R$ en $(-1,1)$. Por el caso anterior, $\eta\circ f$ tiene una extensión continua $G:X\to[-1,1]$. El conjunto $C=G^{-1}(\{-1,1\})$ es cerrado y no corta a $A$, donde $G=\eta\circ f$ toma valores en $(-1,1)$. Por Urysohn hay $\varphi:X\to[0,1]$ con $\varphi=1$ en $A$ y $\varphi=0$ en $C$. La función $\varphi G$ es continua, vale $\eta\circ f$ en $A$ y toma valores en $(-1,1)$: en $C$ vale $0$, y fuera de $C$ es $|\varphi G|\le|G|<1$. Entonces $F=\eta^{-1}\circ(\varphi G)$ es la extensión buscada. $\blacksquare$
+**El caso $\mathbb R$.** Sea $\eta(t)=t/(1+|t|)$, un homeomorfismo de $\mathbb R$ en $(-1,1)$. Por el caso anterior, $\eta\circ f$ tiene una extensión continua $G:X\to[-1,1]$. El conjunto $C=G^{-1}(\{-1,1\})$ es cerrado y no corta a $A$, donde $G=\eta\circ f$ toma valores en $(-1,1)$. Por Urysohn hay $\varphi:X\to[0,1]$ con $\varphi=1$ en $A$ y $\varphi=0$ en $C$. La función $\varphi G$ es continua, vale $\eta\circ f$ en $A$ y toma valores en $(-1,1)$: en $C$ vale $0$, y fuera de $C$ es $|\varphi G|\le|G|<1$. Entonces $F=\eta^{-1}\circ(\varphi G)$ es la extensión buscada.
 
 ∎
 

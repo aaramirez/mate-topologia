@@ -69,7 +69,7 @@ $$
 |f(y)-f(x)|\le|f(y)-f_N(y)|+|f_N(y)-f_N(x)|+|f_N(x)-f(x)|<\tfrac\varepsilon3+\tfrac\varepsilon3+\tfrac\varepsilon3=\varepsilon .\tag{10.3}
 $$
 
-Así $f$ es continua en $x$, y $x$ es cualquiera. $\blacksquare$
+Así $f$ es continua en $x$, y $x$ es cualquiera.
 
 ∎
 
@@ -97,7 +97,7 @@ La idea: una sucesión de Cauchy en $d_\infty$ es de Cauchy en cada punto, y la 
 
 (b) Si $f_n\in C_b(X)$ y $f_n\to f$ en $B(X)$, la convergencia es uniforme y $f$ es continua por el [Teorema 10.3](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-limite-uniforme). Así $C_b(X)$ contiene los límites de sus sucesiones: es cerrado. Un subespacio cerrado de un completo es completo, porque una sucesión de Cauchy en él converge en el espacio grande y el límite se queda adentro ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)).
 
-(c) Es (b) con $X=[a,b]$. $\blacksquare$
+(c) Es (b) con $X=[a,b]$.
 
 ∎
 
@@ -131,7 +131,7 @@ Un abierto básico solo pone condiciones en finitos puntos: es una franja de anc
 
 **Demostración · [Teorema 10.9](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-puntual-es-producto).** (⇒) Cada $\pi_x$ es continua, y una función continua lleva sucesiones convergentes en convergentes: $f_n(x)=\pi_x(f_n)\to\pi_x(f)=f(x)$.
 
-(⇐) Sea $W$ un abierto que contiene a $f$; contiene un básico $W(f;x_1,\dots,x_k;\varepsilon)$. Para cada $i$ hay $N_i$ con $|f_n(x_i)-f(x_i)|<\varepsilon$ si $n\ge N_i$. Con $N=\max_iN_i$, que existe porque los puntos son finitos, $f_n\in W$ para todo $n\ge N$. $\blacksquare$
+(⇐) Sea $W$ un abierto que contiene a $f$; contiene un básico $W(f;x_1,\dots,x_k;\varepsilon)$. Para cada $i$ hay $N_i$ con $|f_n(x_i)-f(x_i)|<\varepsilon$ si $n\ge N_i$. Con $N=\max_iN_i$, que existe porque los puntos son finitos, $f_n\in W$ para todo $n\ge N$.
 
 ∎
 
@@ -151,7 +151,7 @@ En particular, la topología producto no viene de la métrica del supremo. Si $X
 
 **Proposición 10.10** (ℝ^[0,1] no es metrizable). Si $X$ es no numerable, $\mathbb R^X$ con la topología producto no es primer numerable en ningún punto, y por lo tanto no es metrizable.
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-no-metrizable).** Basta verlo en la función $0$, porque las traslaciones $g\mapsto g+f$ son homeomorfismos. Sea $\{U_n\}$ una familia numerable de vecindades de $0$; cada $U_n$ contiene un básico $W(0;F_n;\varepsilon_n)$ con $F_n$ finito. La unión $F=\bigcup_nF_n$ es numerable, así que hay $x\in X\setminus F$. La vecindad $V=\{g:\ |g(x)|<1\}$ de $0$ no contiene a ningún $U_n$: la función que vale $2$ en $x$ y $0$ en el resto está en $W(0;F_n;\varepsilon_n)\subseteq U_n$ y no en $V$. Así ninguna familia numerable es una base de vecindades de $0$. Como todo espacio métrico es primer numerable, con las bolas $B(0,1/n)$ ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), $\mathbb R^X$ no es metrizable. $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-no-metrizable).** Basta verlo en la función $0$, porque las traslaciones $g\mapsto g+f$ son homeomorfismos. Sea $\{U_n\}$ una familia numerable de vecindades de $0$; cada $U_n$ contiene un básico $W(0;F_n;\varepsilon_n)$ con $F_n$ finito. La unión $F=\bigcup_nF_n$ es numerable, así que hay $x\in X\setminus F$. La vecindad $V=\{g:\ |g(x)|<1\}$ de $0$ no contiene a ningún $U_n$: la función que vale $2$ en $x$ y $0$ en el resto está en $W(0;F_n;\varepsilon_n)\subseteq U_n$ y no en $V$. Así ninguna familia numerable es una base de vecindades de $0$. Como todo espacio métrico es primer numerable, con las bolas $B(0,1/n)$ ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), $\mathbb R^X$ no es metrizable.
 
 ∎
 
@@ -179,7 +179,7 @@ un promedio de los valores $f(k/n)$ con los pesos de una binomial de parámetro 
 
 **Corolario 10.12** (C[a, b] es separable). Los polinomios con coeficientes racionales forman un subconjunto numerable y denso de $C[a,b]$.
 
-**Demostración · [Corolario 10.12](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-separable).** Son numerables: los de grado $\le n$ se identifican con $\mathbb Q^{n+1}$, numerable, y la unión numerable de numerables es numerable ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)). Densos: dados $f$ y $\varepsilon$, Weierstrass da $p=\sum_{k=0}^nc_kx^k$ con $\|f-p\|_\infty<\varepsilon/2$. Sea $M=\max(|a|,|b|,1)$; elige racionales $r_k$ con $|c_k-r_k|<\varepsilon/(2(n+1)M^n)$. Para $q=\sum r_kx^k$ y $x\in[a,b]$, $|p(x)-q(x)|\le\sum_k|c_k-r_k|M^k<\varepsilon/2$. Así $\|f-q\|_\infty<\varepsilon$. $\blacksquare$
+**Demostración · [Corolario 10.12](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-separable).** Son numerables: los de grado $\le n$ se identifican con $\mathbb Q^{n+1}$, numerable, y la unión numerable de numerables es numerable ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)). Densos: dados $f$ y $\varepsilon$, Weierstrass da $p=\sum_{k=0}^nc_kx^k$ con $\|f-p\|_\infty<\varepsilon/2$. Sea $M=\max(|a|,|b|,1)$; elige racionales $r_k$ con $|c_k-r_k|<\varepsilon/(2(n+1)M^n)$. Para $q=\sum r_kx^k$ y $x\in[a,b]$, $|p(x)-q(x)|\le\sum_k|c_k-r_k|M^k<\varepsilon/2$. Así $\|f-q\|_\infty<\varepsilon$.
 
 ∎
 

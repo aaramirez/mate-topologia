@@ -51,7 +51,7 @@ La idea: bolas que crecen obligan a $K$ a caber en una sola, y abiertos que se a
 
 **Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado).** **Acotado.** Si $K=\varnothing$ no hay nada que probar. Si no, fija $x_0\in X$. Las bolas $B(x_0,n)$, $n\in\mathbb N$, cubren $X$ y por tanto a $K$. Un subcubrimiento finito tiene un índice mayor $N$, y como las bolas crecen, $K\subseteq B(x_0,N)$.
 
-**Cerrado.** Sea $x\notin K$. Para cada $n$, el conjunto $U_n=X\setminus B[x,1/n]$ es abierto, porque la bola cerrada es cerrada ([cap. 1](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html)). Si $y\in K$, entonces $d(y,x)>0$ y $y\in U_n$ para $n>1/d(y,x)$: los $U_n$ cubren $K$. Un subcubrimiento finito tiene un índice mayor $N$, y como los $U_n$ crecen, $K\subseteq U_N$. Entonces $B(x,1/N)\subseteq B[x,1/N]$ no toca a $K$: el complemento de $K$ es abierto. $\blacksquare$
+**Cerrado.** Sea $x\notin K$. Para cada $n$, el conjunto $U_n=X\setminus B[x,1/n]$ es abierto, porque la bola cerrada es cerrada ([cap. 1](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html)). Si $y\in K$, entonces $d(y,x)>0$ y $y\in U_n$ para $n>1/d(y,x)$: los $U_n$ cubren $K$. Un subcubrimiento finito tiene un índice mayor $N$, y como los $U_n$ crecen, $K\subseteq U_N$. Entonces $B(x,1/N)\subseteq B[x,1/N]$ no toca a $K$: el complemento de $K$ es abierto.
 
 ∎
 
@@ -79,7 +79,7 @@ Si $Q_k=\prod_i[a_i^{(k)},b_i^{(k)}]$ no se cubre con finitos conjuntos de $\mat
 
 Para cada coordenada $i$, los intervalos $[a_i^{(k)},b_i^{(k)}]$ son cerrados, encajados y de largo $(b_i-a_i)/2^k$. Por el principio de los intervalos encajados de la recta ([Análisis real, cap. 1](https://aaramirez.github.io/mate-analisis-real/01-completitud.html)) tienen un punto común $c_i$. El punto $c=(c_1,\dots,c_n)$ está en todas las $Q_k$.
 
-Como $c\in Q$, hay un $U\in\mathcal U$ con $c\in U$, y como $U$ es abierto, $B(c,\varepsilon)\subseteq U$ para algún $\varepsilon>0$. Elige $k$ con $\delta/2^k<\varepsilon$. Si $x\in Q_k$, entonces $d(x,c)\le\operatorname{diam}Q_k<\varepsilon$, porque $c$ también está en $Q_k$. Así $Q_k\subseteq B(c,\varepsilon)\subseteq U$, y el solo conjunto $U$ cubre a $Q_k$. Contradicción. $\blacksquare$
+Como $c\in Q$, hay un $U\in\mathcal U$ con $c\in U$, y como $U$ es abierto, $B(c,\varepsilon)\subseteq U$ para algún $\varepsilon>0$. Elige $k$ con $\delta/2^k<\varepsilon$. Si $x\in Q_k$, entonces $d(x,c)\le\operatorname{diam}Q_k<\varepsilon$, porque $c$ también está en $Q_k$. Así $Q_k\subseteq B(c,\varepsilon)\subseteq U$, y el solo conjunto $U$ cubre a $Q_k$. Contradicción.
 
 ∎
 
@@ -87,11 +87,11 @@ Como $c\in Q$, hay un $U\in\mathcal U$ con $c\in U$, y como $U$ es abierto, $B(c
 
 **Lema 3.9** (cerrado dentro de compacto). Si $K\subseteq X$ es compacto y $F\subseteq K$ es cerrado en $X$, entonces $F$ es compacto.
 
-**Demostración · [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $F$. Como $X\setminus F$ es abierto, $\mathcal U\cup\{X\setminus F\}$ es un cubrimiento abierto de $K$. Finitos de sus conjuntos cubren $K$; al quitar $X\setminus F$, que no tiene puntos de $F$, los que quedan son finitos conjuntos de $\mathcal U$ que cubren $F$. $\blacksquare$
+**Demostración · [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $F$. Como $X\setminus F$ es abierto, $\mathcal U\cup\{X\setminus F\}$ es un cubrimiento abierto de $K$. Finitos de sus conjuntos cubren $K$; al quitar $X\setminus F$, que no tiene puntos de $F$, los que quedan son finitos conjuntos de $\mathcal U$ que cubren $F$.
 
 ∎
 
-**Demostración · [Teorema 3.7](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-heine-borel).** Si $K$ es compacto, es cerrado y acotado por [Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado). Si $K$ es cerrado y acotado, está dentro de una bola $B(0,M)$ y por tanto dentro de la caja $[-M,M]^n$, que es compacta por [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja). Como $K$ es cerrado en $\mathbb R^n$, el [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto) dice que es compacto. $\blacksquare$
+**Demostración · [Teorema 3.7](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-heine-borel).** Si $K$ es compacto, es cerrado y acotado por [Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado). Si $K$ es cerrado y acotado, está dentro de una bola $B(0,M)$ y por tanto dentro de la caja $[-M,M]^n$, que es compacta por [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja). Como $K$ es cerrado en $\mathbb R^n$, el [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto) dice que es compacto.
 
 ∎
 
@@ -113,7 +113,7 @@ En $\mathbb R^n$, la herramienta es el teorema de Bolzano-Weierstrass, que en la
 
 **Demostración · [Teorema 3.12](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-bw).** Sea $(x_m)$ acotada, dentro de una caja $Q_0$. Llama $N_0=\mathbb N$. Si $N_k$ es un conjunto infinito de índices con $x_m\in Q_k$ para $m\in N_k$, parte $Q_k$ en $2^n$ subcajas cerradas: como los índices de $N_k$ son infinitos y las subcajas finitas, alguna subcaja contiene a $x_m$ para infinitos $m\in N_k$. Esa subcaja es $Q_{k+1}$ y esos índices forman $N_{k+1}$.
 
-Elige $m_1\in N_1$ y, ya elegido $m_k$, un $m_{k+1}\in N_{k+1}$ con $m_{k+1}>m_k$: existe porque $N_{k+1}$ es infinito. Como en [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja), las cajas encajadas tienen un punto común $c$, y $d(x_{m_k},c)\le\operatorname{diam}Q_k=\operatorname{diam}Q_0/2^k\to0$. Así $x_{m_k}\to c$. $\blacksquare$
+Elige $m_1\in N_1$ y, ya elegido $m_k$, un $m_{k+1}\in N_{k+1}$ con $m_{k+1}>m_k$: existe porque $N_{k+1}$ es infinito. Como en [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja), las cajas encajadas tienen un punto común $c$, y $d(x_{m_k},c)\le\operatorname{diam}Q_k=\operatorname{diam}Q_0/2^k\to0$. Así $x_{m_k}\to c$.
 
 ∎
 
@@ -211,7 +211,7 @@ La idea: si una sucesión no tuviera subsucesiones que convergen en $K$, cada pu
 
 **Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-secuencial).** Sea $(x_m)$ una sucesión en $K$ sin subsucesiones que convergen a puntos de $K$. Fija $y\in K$. Si toda bola $B(y,1/k)$ contuviera $x_m$ para infinitos $m$, se podrían elegir $m_1<m_2<\cdots$ con $x_{m_k}\in B(y,1/k)$, y esa subsucesión convergería a $y$. Así que hay un $r_y>0$ tal que $\{m: x_m\in B(y,r_y)\}$ es finito.
 
-Las bolas $B(y,r_y)$, $y\in K$, cubren $K$. Finitas de ellas, $B(y_1,r_{y_1}),\dots,B(y_p,r_{y_p})$, bastan. Cada índice $m$ cumple $x_m\in K$, luego $x_m$ está en alguna de esas $p$ bolas. Entonces $\mathbb N$ es una unión de $p$ conjuntos finitos, lo cual es absurdo. $\blacksquare$
+Las bolas $B(y,r_y)$, $y\in K$, cubren $K$. Finitas de ellas, $B(y_1,r_{y_1}),\dots,B(y_p,r_{y_p})$, bastan. Cada índice $m$ cumple $x_m\in K$, luego $x_m$ está en alguna de esas $p$ bolas. Entonces $\mathbb N$ es una unión de $p$ conjuntos finitos, lo cual es absurdo.
 
 ∎
 
@@ -243,13 +243,13 @@ Aplicado al subespacio $K$ con la métrica restringida, el teorema caracteriza l
 
 **(c) ⇒ (b).** Sea $(x_m)$ una sucesión en $X$. Cubre $X$ con finitas bolas de radio $1$: alguna contiene a $x_m$ para un conjunto infinito de índices $N_1$. Cubre $X$ con finitas bolas de radio $\tfrac12$: alguna contiene a $x_m$ para infinitos $m\in N_1$; llama $N_2$ a esos índices. En general, $N_{k+1}\subseteq N_k$ es infinito y todos los $x_m$ con $m\in N_k$ están en una misma bola de radio $1/k$. Elige $m_1<m_2<\cdots$ con $m_k\in N_k$. Si $j,k\ge p$, entonces $m_j,m_k\in N_p$, así que $x_{m_j}$ y $x_{m_k}$ están en una bola de radio $1/p$ y $d(x_{m_j},x_{m_k})<2/p$. La subsucesión es de Cauchy y, como $X$ es completo, converge.
 
-**(b) ⇒ (a)** se demuestra en la sección siguiente, después de [Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue). $\blacksquare$
+**(b) ⇒ (a)** se demuestra en la sección siguiente, después de [Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue).
 
 ∎
 
 **Corolario 3.17** (en un completo, compacto es cerrado y totalmente acotado). Si $(X,d)$ es completo, un subconjunto $K$ es compacto si y solo si es cerrado y totalmente acotado.
 
-**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-completo).** Un subconjunto cerrado de un completo es completo ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y un compacto es cerrado ([Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado)) y completo. Así, para $K$ cerrado, «completo y totalmente acotado» es lo mismo que «totalmente acotado», y el teorema concluye. Heine-Borel en $\mathbb R^n$ es el caso en que, además, acotado equivale a totalmente acotado. $\blacksquare$
+**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-completo).** Un subconjunto cerrado de un completo es completo ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y un compacto es cerrado ([Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado)) y completo. Así, para $K$ cerrado, «completo y totalmente acotado» es lo mismo que «totalmente acotado», y el teorema concluye. Heine-Borel en $\mathbb R^n$ es el caso en que, además, acotado equivale a totalmente acotado.
 
 ∎
 
@@ -285,7 +285,7 @@ $$
 d(y,x)\le d(y,x_{m_k})+d(x_{m_k},x)<\tfrac1{m_k}+\tfrac\varepsilon2<\varepsilon ,\tag{3.2}
 $$
 
-así que $A_{m_k}\subseteq B(x,\varepsilon)\subseteq U$. Contradicción. $\blacksquare$
+así que $A_{m_k}\subseteq B(x,\varepsilon)\subseteq U$. Contradicción.
 
 ∎
 
@@ -305,7 +305,7 @@ Con el lema se cierra el ciclo de la caracterización.
 
 **Proposición 3.20** (secuencialmente compacto implica compacto). Todo espacio métrico secuencialmente compacto es compacto.
 
-**Demostración · [Proposición 3.20](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-secuencial-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $X$ y $\delta$ un número de Lebesgue ([Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue)). Por la parte (b) ⇒ (c) del [Teorema 3.16](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caracterizacion), $X$ es totalmente acotado: hay $x_1,\dots,x_m$ con $X=\bigcup_jB(x_j,\delta/3)$. Cada $B(x_j,\delta/3)$ tiene diámetro a lo sumo $2\delta/3<\delta$, así que está dentro de algún $U_j\in\mathcal U$. Entonces $U_1,\dots,U_m$ cubren $X$. $\blacksquare$
+**Demostración · [Proposición 3.20](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-secuencial-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $X$ y $\delta$ un número de Lebesgue ([Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue)). Por la parte (b) ⇒ (c) del [Teorema 3.16](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caracterizacion), $X$ es totalmente acotado: hay $x_1,\dots,x_m$ con $X=\bigcup_jB(x_j,\delta/3)$. Cada $B(x_j,\delta/3)$ tiene diámetro a lo sumo $2\delta/3<\delta$, así que está dentro de algún $U_j\in\mathcal U$. Entonces $U_1,\dots,U_m$ cubren $X$.
 
 ∎
 
@@ -319,13 +319,13 @@ La compacidad pasa a través de las funciones continuas, y de ahí salen dos teo
 
 **Teorema 3.21** (la imagen continua de un compacto es compacta). Si $f:(X,d)\to(Y,\rho)$ es continua y $K\subseteq X$ es compacto, entonces $f(K)$ es compacto.
 
-**Demostración · [Teorema 3.21](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-imagen-compacta).** Sea $\{V_i\}$ un cubrimiento abierto de $f(K)$. Como $f$ es continua, cada $f^{-1}(V_i)$ es abierto ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y estos conjuntos cubren $K$: si $x\in K$, $f(x)$ está en algún $V_i$. Finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_p})$, cubren $K$, y entonces $V_{i_1},\dots,V_{i_p}$ cubren $f(K)$. $\blacksquare$
+**Demostración · [Teorema 3.21](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-imagen-compacta).** Sea $\{V_i\}$ un cubrimiento abierto de $f(K)$. Como $f$ es continua, cada $f^{-1}(V_i)$ es abierto ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y estos conjuntos cubren $K$: si $x\in K$, $f(x)$ está en algún $V_i$. Finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_p})$, cubren $K$, y entonces $V_{i_1},\dots,V_{i_p}$ cubren $f(K)$.
 
 ∎
 
 **Corolario 3.22** (valores extremos). Si $K$ es compacto y no vacío y $f:K\to\mathbb R$ es continua, $f$ alcanza un máximo y un mínimo en $K$.
 
-**Demostración · [Corolario 3.22](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-weierstrass).** $f(K)$ es un compacto no vacío de $\mathbb R$: por Heine-Borel es cerrado y acotado, así que $s=\sup f(K)$ existe y es límite de puntos de $f(K)$; como $f(K)$ es cerrado, $s\in f(K)$, es decir, $s=f(x^*)$ para algún $x^*\in K$. El mínimo es igual con el ínfimo. $\blacksquare$
+**Demostración · [Corolario 3.22](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-weierstrass).** $f(K)$ es un compacto no vacío de $\mathbb R$: por Heine-Borel es cerrado y acotado, así que $s=\sup f(K)$ existe y es límite de puntos de $f(K)$; como $f(K)$ es cerrado, $s\in f(K)$, es decir, $s=f(x^*)$ para algún $x^*\in K$. El mínimo es igual con el ínfimo.
 
 ∎
 
@@ -349,7 +349,7 @@ $$
 \rho(f(y),f(z))\le\rho(f(y),f(x))+\rho(f(x),f(z))<\varepsilon .\tag{3.3}
 $$
 
-El mismo $\delta$ sirve para todos los puntos. $\blacksquare$
+El mismo $\delta$ sirve para todos los puntos.
 
 ∎
 

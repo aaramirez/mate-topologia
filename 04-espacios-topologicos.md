@@ -37,7 +37,7 @@ Son los axiomas que usan las demostraciones del análisis. La unión arbitraria 
 
 **Proposición 4.2** (la topología de una métrica). Si $(X,d)$ es un espacio métrico, la familia $\mathcal T_d$ de los $U\subseteq X$ tales que para cada $x\in U$ hay $r>0$ con $B(x,r)\subseteq U$ es una topología, la **topología métrica** (*metric topology*).
 
-**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-metrica).** $\varnothing$ cumple la condición porque no tiene puntos, y $X$ porque toda bola está en $X$. Si $x\in\bigcup_iU_i$, entonces $x\in U_j$ para algún $j$ y hay $B(x,r)\subseteq U_j\subseteq\bigcup_iU_i$. Si $x\in U\cap V$, hay $B(x,r_1)\subseteq U$ y $B(x,r_2)\subseteq V$, y con $r=\min(r_1,r_2)$ se tiene $B(x,r)\subseteq U\cap V$. $\blacksquare$
+**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-metrica).** $\varnothing$ cumple la condición porque no tiene puntos, y $X$ porque toda bola está en $X$. Si $x\in\bigcup_iU_i$, entonces $x\in U_j$ para algún $j$ y hay $B(x,r)\subseteq U_j\subseteq\bigcup_iU_i$. Si $x\in U\cap V$, hay $B(x,r_1)\subseteq U$ y $B(x,r_2)\subseteq V$, y con $r=\min(r_1,r_2)$ se tiene $B(x,r)\subseteq U\cap V$.
 
 ∎
 
@@ -73,7 +73,7 @@ Es una topología: las uniones de dos abiertos que no dan uno de los dos son $\{
 
 **Proposición 4.8** (la topología cofinita). Sobre un conjunto $X$, la familia $\mathcal T_{cf}=\{\varnothing\}\cup\{U\subseteq X:\ X\setminus U\text{ es finito}\}$ es una topología, la **topología cofinita** (*cofinite topology*). Sus cerrados son $X$ y los conjuntos finitos.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-cofinita).** $X\setminus X=\varnothing$ es finito. Si algún $U_j\ne\varnothing$, entonces $X\setminus\bigcup_iU_i\subseteq X\setminus U_j$ es finito (si todos son vacíos, la unión es $\varnothing$). Si $U,V\in\mathcal T_{cf}$ y uno es vacío, $U\cap V=\varnothing$; si no, $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ es unión de dos finitos, finito. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-cofinita).** $X\setminus X=\varnothing$ es finito. Si algún $U_j\ne\varnothing$, entonces $X\setminus\bigcup_iU_i\subseteq X\setminus U_j$ es finito (si todos son vacíos, la unión es $\varnothing$). Si $U,V\in\mathcal T_{cf}$ y uno es vacío, $U\cap V=\varnothing$; si no, $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ es unión de dos finitos, finito.
 
 ∎
 
@@ -97,7 +97,7 @@ $$
 (-\infty,a)\cup[b,\infty)=\bigcup_{n\ge1}[a-n,\ a-n+1)\ \cup\ \bigcup_{n\ge0}[b+n,\ b+n+1),
 $$
 
-una unión de abiertos de $\mathbb R_\ell$; así $[a,b)$ es cerrado. $\blacksquare$
+una unión de abiertos de $\mathbb R_\ell$; así $[a,b)$ es cerrado.
 
 ∎
 
@@ -111,7 +111,7 @@ Es una topología: $Z(\{1\})=\varnothing$, $Z(\{0\})=\mathbb R^n$, $\bigcap_iZ(S
 
 **Proposición 4.14** (Zariski en ℝ y en ℝ²). En $\mathbb R$ la topología de Zariski coincide con la cofinita. En $\mathbb R^2$ no: hay cerrados de Zariski infinitos y distintos de $\mathbb R^2$.
 
-**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-zariski-r).** En $\mathbb R$, un polinomio no nulo de grado $m$ tiene a lo sumo $m$ raíces. Si $S$ tiene algún polinomio no nulo, $Z(S)$ está dentro de sus raíces y es finito; si no, $Z(S)=\mathbb R$. Recíprocamente, un finito $\{a_1,\dots,a_k\}$ es $Z(\{(x-a_1)\cdots(x-a_k)\})$, y $\varnothing=Z(\{1\})$. Los cerrados de Zariski son, entonces, $\mathbb R$ y los finitos: los de la cofinita. En $\mathbb R^2$, el eje $\{y=0\}=Z(\{y\})$ es cerrado de Zariski, infinito y distinto de $\mathbb R^2$; en la cofinita de $\mathbb R^2$ no sería cerrado. $\blacksquare$
+**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-zariski-r).** En $\mathbb R$, un polinomio no nulo de grado $m$ tiene a lo sumo $m$ raíces. Si $S$ tiene algún polinomio no nulo, $Z(S)$ está dentro de sus raíces y es finito; si no, $Z(S)=\mathbb R$. Recíprocamente, un finito $\{a_1,\dots,a_k\}$ es $Z(\{(x-a_1)\cdots(x-a_k)\})$, y $\varnothing=Z(\{1\})$. Los cerrados de Zariski son, entonces, $\mathbb R$ y los finitos: los de la cofinita. En $\mathbb R^2$, el eje $\{y=0\}=Z(\{y\})$ es cerrado de Zariski, infinito y distinto de $\mathbb R^2$; en la cofinita de $\mathbb R^2$ no sería cerrado.
 
 ∎
 
@@ -143,7 +143,7 @@ $A^\circ$ es el mayor abierto dentro de $A$, y $\overline A$, el menor cerrado q
 
 (2) Si $x\in\overline A\setminus A$, toda vecindad de $x$ corta a $A$ por (1), y el punto de corte no es $x$, porque $x\notin A$: $x\in A'$. Así $\overline A\subseteq A\cup A'$. Al revés, $A\subseteq\overline A$, y si $x\in A'$ toda vecindad corta a $A$, así que $x\in\overline A$ por (1). Entonces $A$ es cerrado si y solo si $A=\overline A=A\cup A'$, es decir, si $A'\subseteq A$.
 
-(3) $x\in A^\circ$ si y solo si alguna vecindad de $x$ está dentro de $A$, es decir, alguna vecindad no corta a $X\setminus A$, que por (1) es $x\notin\overline{X\setminus A}$. Luego $\partial A=\overline A\setminus A^\circ=\overline A\cap\overline{X\setminus A}$. $\blacksquare$
+(3) $x\in A^\circ$ si y solo si alguna vecindad de $x$ está dentro de $A$, es decir, alguna vecindad no corta a $X\setminus A$, que por (1) es $x\notin\overline{X\setminus A}$. Luego $\partial A=\overline A\setminus A^\circ=\overline A\cap\overline{X\setminus A}$.
 
 ∎
 
@@ -170,7 +170,7 @@ Una topología también se puede dar por su operador de clausura, como observó 
 
 **Demostración · [Teorema 4.19](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-kuratowski-1).** (K1) $\varnothing$ es cerrado, porque su complemento $X$ es abierto, y es el menor cerrado que contiene a $\varnothing$. (K2) $\overline A$ es intersección de conjuntos que contienen a $A$. (K3) $\overline A$ es cerrado, así que es el menor cerrado que lo contiene: $\overline{\overline A}=\overline A$.
 
-(K4) Si $A\subseteq B$, todo cerrado que contiene a $B$ contiene a $A$, así que $\overline A\subseteq\overline B$: la clausura es monótona. Como $A$ y $B$ están en $A\cup B$, la monotonía da $\overline A\cup\overline B\subseteq\overline{A\cup B}$. Al revés, $\overline A\cup\overline B$ es cerrado (unión de dos cerrados: su complemento es la intersección de dos abiertos) y contiene a $A\cup B$; como $\overline{A\cup B}$ es el menor cerrado con esa propiedad, $\overline{A\cup B}\subseteq\overline A\cup\overline B$. $\blacksquare$
+(K4) Si $A\subseteq B$, todo cerrado que contiene a $B$ contiene a $A$, así que $\overline A\subseteq\overline B$: la clausura es monótona. Como $A$ y $B$ están en $A\cup B$, la monotonía da $\overline A\cup\overline B\subseteq\overline{A\cup B}$. Al revés, $\overline A\cup\overline B$ es cerrado (unión de dos cerrados: su complemento es la intersección de dos abiertos) y contiene a $A\cup B$; como $\overline{A\cup B}$ es el menor cerrado con esa propiedad, $\overline{A\cup B}\subseteq\overline A\cup\overline B$.
 
 ∎
 
@@ -200,7 +200,7 @@ La idea: los conjuntos con $c(A)=A$ hacen de cerrados; K4 da las uniones finitas
 
 *La clausura es $c$.* Por (K3), $c(A)$ es $c$-cerrado, y por (K2) contiene a $A$: es un cerrado de $\mathcal T_c$ que contiene a $A$, así que $\overline A\subseteq c(A)$. Si $F$ es cualquier cerrado de $\mathcal T_c$ con $A\subseteq F$, la monotonía da $c(A)\subseteq c(F)=F$. Luego $c(A)$ está en todos los cerrados que contienen a $A$, y $c(A)\subseteq\overline A$.
 
-*De ida y vuelta.* Si $c$ es la clausura de $\mathcal T$, los $c$-cerrados son los $A$ con $\overline A=A$, que son exactamente los cerrados de $\mathcal T$ por la [Proposición 4.17](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-clausura-vecindades). Sus complementos son los abiertos de $\mathcal T$: $\mathcal T_c=\mathcal T$. $\blacksquare$
+*De ida y vuelta.* Si $c$ es la clausura de $\mathcal T$, los $c$-cerrados son los $A$ con $\overline A=A$, que son exactamente los cerrados de $\mathcal T$ por la [Proposición 4.17](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-clausura-vecindades). Sus complementos son los abiertos de $\mathcal T$: $\mathcal T_c=\mathcal T$.
 
 ∎
 
@@ -225,7 +225,7 @@ No toda familia es base de alguna topología: los $(n,n+2)$ con $n$ entero cubre
 
 Entonces la familia $\mathcal T_{\mathcal B}$ de las uniones de elementos de $\mathcal B$ (incluida la unión vacía) es una topología, y $\mathcal B$ es una base de ella. Es la menor topología que contiene a $\mathcal B$.
 
-**Demostración · [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base).** La unión vacía da $\varnothing\in\mathcal T_{\mathcal B}$, y por (B1) $X$ es la unión de todos los básicos. Una unión de uniones de básicos es una unión de básicos. Queda la intersección: sean $U=\bigcup_iB_i$ y $V=\bigcup_jB'_j$ en $\mathcal T_{\mathcal B}$ y $x\in U\cap V$. Entonces $x\in B_i\cap B'_j$ para algún $i$ y algún $j$, y (B2) da un $B_x\in\mathcal B$ con $x\in B_x\subseteq B_i\cap B'_j\subseteq U\cap V$. Así $U\cap V=\bigcup_{x\in U\cap V}B_x$ es una unión de básicos. Por último, toda topología que contiene a $\mathcal B$ contiene sus uniones, es decir, contiene a $\mathcal T_{\mathcal B}$. $\blacksquare$
+**Demostración · [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base).** La unión vacía da $\varnothing\in\mathcal T_{\mathcal B}$, y por (B1) $X$ es la unión de todos los básicos. Una unión de uniones de básicos es una unión de básicos. Queda la intersección: sean $U=\bigcup_iB_i$ y $V=\bigcup_jB'_j$ en $\mathcal T_{\mathcal B}$ y $x\in U\cap V$. Entonces $x\in B_i\cap B'_j$ para algún $i$ y algún $j$, y (B2) da un $B_x\in\mathcal B$ con $x\in B_x\subseteq B_i\cap B'_j\subseteq U\cap V$. Así $U\cap V=\bigcup_{x\in U\cap V}B_x$ es una unión de básicos. Por último, toda topología que contiene a $\mathcal B$ contiene sus uniones, es decir, contiene a $\mathcal T_{\mathcal B}$.
 
 ∎
 
@@ -235,7 +235,7 @@ Entonces la familia $\mathcal T_{\mathcal B}$ de las uniones de elementos de $\m
 
 **Proposición 4.25** (comparar topologías con bases). Sean $\mathcal B$ y $\mathcal B'$ bases de $\mathcal T$ y $\mathcal T'$ sobre $X$. Entonces $\mathcal T\subseteq\mathcal T'$ si y solo si para cada $B\in\mathcal B$ y cada $x\in B$ hay un $B'\in\mathcal B'$ con $x\in B'\subseteq B$.
 
-**Demostración · [Proposición 4.25](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-comparar).** Si $\mathcal T\subseteq\mathcal T'$, cada $B\in\mathcal B$ es abierto de $\mathcal T'$, y como $\mathcal B'$ es base de $\mathcal T'$, hay $B'$ con $x\in B'\subseteq B$. Recíprocamente, si $U\in\mathcal T$ y $x\in U$, hay $B\in\mathcal B$ con $x\in B\subseteq U$ y, por hipótesis, $B'\in\mathcal B'$ con $x\in B'\subseteq B\subseteq U$. Entonces $U$ es unión de elementos de $\mathcal B'$ y está en $\mathcal T'$. $\blacksquare$
+**Demostración · [Proposición 4.25](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-comparar).** Si $\mathcal T\subseteq\mathcal T'$, cada $B\in\mathcal B$ es abierto de $\mathcal T'$, y como $\mathcal B'$ es base de $\mathcal T'$, hay $B'$ con $x\in B'\subseteq B$. Recíprocamente, si $U\in\mathcal T$ y $x\in U$, hay $B\in\mathcal B$ con $x\in B\subseteq U$ y, por hipótesis, $B'\in\mathcal B'$ con $x\in B'\subseteq B\subseteq U$. Entonces $U$ es unión de elementos de $\mathcal B'$ y está en $\mathcal T'$.
 
 ∎
 
@@ -245,7 +245,7 @@ Con ella, la [Proposición 4.11](https://aaramirez.github.io/mate-topologia/04-e
 
 **Proposición 4.27** (de la subbase a la base). Si $\mathcal S$ es una subbase, la familia $\mathcal B$ de las intersecciones finitas $S_1\cap\cdots\cap S_k$ de elementos de $\mathcal S$ es base de una topología, la menor que contiene a $\mathcal S$.
 
-**Demostración · [Proposición 4.27](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-subbase-base).** (B1): todo $x$ está en algún $S\in\mathcal S$, que es una intersección de un solo elemento. (B2): la intersección de dos intersecciones finitas, $(S_1\cap\cdots\cap S_k)\cap(S'_1\cap\cdots\cap S'_m)$, es otra intersección finita, así que se puede tomar $B_3=B_1\cap B_2$. Por el [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base), las uniones de elementos de $\mathcal B$ forman una topología. Toda topología que contiene a $\mathcal S$ contiene sus intersecciones finitas y las uniones de estas: es la menor. $\blacksquare$
+**Demostración · [Proposición 4.27](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-subbase-base).** (B1): todo $x$ está en algún $S\in\mathcal S$, que es una intersección de un solo elemento. (B2): la intersección de dos intersecciones finitas, $(S_1\cap\cdots\cap S_k)\cap(S'_1\cap\cdots\cap S'_m)$, es otra intersección finita, así que se puede tomar $B_3=B_1\cap B_2$. Por el [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base), las uniones de elementos de $\mathcal B$ forman una topología. Toda topología que contiene a $\mathcal S$ contiene sus intersecciones finitas y las uniones de estas: es la menor.
 
 ∎
 
@@ -281,7 +281,7 @@ Con ella, $Y$ es un **subespacio** (*subspace*) de $X$.
 
 (2) $A\subseteq Y$ es cerrado en $Y$ si y solo si $Y\setminus A=U\cap Y$ con $U$ abierto en $X$, si y solo si $A=Y\setminus(U\cap Y)=(X\setminus U)\cap Y$, con $X\setminus U$ cerrado en $X$.
 
-(3) Si $Y$ es abierto, $U\cap Y$ es intersección de dos abiertos de $X$. Si $Y$ es cerrado, $F\cap Y$ es intersección de dos cerrados de $X$. $\blacksquare$
+(3) Si $Y$ es abierto, $U\cap Y$ es intersección de dos abiertos de $X$. Si $Y$ es cerrado, $F\cap Y$ es intersección de dos cerrados de $X$.
 
 ∎
 
@@ -316,7 +316,7 @@ La idea: (1) y (2) se pasan por complementos; (3) dice que los puntos pegados a 
 
 (1 ⇒ 4) Dados $x$ y una vecindad $V$ de $f(x)$, el conjunto $U=f^{-1}(V)$ es abierto por (1), contiene a $x$ y cumple $f(U)\subseteq V$.
 
-(4 ⇒ 1) Sea $V$ abierto en $Y$. Para cada $x\in f^{-1}(V)$, $V$ es vecindad de $f(x)$, y (4) da una vecindad $U_x$ de $x$ con $f(U_x)\subseteq V$, es decir, $U_x\subseteq f^{-1}(V)$. Entonces $f^{-1}(V)=\bigcup_xU_x$ es abierto. $\blacksquare$
+(4 ⇒ 1) Sea $V$ abierto en $Y$. Para cada $x\in f^{-1}(V)$, $V$ es vecindad de $f(x)$, y (4) da una vecindad $U_x$ de $x$ con $f(U_x)\subseteq V$, es decir, $U_x\subseteq f^{-1}(V)$. Entonces $f^{-1}(V)=\bigcup_xU_x$ es abierto.
 
 ∎
 
@@ -324,7 +324,7 @@ La idea: (1) y (2) se pasan por complementos; (3) dice que los puntos pegados a 
 
 **Corolario 4.33** (composición). Si $f:X\to Y$ y $g:Y\to Z$ son continuas, $g\circ f$ es continua; y la restricción de una continua a un subespacio, con la topología relativa, es continua.
 
-**Demostración · [Corolario 4.33](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-composicion).** $(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$ es abierto si $W$ lo es. Para $Y'\subseteq X$, $(f|_{Y'})^{-1}(V)=f^{-1}(V)\cap Y'$, abierto en $Y'$ por [(4.4)](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#eq:top04-relativa). $\blacksquare$
+**Demostración · [Corolario 4.33](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-composicion).** $(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$ es abierto si $W$ lo es. Para $Y'\subseteq X$, $(f|_{Y'})^{-1}(V)=f^{-1}(V)\cap Y'$, abierto en $Y'$ por [(4.4)](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#eq:top04-relativa).
 
 ∎
 
@@ -344,7 +344,7 @@ Un homeomorfismo lleva abiertos en abiertos, $U\mapsto f(U)$: dos espacios homeo
 
 **Proposición 4.35** (biyección continua y abierta). Para una biyección continua $f:X\to Y$ son equivalentes: $f$ es homeomorfismo; $f$ es abierta; $f$ es cerrada.
 
-**Demostración · [Proposición 4.35](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-homeo-abierta).** Sea $g=f^{-1}$. Para todo $U\subseteq X$, como $f$ es biyectiva, $g^{-1}(U)=f(U)$. Entonces $g$ es continua si y solo si $f(U)$ es abierto para todo abierto $U$, es decir, si $f$ es abierta. Con cerrados es igual, usando la [Teorema 4.32](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-continuidad-equiv). $\blacksquare$
+**Demostración · [Proposición 4.35](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-homeo-abierta).** Sea $g=f^{-1}$. Para todo $U\subseteq X$, como $f$ es biyectiva, $g^{-1}(U)=f(U)$. Entonces $g$ es continua si y solo si $f(U)$ es abierto para todo abierto $U$, es decir, si $f$ es abierta. Con cerrados es igual, usando la [Teorema 4.32](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-continuidad-equiv).
 
 ∎
 

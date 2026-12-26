@@ -47,7 +47,7 @@ Un elemento de la subbase restringe **una** coordenada; una intersección finita
 
 **Proposición 5.4** (la base de la topología producto). Los conjuntos $\prod_\alpha U_\alpha$ con $U_\alpha$ abierto en $X_\alpha$ y $U_\alpha=X_\alpha$ salvo para finitos índices forman una base de la topología producto. En particular, si $J$ es finito, la topología producto y la de cajas coinciden, y siempre la de cajas es más fina que la producto.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-base-producto).** Por el [cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html), las intersecciones finitas de elementos de la subbase forman una base. Una intersección finita $\pi_{\beta_1}^{-1}(U_1)\cap\cdots\cap\pi_{\beta_n}^{-1}(U_n)$ es el conjunto de las $x$ con $x_{\beta_i}\in U_i$ para cada $i$, es decir $\prod_\alpha V_\alpha$, donde $V_\alpha$ es la intersección de los $U_i$ con $\beta_i=\alpha$ (abierto, por ser una intersección finita) y $V_\alpha=X_\alpha$ si $\alpha$ no es ningún $\beta_i$. Al revés, si $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_n$, entonces $\prod U_\alpha=\bigcap_{i}\pi_{\alpha_i}^{-1}(U_{\alpha_i})$. Con $J$ finito toda caja tiene finitas coordenadas restringidas, así que las dos bases coinciden. Y como todo abierto básico de la producto es una caja, todo abierto de la producto lo es de la de cajas. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-base-producto).** Por el [cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html), las intersecciones finitas de elementos de la subbase forman una base. Una intersección finita $\pi_{\beta_1}^{-1}(U_1)\cap\cdots\cap\pi_{\beta_n}^{-1}(U_n)$ es el conjunto de las $x$ con $x_{\beta_i}\in U_i$ para cada $i$, es decir $\prod_\alpha V_\alpha$, donde $V_\alpha$ es la intersección de los $U_i$ con $\beta_i=\alpha$ (abierto, por ser una intersección finita) y $V_\alpha=X_\alpha$ si $\alpha$ no es ningún $\beta_i$. Al revés, si $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_n$, entonces $\prod U_\alpha=\bigcap_{i}\pi_{\alpha_i}^{-1}(U_{\alpha_i})$. Con $J$ finito toda caja tiene finitas coordenadas restringidas, así que las dos bases coinciden. Y como todo abierto básico de la producto es una caja, todo abierto de la producto lo es de la de cajas.
 
 ∎
 
@@ -59,7 +59,7 @@ La diferencia se ve en $\mathbb R^\omega=\prod_{n\in\mathbb N}\mathbb R$, el esp
 
 **Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-convergencia-coordenadas).** (⇒) Cada $\pi_\alpha$ es continua, porque la preimagen de un abierto $U_\alpha$ es un elemento de la subbase, y una función continua lleva sucesiones convergentes en convergentes: si $W$ es un abierto que contiene a $\pi_\alpha(x)$, entonces $\pi_\alpha^{-1}(W)$ es un abierto que contiene a $x$, la cola de la sucesión está en él, y la cola de las imágenes está en $W$.
 
-(⇐) Sea $B=\prod U_\alpha$ un abierto básico que contiene a $x$, con $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_k$. Para cada $i$ hay un $N_i$ tal que $x^{(n)}_{\alpha_i}\in U_{\alpha_i}$ si $n\ge N_i$. Con $N=\max N_i$, para $n\ge N$ todas las coordenadas restringidas de $x^{(n)}$ están donde deben y las demás no tienen restricción: $x^{(n)}\in B$. Como todo abierto que contiene a $x$ contiene un básico, $x^{(n)}\to x$. $\blacksquare$
+(⇐) Sea $B=\prod U_\alpha$ un abierto básico que contiene a $x$, con $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_k$. Para cada $i$ hay un $N_i$ tal que $x^{(n)}_{\alpha_i}\in U_{\alpha_i}$ si $n\ge N_i$. Con $N=\max N_i$, para $n\ge N$ todas las coordenadas restringidas de $x^{(n)}$ están donde deben y las demás no tienen restricción: $x^{(n)}\in B$. Como todo abierto que contiene a $x$ contiene un básico, $x^{(n)}\to x$.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 
 que es abierto porque $f_\beta$ es continua.
 
-Para la última frase: si una topología $\mathcal T'$ en $\prod X_\alpha$ hace continuas a todas las $\pi_\beta$, contiene a cada $\pi_\beta^{-1}(U)$, es decir a la subbase $\mathcal S$, y por lo tanto a la topología que $\mathcal S$ genera. $\blacksquare$
+Para la última frase: si una topología $\mathcal T'$ en $\prod X_\alpha$ hace continuas a todas las $\pi_\beta$, contiene a cada $\pi_\beta^{-1}(U)$, es decir a la subbase $\mathcal S$, y por lo tanto a la topología que $\mathcal S$ genera.
 
 ∎
 
@@ -103,7 +103,7 @@ Para la última frase: si una topología $\mathcal T'$ en $\prod X_\alpha$ hace 
 
 **Corolario 5.10** (sumas y productos de funciones continuas). Si $f,g:Z\to\mathbb R$ son continuas, también lo son $f+g$, $fg$ y, donde $g\neq0$, $f/g$. Una función $Z\to\mathbb R^n$ es continua si y solo si lo son sus $n$ componentes.
 
-**Demostración · [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones).** La segunda frase es el [Teorema 5.8](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal) con $\mathbb R^n=\mathbb R\times\cdots\times\mathbb R$ (por el [Ejemplo 5.2](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-ej-r2), la producto es la euclídea). Para la primera, $z\mapsto(f(z),g(z))$ es continua de $Z$ en $\mathbb R^2$ por la propiedad universal, y $f+g$ es su composición con la suma $(a,b)\mapsto a+b$, que es continua en $\mathbb R^2$ (es de Lipschitz, [cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)). Lo mismo con el producto $(a,b)\mapsto ab$ y el cociente $(a,b)\mapsto a/b$ en el abierto $b\neq0$, continuos por el álgebra de límites de sucesiones. $\blacksquare$
+**Demostración · [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones).** La segunda frase es el [Teorema 5.8](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal) con $\mathbb R^n=\mathbb R\times\cdots\times\mathbb R$ (por el [Ejemplo 5.2](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-ej-r2), la producto es la euclídea). Para la primera, $z\mapsto(f(z),g(z))$ es continua de $Z$ en $\mathbb R^2$ por la propiedad universal, y $f+g$ es su composición con la suma $(a,b)\mapsto a+b$, que es continua en $\mathbb R^2$ (es de Lipschitz, [cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)). Lo mismo con el producto $(a,b)\mapsto ab$ y el cociente $(a,b)\mapsto a/b$ en el abierto $b\neq0$, continuos por el álgebra de límites de sucesiones.
 
 ∎
 
@@ -129,7 +129,7 @@ $\mathcal T_q$ es una topología porque la preimagen respeta uniones e intersecc
 
 **Teorema 5.13** (propiedad universal del cociente). Sea $X/{\sim}$ con la topología cociente y $g:X/{\sim}\to Y$. Entonces $g$ es continua si y solo si $g\circ q$ es continua. En particular, toda función continua $h:X\to Y$ constante en cada clase induce una función continua $\hat h:X/{\sim}\to Y$ con $\hat h\circ q=h$.
 
-**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente).** (⇒) Composición de continuas. (⇐) Si $V$ es abierto en $Y$, entonces $q^{-1}(g^{-1}(V))=(g\circ q)^{-1}(V)$ es abierto en $X$, y por la definición de $\mathcal T_q$, $g^{-1}(V)$ es abierto en $X/{\sim}$. Para la segunda frase, $\hat h([x])=h(x)$ está bien definida porque $h$ es constante en las clases, y $\hat h\circ q=h$ es continua. $\blacksquare$
+**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente).** (⇒) Composición de continuas. (⇐) Si $V$ es abierto en $Y$, entonces $q^{-1}(g^{-1}(V))=(g\circ q)^{-1}(V)$ es abierto en $X$, y por la definición de $\mathcal T_q$, $g^{-1}(V)$ es abierto en $X/{\sim}$. Para la segunda frase, $\hat h([x])=h(x)$ está bien definida porque $h$ es constante en las clases, y $\hat h\circ q=h$ es continua.
 
 ∎
 
@@ -137,7 +137,7 @@ Para ver que un cociente **es** un espacio conocido, la propiedad universal da l
 
 **Proposición 5.14** (el segmento pegado es el círculo). El cociente $[0,1]/(0\sim1)$ es homeomorfo al círculo $S^1$.
 
-**Demostración · [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo).** Sea $h(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$. Es continua (sus componentes lo son, [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones)), sobreyectiva sobre $S^1$ y $h(t)=h(s)$ con $t\neq s$ solo si $\{t,s\}=\{0,1\}$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente) induce $\hat h:[0,1]/{\sim}\to S^1$ continua y biyectiva. Falta ver que $\hat h^{-1}$ es continua, o sea, que $\hat h$ lleva cerrados en cerrados. Si $C$ es cerrado en el cociente, $q^{-1}(C)$ es cerrado en $[0,1]$ (su complemento es $q^{-1}$ del complemento de $C$), luego compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). Entonces $\hat h(C)=h(q^{-1}(C))$ es la imagen continua de un compacto, que es compacta, y un compacto de un espacio métrico es cerrado ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). $\blacksquare$
+**Demostración · [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo).** Sea $h(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$. Es continua (sus componentes lo son, [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones)), sobreyectiva sobre $S^1$ y $h(t)=h(s)$ con $t\neq s$ solo si $\{t,s\}=\{0,1\}$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente) induce $\hat h:[0,1]/{\sim}\to S^1$ continua y biyectiva. Falta ver que $\hat h^{-1}$ es continua, o sea, que $\hat h$ lleva cerrados en cerrados. Si $C$ es cerrado en el cociente, $q^{-1}(C)$ es cerrado en $[0,1]$ (su complemento es $q^{-1}$ del complemento de $C$), luego compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). Entonces $\hat h(C)=h(q^{-1}(C))$ es la imagen continua de un compacto, que es compacta, y un compacto de un espacio métrico es cerrado ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)).
 
 ∎
 
@@ -173,7 +173,7 @@ $$
 \Phi(x,y)=\bigl((R+r\cos2\pi y)\cos2\pi x,\ (R+r\cos2\pi y)\operatorname{sen}2\pi x,\ r\operatorname{sen}2\pi y\bigr),\qquad 0<r<R.\tag{5.5}
 $$
 
-**Demostración · [Proposición 5.17](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-toro).** Sea $e(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$ y $h(x,y)=(e(x),e(y))\in S^1\times S^1$. Por la propiedad universal del producto, $h$ es continua. Es sobreyectiva, y como $e(t)=e(s)$ con $t,s\in[0,1]$ solo si $t=s$ o $\{t,s\}=\{0,1\}$, se tiene $h(x,y)=h(x',y')$ exactamente cuando $(x,y)\sim(x',y')$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente), $h$ induce una biyección continua $\hat h:T\to S^1\times S^1$. Es cerrada por el mismo argumento de la [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo): un cerrado $C$ de $T$ tiene preimagen cerrada en $I^2$, compacta por Heine-Borel en $\mathbb R^2$, y su imagen por $h$ es compacta y por lo tanto cerrada en $S^1\times S^1\subseteq\mathbb R^4$. Para $\Phi$ es igual: es continua, $\Phi(x,y)=\Phi(x',y')$ exactamente cuando $(x,y)\sim(x',y')$ (porque $R+r\cos2\pi y>0$ determina $e(x)$, y la altura y el radio determinan $e(y)$), e induce una biyección continua y cerrada del toro en su imagen. $\blacksquare$
+**Demostración · [Proposición 5.17](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-toro).** Sea $e(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$ y $h(x,y)=(e(x),e(y))\in S^1\times S^1$. Por la propiedad universal del producto, $h$ es continua. Es sobreyectiva, y como $e(t)=e(s)$ con $t,s\in[0,1]$ solo si $t=s$ o $\{t,s\}=\{0,1\}$, se tiene $h(x,y)=h(x',y')$ exactamente cuando $(x,y)\sim(x',y')$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente), $h$ induce una biyección continua $\hat h:T\to S^1\times S^1$. Es cerrada por el mismo argumento de la [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo): un cerrado $C$ de $T$ tiene preimagen cerrada en $I^2$, compacta por Heine-Borel en $\mathbb R^2$, y su imagen por $h$ es compacta y por lo tanto cerrada en $S^1\times S^1\subseteq\mathbb R^4$. Para $\Phi$ es igual: es continua, $\Phi(x,y)=\Phi(x',y')$ exactamente cuando $(x,y)\sim(x',y')$ (porque $R+r\cos2\pi y>0$ determina $e(x)$, y la altura y el radio determinan $e(y)$), e induce una biyección continua y cerrada del toro en su imagen.
 
 ∎
 
@@ -299,7 +299,7 @@ El primer axioma es el que hace que las sucesiones basten para describir la topo
 
 **Demostración · [Proposición 5.19](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-sucesiones-bastan).** (⇐) Vale en cualquier espacio: si $a_n\to x$ con $a_n\in A$, todo abierto que contiene a $x$ contiene la cola de la sucesión, y por lo tanto puntos de $A$; eso es $x\in\overline A$ ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)).
 
-(⇒) Sea $\{B_1,B_2,\dots\}$ una base local numerable en $x$ y $V_n=B_1\cap\cdots\cap B_n$, que son abiertos, contienen a $x$ y están encajados. Como $x\in\overline A$, cada $V_n$ corta a $A$: elige $a_n\in V_n\cap A$. Si $U$ es un abierto con $x\in U$, hay un $k$ con $B_k\subseteq U$, y para $n\ge k$ se tiene $a_n\in V_n\subseteq V_k\subseteq B_k\subseteq U$. Así $a_n\to x$. $\blacksquare$
+(⇒) Sea $\{B_1,B_2,\dots\}$ una base local numerable en $x$ y $V_n=B_1\cap\cdots\cap B_n$, que son abiertos, contienen a $x$ y están encajados. Como $x\in\overline A$, cada $V_n$ corta a $A$: elige $a_n\in V_n\cap A$. Si $U$ es un abierto con $x\in U$, hay un $k$ con $B_k\subseteq U$, y para $n\ge k$ se tiene $a_n\in V_n\subseteq V_k\subseteq B_k\subseteq U$. Así $a_n\to x$.
 
 ∎
 
@@ -319,7 +319,7 @@ Sin el primer axioma esto puede fallar. Lo que da el segundo:
 
 (b) Sea $\mathcal U$ un cubrimiento por abiertos. Sea $N$ el conjunto de los $n$ tales que $B_n$ está dentro de algún elemento de $\mathcal U$, y para cada $n\in N$ elige uno, $U_n\supseteq B_n$. La familia $\{U_n\}_{n\in N}$ es numerable y cubre: si $x\in X$, está en algún $U\in\mathcal U$ y hay un $B_n$ con $x\in B_n\subseteq U$; entonces $n\in N$ y $x\in B_n\subseteq U_n$.
 
-(c) Si $A\subseteq X$, los conjuntos $B_n\cap A$ son abiertos de la topología relativa y forman una base de ella: un abierto relativo es $U\cap A$ con $U$ abierto, $U=\bigcup_{n\in N'}B_n$, y $U\cap A=\bigcup_{n\in N'}(B_n\cap A)$. $\blacksquare$
+(c) Si $A\subseteq X$, los conjuntos $B_n\cap A$ son abiertos de la topología relativa y forman una base de ella: un abierto relativo es $U\cap A$ con $U$ abierto, $U=\bigcup_{n\in N'}B_n$, y $U\cap A=\bigcup_{n\in N'}(B_n\cap A)$.
 
 ∎
 
@@ -355,7 +355,7 @@ $$
 d(y,x)\le d(y,d_k)+d(d_k,x)<\tfrac1m+\tfrac1m=\tfrac2m,\tag{5.7}
 $$
 
-así que $B(d_k,\tfrac1m)\subseteq B(x,\tfrac2m)\subseteq U$. $\blacksquare$
+así que $B(d_k,\tfrac1m)\subseteq B(x,\tfrac2m)\subseteq U$.
 
 ∎
 
@@ -363,7 +363,7 @@ así que $B(d_k,\tfrac1m)\subseteq B(x,\tfrac2m)\subseteq U$. $\blacksquare$
 
 **Corolario 5.24** (la recta de Sorgenfrey no es metrizable). No hay ninguna métrica en $\mathbb R$ cuya topología sea la de $\mathbb R_\ell$.
 
-**Demostración · [Corolario 5.24](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-sorgenfrey-no-metrizable).** $\mathbb R_\ell$ es separable y no es segundo numerable ([Observación 5.22](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-zoo-sorgenfrey)). Si viniera de una métrica, el [Teorema 5.23](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-metrico-separable) lo haría segundo numerable. $\blacksquare$
+**Demostración · [Corolario 5.24](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-sorgenfrey-no-metrizable).** $\mathbb R_\ell$ es separable y no es segundo numerable ([Observación 5.22](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-zoo-sorgenfrey)). Si viniera de una métrica, el [Teorema 5.23](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-metrico-separable) lo haría segundo numerable.
 
 ∎
 

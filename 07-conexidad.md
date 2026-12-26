@@ -41,7 +41,7 @@ La definición dice «no existe», lo que es difícil de verificar directamente.
 
 (b ⇒ c) Si $f:X\to\{0,1\}$ es continua, $f^{-1}(\{0\})$ es abierto, porque $\{0\}$ es abierto en la discreta, y cerrado, porque $\{0\}$ también es cerrado. Por (b) es $\varnothing$ o $X$, y $f$ vale constantemente $1$ o $0$.
 
-(c ⇒ a) Si $U$, $V$ fueran una separación, la función que vale $0$ en $U$ y $1$ en $V$ sería continua (las preimágenes de $\varnothing$, $\{0\}$, $\{1\}$ y $\{0,1\}$ son $\varnothing$, $U$, $V$ y $X$, abiertos) y no constante. $\blacksquare$
+(c ⇒ a) Si $U$, $V$ fueran una separación, la función que vale $0$ en $U$ y $1$ en $V$ sería continua (las preimágenes de $\varnothing$, $\{0\}$, $\{1\}$ y $\{0,1\}$ son $\varnothing$, $U$, $V$ y $X$, abiertos) y no constante.
 
 ∎
 
@@ -71,7 +71,7 @@ $$
 
 *$s\in A$.* $A$ es cerrado en $I$, así que $A=F\cap I$ con $F$ cerrado en $\mathbb R$, y $A\cap[a,b]=F\cap[a,b]$ es cerrado en $\mathbb R$; un cerrado acotado y no vacío contiene su supremo. Por eso $s\in A$, y $s<b$ porque $b\notin A$.
 
-*Contradicción.* $A$ es abierto en $I$: hay $\delta>0$ con $(s-\delta,s+\delta)\cap I\subseteq A$. Si $0<t<\min(\delta,\,b-s)$, el punto $s+t$ está en $[a,b]\subseteq I$, luego en $A\cap[a,b]$, y es mayor que $s$. Esto contradice que $s$ sea el supremo. Entonces $B=\varnothing$, $A=I$, y por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias) $I$ es conexo. $\blacksquare$
+*Contradicción.* $A$ es abierto en $I$: hay $\delta>0$ con $(s-\delta,s+\delta)\cap I\subseteq A$. Si $0<t<\min(\delta,\,b-s)$, el punto $s+t$ está en $[a,b]\subseteq I$, luego en $A\cap[a,b]$, y es mayor que $s$. Esto contradice que $s$ sea el supremo. Entonces $B=\varnothing$, $A=I$, y por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias) $I$ es conexo.
 
 ∎
 
@@ -95,13 +95,13 @@ $$
 
 **Teorema 7.10** (imagen continua de un conexo). Si $X$ es conexo y $f:X\to Y$ es continua, entonces $f(X)$ es conexo.
 
-**Demostración · [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen).** La función $f$, vista como $X\to f(X)$ con la topología relativa, es continua y sobreyectiva ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)). Sea $g:f(X)\to\{0,1\}$ continua. La composición $g\circ f:X\to\{0,1\}$ es continua y, como $X$ es conexo, constante. Como todo punto de $f(X)$ es de la forma $f(x)$, $g$ es constante. Por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias), $f(X)$ es conexo. $\blacksquare$
+**Demostración · [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen).** La función $f$, vista como $X\to f(X)$ con la topología relativa, es continua y sobreyectiva ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)). Sea $g:f(X)\to\{0,1\}$ continua. La composición $g\circ f:X\to\{0,1\}$ es continua y, como $X$ es conexo, constante. Como todo punto de $f(X)$ es de la forma $f(x)$, $g$ es constante. Por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias), $f(X)$ es conexo.
 
 ∎
 
 **Corolario 7.11** (valor intermedio generalizado). Si $X$ es conexo, $f:X\to\mathbb R$ es continua, $a,b\in X$ y $f(a)<r<f(b)$, entonces existe $c\in X$ con $f(c)=r$.
 
-**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi).** $f(X)$ es conexo en $\mathbb R$, luego es un intervalo por el [Teorema 7.6](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-intervalos); contiene a $f(a)$ y a $f(b)$, así que contiene a $r$. $\blacksquare$
+**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi).** $f(X)$ es conexo en $\mathbb R$, luego es un intervalo por el [Teorema 7.6](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-intervalos); contiene a $f(a)$ y a $f(b)$, así que contiene a $r$.
 
 ∎
 
@@ -111,7 +111,7 @@ Tres consecuencias inmediatas. La conexidad es una **propiedad topológica**: un
 
 **Corolario 7.12** (punto fijo en el intervalo). Toda función continua $f:[0,1]\to[0,1]$ tiene un punto fijo.
 
-**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-punto-fijo).** Sea $g(x)=f(x)-x$, continua. Como $f$ toma valores en $[0,1]$, $g(0)=f(0)\ge0$ y $g(1)=f(1)-1\le0$. Si alguno es $0$, ya está; si no, $g(0)>0>g(1)$ y el [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi) da $c$ con $g(c)=0$, es decir, $f(c)=c$. $\blacksquare$
+**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-punto-fijo).** Sea $g(x)=f(x)-x$, continua. Como $f$ toma valores en $[0,1]$, $g(0)=f(0)\ge0$ y $g(1)=f(1)-1\le0$. Si alguno es $0$, ya está; si no, $g(0)>0>g(1)$ y el [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi) da $c$ con $g(c)=0$, es decir, $f(c)=c$.
 
 ∎
 
@@ -205,13 +205,13 @@ f(x) = 0,5 + 0,45 sen(10x):  g(0) = +0.5000   g(1) = -0.7448
 
 **Lema 7.13** (unión de conexos con un punto común). Si $\{A_\alpha\}$ es una familia de subconjuntos conexos de $X$ y todos contienen un punto $p$, entonces $\bigcup_\alpha A_\alpha$ es conexo.
 
-**Demostración · [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union).** Sea $f:\bigcup_\alpha A_\alpha\to\{0,1\}$ continua. Su restricción a cada $A_\alpha$ es continua y, como $A_\alpha$ es conexo, constante; como $p\in A_\alpha$, esa constante es $f(p)$. Entonces $f\equiv f(p)$ en toda la unión. $\blacksquare$
+**Demostración · [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union).** Sea $f:\bigcup_\alpha A_\alpha\to\{0,1\}$ continua. Su restricción a cada $A_\alpha$ es continua y, como $A_\alpha$ es conexo, constante; como $p\in A_\alpha$, esa constante es $f(p)$. Entonces $f\equiv f(p)$ en toda la unión.
 
 ∎
 
 **Lema 7.14** (entre un conexo y su clausura). Si $A\subseteq X$ es conexo y $A\subseteq B\subseteq\overline A$, entonces $B$ es conexo. En particular, $\overline A$ es conexo.
 
-**Demostración · [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura).** Sea $f:B\to\{0,1\}$ continua. En $A$ es constante, digamos igual a $c$. El conjunto $f^{-1}(c)$ es cerrado en $B$ y contiene a $A$, así que contiene a la clausura de $A$ en $B$, que es $\overline A\cap B=B$. Luego $f\equiv c$. $\blacksquare$
+**Demostración · [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura).** Sea $f:B\to\{0,1\}$ continua. En $A$ es constante, digamos igual a $c$. El conjunto $f^{-1}(c)$ es cerrado en $B$ y contiene a $A$, así que contiene a la clausura de $A$ en $B$, que es $\overline A\cap B=B$. Luego $f\equiv c$.
 
 ∎
 
@@ -219,7 +219,7 @@ Diremos que $x\sim y$ si hay un conexo que contiene a los dos. La relación es r
 
 **Teorema 7.15** (las componentes). Sea $C(x)$ la componente de $x$. Entonces $C(x)$ es la unión de todos los conexos que contienen a $x$; es conexa y es el conexo más grande que contiene a $x$; es cerrada; y las componentes forman una partición de $X$ en la que cada conexo cae dentro de una sola.
 
-**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes).** Por definición, $y\in C(x)$ si y solo si algún conexo contiene a $x$ y a $y$, es decir, si $y$ está en la unión de los conexos que contienen a $x$. Esa unión es conexa por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union) (todos contienen a $x$) y contiene a cualquier otro conexo que contenga a $x$: es el más grande. Por el [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura), $\overline{C(x)}$ es conexo y contiene a $x$, así que $\overline{C(x)}\subseteq C(x)$: es cerrada. Las clases de una equivalencia forman una partición, y un conexo $D$ con un punto $x$ queda dentro de $C(x)$. $\blacksquare$
+**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes).** Por definición, $y\in C(x)$ si y solo si algún conexo contiene a $x$ y a $y$, es decir, si $y$ está en la unión de los conexos que contienen a $x$. Esa unión es conexa por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union) (todos contienen a $x$) y contiene a cualquier otro conexo que contenga a $x$: es el más grande. Por el [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura), $\overline{C(x)}$ es conexo y contiene a $x$, así que $\overline{C(x)}\subseteq C(x)$: es cerrada. Las clases de una equivalencia forman una partición, y un conexo $D$ con un punto $x$ queda dentro de $C(x)$.
 
 ∎
 
@@ -241,7 +241,7 @@ Un homeomorfismo lleva componentes en componentes, así que **el número de comp
 
 **Proposición 7.17** (por caminos implica conexo). Todo espacio conexo por caminos es conexo.
 
-**Demostración · [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo).** Fija $p\in X$ (si $X$ es vacío no hay nada que probar). Para cada $x$ elige un camino $\gamma_x$ de $p$ a $x$. Su imagen $\gamma_x([0,1])$ es conexa por el [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen) y contiene a $p$ y a $x$. Entonces $X=\bigcup_x\gamma_x([0,1])$ es conexo por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union). $\blacksquare$
+**Demostración · [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo).** Fija $p\in X$ (si $X$ es vacío no hay nada que probar). Para cada $x$ elige un camino $\gamma_x$ de $p$ a $x$. Su imagen $\gamma_x([0,1])$ es conexa por el [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen) y contiene a $p$ y a $x$. Entonces $X=\bigcup_x\gamma_x([0,1])$ es conexo por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union).
 
 ∎
 
@@ -267,7 +267,7 @@ La idea: $S$ está entre $G$ y su clausura, así que es conexo; un camino que ll
 
 *No conexo por caminos.* Supón que $\gamma=(x,y):[0,1]\to S$ es un camino con $\gamma(0)\in L$ y $\gamma(1)=(1,\operatorname{sen}1)$. El conjunto $L=S\cap(\{0\}\times\mathbb R)$ es cerrado en $S$, así que $\gamma^{-1}(L)$ es cerrado en $[0,1]$ y contiene su supremo $t_0$: $\gamma(t_0)\in L$, $t_0<1$ y, para $t>t_0$, $\gamma(t)\in G$, es decir, $x(t)>0$ e $y(t)=\operatorname{sen}(1/x(t))$.
 
-Por la continuidad de $y$ en $t_0$ hay $\delta>0$ tal que $|y(t)-y(t_0)|<\tfrac12$ para $t_0\le t\le t_0+\delta$. Fija $u\in(t_0,t_0+\delta]$, con $u\le1$. La función $x$ es continua en $[t_0,u]$, vale $0$ en $t_0$ y $x(u)>0$; por el valor intermedio toma todos los valores de $[0,x(u)]$. Elige $n$ tan grande que $p=1/(\pi/2+2\pi n)$ y $m=1/(3\pi/2+2\pi n)$ estén en $(0,x(u))$. Hay $s_1,s_2\in(t_0,u]$ con $x(s_1)=p$ y $x(s_2)=m$, y entonces $y(s_1)=1$ e $y(s_2)=-1$. Pero los dos valores están a menos de $\tfrac12$ de $y(t_0)$, así que $2=|y(s_1)-y(s_2)|<1$. Contradicción. $\blacksquare$
+Por la continuidad de $y$ en $t_0$ hay $\delta>0$ tal que $|y(t)-y(t_0)|<\tfrac12$ para $t_0\le t\le t_0+\delta$. Fija $u\in(t_0,t_0+\delta]$, con $u\le1$. La función $x$ es continua en $[t_0,u]$, vale $0$ en $t_0$ y $x(u)>0$; por el valor intermedio toma todos los valores de $[0,x(u)]$. Elige $n$ tan grande que $p=1/(\pi/2+2\pi n)$ y $m=1/(3\pi/2+2\pi n)$ estén en $(0,x(u))$. Hay $s_1,s_2\in(t_0,u]$ con $x(s_1)=p$ y $x(s_2)=m$, y entonces $y(s_1)=1$ e $y(s_2)=-1$. Pero los dos valores están a menos de $\tfrac12$ de $y(t_0)$, así que $2=|y(s_1)-y(s_2)|<1$. Contradicción.
 
 ∎
 
@@ -299,7 +299,7 @@ Es conexo por caminos: de $(1/n,y)$ se baja a $(1/n,0)$, se va por la base hasta
 
 **Proposición 7.22** (el peine falla cerca del diente del cero). Si $0<y\le1$, el peine $P$ no es localmente conexo en $(0,y)$.
 
-**Demostración · [Proposición 7.22](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-peine-local).** Sea $W=P\cap B((0,y),y/2)$, una vecindad abierta de $(0,y)$ en $P$. Todos sus puntos tienen altura mayor que $y/2>0$, así que no toca la base: $W$ solo tiene puntos de los dientes $x=0$ y $x=1/n$. Sea $V\subseteq W$ una vecindad abierta de $(0,y)$. Como $(1/n,y)\to(0,y)$, hay un $n$ con $(1/n,y)\in V$. Elige $c$ con $1/(n+1)<c<1/n$: ningún punto de $W$ tiene abscisa $c$. Entonces $V\cap\{x<c\}$ y $V\cap\{x>c\}$ son abiertos en $V$, disjuntos, cubren $V$ y contienen a $(0,y)$ y a $(1/n,y)$. $V$ no es conexo. $\blacksquare$
+**Demostración · [Proposición 7.22](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-peine-local).** Sea $W=P\cap B((0,y),y/2)$, una vecindad abierta de $(0,y)$ en $P$. Todos sus puntos tienen altura mayor que $y/2>0$, así que no toca la base: $W$ solo tiene puntos de los dientes $x=0$ y $x=1/n$. Sea $V\subseteq W$ una vecindad abierta de $(0,y)$. Como $(1/n,y)\to(0,y)$, hay un $n$ con $(1/n,y)\in V$. Elige $c$ con $1/(n+1)<c<1/n$: ningún punto de $W$ tiene abscisa $c$. Entonces $V\cap\{x<c\}$ y $V\cap\{x>c\}$ son abiertos en $V$, disjuntos, cubren $V$ y contienen a $(0,y)$ y a $(1/n,y)$. $V$ no es conexo.
 
 ∎
 
@@ -317,7 +317,7 @@ Es conexo por caminos: de $(1/n,y)$ se baja a $(1/n,0)$, se va por la base hasta
 
 **Demostración · [Teorema 7.23](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes-abiertas).** Sea $x\in C$, una componente. Por la conexidad local hay una vecindad abierta conexa $V$ de $x$, que está en $C$ por el [Teorema 7.15](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes). Luego $C$ es abierta.
 
-Si $X$ es localmente conexo por caminos, el mismo argumento con una vecindad conexa por caminos muestra que cada componente por caminos $P(x)$ es abierta. Su complemento es la unión de las otras componentes por caminos, también abierto, así que $P(x)$ es abierta y cerrada. Por la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo), $P(x)$ es conexa y $P(x)\subseteq C(x)$; y $P(x)\cap C(x)=P(x)$ es abierto y cerrado en el conexo $C(x)$ y no vacío, así que es todo $C(x)$. $\blacksquare$
+Si $X$ es localmente conexo por caminos, el mismo argumento con una vecindad conexa por caminos muestra que cada componente por caminos $P(x)$ es abierta. Su complemento es la unión de las otras componentes por caminos, también abierto, así que $P(x)$ es abierta y cerrada. Por la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo), $P(x)$ es conexa y $P(x)\subseteq C(x)$; y $P(x)\cap C(x)=P(x)$ es abierto y cerrado en el conexo $C(x)$ y no vacío, así que es todo $C(x)$.
 
 ∎
 
@@ -333,13 +333,13 @@ Un homeomorfismo $h:X\to Y$ se restringe a un homeomorfismo $X\setminus\{p\}\to 
 
 **Lema 7.25** (el plano sin un punto). Para todo $p\in\mathbb R^2$, el conjunto $\mathbb R^2\setminus\{p\}$ es conexo por caminos.
 
-**Demostración · [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto).** Sean $x$, $y$ distintos de $p$. Si el segmento $[x,y]$ no pasa por $p$, sirve. Si pasa, $x$, $y$ y $p$ están en una recta $\ell$; elige $q\notin\ell$. El segmento $[x,q]$ corta a $\ell$ solo en $x\neq p$, y $[q,y]$ solo en $y\neq p$, así que el camino que recorre $[x,q]$ y luego $[q,y]$ evita a $p$. $\blacksquare$
+**Demostración · [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto).** Sean $x$, $y$ distintos de $p$. Si el segmento $[x,y]$ no pasa por $p$, sirve. Si pasa, $x$, $y$ y $p$ están en una recta $\ell$; elige $q\notin\ell$. El segmento $[x,q]$ corta a $\ell$ solo en $x\neq p$, y $[q,y]$ solo en $y\neq p$, así que el camino que recorre $[x,q]$ y luego $[q,y]$ evita a $p$.
 
 ∎
 
 **Teorema 7.26** (ℝ y ℝ² no son homeomorfos). No existe un homeomorfismo entre $\mathbb R$ y $\mathbb R^2$.
 
-**Demostración · [Teorema 7.26](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-r-r2).** Si $h:\mathbb R\to\mathbb R^2$ fuera un homeomorfismo, también lo sería su restricción $\mathbb R\setminus\{0\}\to\mathbb R^2\setminus\{h(0)\}$. El segundo es conexo por el [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto) y la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo); el primero no, porque $(-\infty,0)$ y $(0,\infty)$ lo separan. La conexidad es una propiedad topológica: contradicción. $\blacksquare$
+**Demostración · [Teorema 7.26](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-r-r2).** Si $h:\mathbb R\to\mathbb R^2$ fuera un homeomorfismo, también lo sería su restricción $\mathbb R\setminus\{0\}\to\mathbb R^2\setminus\{h(0)\}$. El segundo es conexo por el [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto) y la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo); el primero no, porque $(-\infty,0)$ y $(0,\infty)$ lo separan. La conexidad es una propiedad topológica: contradicción.
 
 ∎
 

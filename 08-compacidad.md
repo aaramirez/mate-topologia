@@ -43,7 +43,7 @@ La idea: los complementos de un cubrimiento son cerrados con intersección vací
 
 (⇒) Sea $\{F_i\}$ con la PIF y supón $\bigcap_iF_i=\varnothing$. Entonces $\{U_i\}$ es un cubrimiento abierto, y por la compacidad hay $U_{i_1},\dots,U_{i_n}$ que cubren; es decir, $F_{i_1}\cap\cdots\cap F_{i_n}=\varnothing$, contra la PIF.
 
-(⇐) Sea $\{U_i\}$ un cubrimiento abierto sin subcubrimiento finito. Los cerrados $F_i=X\setminus U_i$ tienen la PIF (ninguna subfamilia finita de los $U_i$ cubre) e intersección vacía (los $U_i$ cubren), contra la hipótesis. $\blacksquare$
+(⇐) Sea $\{U_i\}$ un cubrimiento abierto sin subcubrimiento finito. Los cerrados $F_i=X\setminus U_i$ tienen la PIF (ninguna subfamilia finita de los $U_i$ cubre) e intersección vacía (los $U_i$ cubren), contra la hipótesis.
 
 ∎
 
@@ -63,7 +63,7 @@ En $(0,1)$ los cerrados relativos $(0,1/n]$ están encajados y su intersección 
 
 **Teorema 8.7** (imagen continua de un compacto). Si $X$ es compacto y $f:X\to Y$ es continua, entonces $f(X)$ es compacto.
 
-**Demostración · [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen).** Sea $\{V_i\}$ una familia de abiertos de $Y$ cuya unión contiene a $f(X)$. Los $f^{-1}(V_i)$ son abiertos y cubren $X$; finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_n})$, bastan. Entonces $f(X)\subseteq V_{i_1}\cup\cdots\cup V_{i_n}$. $\blacksquare$
+**Demostración · [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen).** Sea $\{V_i\}$ una familia de abiertos de $Y$ cuya unión contiene a $f(X)$. Los $f^{-1}(V_i)$ son abiertos y cubren $X$; finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_n})$, bastan. Entonces $f(X)\subseteq V_{i_1}\cup\cdots\cup V_{i_n}$.
 
 ∎
 
@@ -75,7 +75,7 @@ Con $Y=\mathbb R$, $f(X)$ es un compacto de la recta, cerrado y acotado por el [
 
 **Proposición 8.9** (cerrado dentro de compacto). Todo cerrado $F$ de un espacio compacto $X$ es compacto.
 
-**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado).** Sea $\{U_i\}$ una familia de abiertos de $X$ que cubre $F$. Añadiendo el abierto $X\setminus F$ se obtiene un cubrimiento de $X$, que tiene un subcubrimiento finito. Quitando $X\setminus F$, que no tiene puntos de $F$, quedan finitos $U_i$ que cubren $F$. $\blacksquare$
+**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado).** Sea $\{U_i\}$ una familia de abiertos de $X$ que cubre $F$. Añadiendo el abierto $X\setminus F$ se obtiene un cubrimiento de $X$, que tiene un subcubrimiento finito. Quitando $X\setminus F$, que no tiene puntos de $F$, quedan finitos $U_i$ que cubren $F$.
 
 ∎
 
@@ -83,13 +83,13 @@ Con $Y=\mathbb R$, $f(X)$ es un compacto de la recta, cerrado y acotado por el [
 
 La idea: Hausdorff separa a $x$ de cada punto de $K$; la compacidad deja quedarse con finitos de esos pares, y finitos abiertos se pueden intersecar.
 
-**Demostración · [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar).** Para cada $y\in K$, como $y\neq x$, hay abiertos disjuntos $U_y\ni x$ y $V_y\ni y$. Los $V_y$ cubren $K$, así que finitos $V_{y_1},\dots,V_{y_n}$ bastan. Sean $U=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto por ser intersección finita, y $V=V_{y_1}\cup\cdots\cup V_{y_n}\supseteq K$. Si un punto estuviera en $U$ y en $V$, estaría en algún $V_{y_j}$ y en $U_{y_j}$, que son disjuntos. $\blacksquare$
+**Demostración · [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar).** Para cada $y\in K$, como $y\neq x$, hay abiertos disjuntos $U_y\ni x$ y $V_y\ni y$. Los $V_y$ cubren $K$, así que finitos $V_{y_1},\dots,V_{y_n}$ bastan. Sean $U=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto por ser intersección finita, y $V=V_{y_1}\cup\cdots\cup V_{y_n}\supseteq K$. Si un punto estuviera en $U$ y en $V$, estaría en algún $V_{y_j}$ y en $U_{y_j}$, que son disjuntos.
 
 ∎
 
 **Teorema 8.11** (compacto en Hausdorff es cerrado). En un espacio de Hausdorff, todo compacto es cerrado.
 
-**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado).** Si $x\notin K$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da un abierto $U\ni x$ disjunto de $V\supseteq K$, así que $U\subseteq X\setminus K$. Entonces $X\setminus K$ es abierto. $\blacksquare$
+**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado).** Si $x\notin K$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da un abierto $U\ni x$ disjunto de $V\supseteq K$, así que $U\subseteq X\setminus K$. Entonces $X\setminus K$ es abierto.
 
 ∎
 
@@ -99,7 +99,7 @@ La hipótesis de Hausdorff hace falta: en la cofinita de $\mathbb R$ todo subcon
 
 **Corolario 8.12** (compacto Hausdorff es normal). Todo espacio compacto de Hausdorff es regular y normal.
 
-**Demostración · [Corolario 8.12](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-normal).** Sean $A$, $B$ cerrados disjuntos, compactos por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado). Para cada $a\in A$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da abiertos disjuntos $U_a\ni a$ y $V_a\supseteq B$. Finitos $U_{a_1},\dots,U_{a_m}$ cubren $A$; $U=\bigcup_jU_{a_j}$ y $V=\bigcap_jV_{a_j}$ son abiertos disjuntos con $A\subseteq U$ y $B\subseteq V$. Con $A=\{x\}$ sale la regularidad. $\blacksquare$
+**Demostración · [Corolario 8.12](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-normal).** Sean $A$, $B$ cerrados disjuntos, compactos por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado). Para cada $a\in A$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da abiertos disjuntos $U_a\ni a$ y $V_a\supseteq B$. Finitos $U_{a_1},\dots,U_{a_m}$ cubren $A$; $U=\bigcup_jU_{a_j}$ y $V=\bigcap_jV_{a_j}$ son abiertos disjuntos con $A\subseteq U$ y $B\subseteq V$. Con $A=\{x\}$ sale la regularidad.
 
 ∎
 
@@ -111,7 +111,7 @@ Para probar que una biyección es un homeomorfismo hay que revisar la continuida
 
 **Teorema 8.13** (biyección continua de compacto en Hausdorff). Si $X$ es compacto, $Y$ es Hausdorff y $f:X\to Y$ es continua y biyectiva, entonces $f$ es un homeomorfismo.
 
-**Demostración · [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo).** Basta ver que $f$ lleva cerrados en cerrados, porque $(f^{-1})^{-1}(C)=f(C)$. Si $C\subseteq X$ es cerrado, es compacto por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado); $f(C)$ es compacto por el [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen), y cerrado en $Y$ por el [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado). $\blacksquare$
+**Demostración · [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo).** Basta ver que $f$ lleva cerrados en cerrados, porque $(f^{-1})^{-1}(C)=f(C)$. Si $C\subseteq X$ es cerrado, es compacto por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado); $f(C)$ es compacto por el [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen), y cerrado en $Y$ por el [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado).
 
 ∎
 
@@ -137,7 +137,7 @@ El mismo teorema da, gratis, que el toro como cociente del cuadrado es homeomorf
 
 La idea: cada punto de la fibra tiene una caja dentro de $N$; la fibra es compacta, así que bastan finitas cajas, y la intersección de sus anchos sigue siendo un abierto.
 
-**Demostración · [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo).** Para cada $y\in Y$, $(x_0,y)\in N$, y por la definición de la topología producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) hay abiertos $U_y\ni x_0$ y $V_y\ni y$ con $U_y\times V_y\subseteq N$. Los $V_y$ cubren $Y$, que es compacto: bastan $V_{y_1},\dots,V_{y_n}$. Sea $W=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto y con $x_0\in W$. Si $(x,y)\in W\times Y$, entonces $y\in V_{y_j}$ para algún $j$ y $x\in U_{y_j}$, así que $(x,y)\in U_{y_j}\times V_{y_j}\subseteq N$. $\blacksquare$
+**Demostración · [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo).** Para cada $y\in Y$, $(x_0,y)\in N$, y por la definición de la topología producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) hay abiertos $U_y\ni x_0$ y $V_y\ni y$ con $U_y\times V_y\subseteq N$. Los $V_y$ cubren $Y$, que es compacto: bastan $V_{y_1},\dots,V_{y_n}$. Sea $W=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto y con $x_0\in W$. Si $(x,y)\in W\times Y$, entonces $y\in V_{y_j}$ para algún $j$ y $x\in U_{y_j}$, así que $(x,y)\in U_{y_j}\times V_{y_j}\subseteq N$.
 
 ∎
 
@@ -155,7 +155,7 @@ Sin compacidad falla: $N=\{(x,y):|xy|<1\}$ es abierto en $\mathbb R\times\mathbb
 
 **Teorema 8.16** (producto de dos compactos). Si $X$ e $Y$ son compactos, $X\times Y$ es compacto.
 
-**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-producto).** Sea $\mathcal A$ un cubrimiento abierto de $X\times Y$. Para cada $x\in X$, la fibra $\{x\}\times Y$ es homeomorfa a $Y$, luego compacta, y finitos $A_1,\dots,A_m\in\mathcal A$ la cubren. Su unión $N_x$ es un abierto que contiene a la fibra, y el [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo) da un abierto $W_x\ni x$ con $W_x\times Y\subseteq N_x$: el tubo se cubre con finitos elementos de $\mathcal A$. Los $W_x$ cubren $X$, que es compacto: bastan $W_{x_1},\dots,W_{x_k}$. Entonces $X\times Y=\bigcup_jW_{x_j}\times Y$ se cubre con finitos elementos de $\mathcal A$ por cada $j$, en total finitos. $\blacksquare$
+**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-producto).** Sea $\mathcal A$ un cubrimiento abierto de $X\times Y$. Para cada $x\in X$, la fibra $\{x\}\times Y$ es homeomorfa a $Y$, luego compacta, y finitos $A_1,\dots,A_m\in\mathcal A$ la cubren. Su unión $N_x$ es un abierto que contiene a la fibra, y el [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo) da un abierto $W_x\ni x$ con $W_x\times Y\subseteq N_x$: el tubo se cubre con finitos elementos de $\mathcal A$. Los $W_x$ cubren $X$, que es compacto: bastan $W_{x_1},\dots,W_{x_k}$. Entonces $X\times Y=\bigcup_jW_{x_j}\times Y$ se cubre con finitos elementos de $\mathcal A$ por cada $j$, en total finitos.
 
 ∎
 
@@ -193,7 +193,7 @@ $\mathbb R^n$ lo es (las bolas cerradas son compactas) aunque no sea compacto, y
 
 (c) Si $X$ es Hausdorff y localmente compacto, dos puntos de $X$ se separan dentro de $X$. Para $x\in X$ e $\infty$: hay un compacto $C$ que contiene una vecindad abierta $U$ de $x$; $C$ es cerrado por el [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado), y $U$ y $X^*\setminus C$ son abiertos disjuntos. Al revés, si $X^*$ es Hausdorff, su subespacio $X$ también, y para $x\in X$ hay abiertos disjuntos $U\ni x$ y $X^*\setminus C\ni\infty$; entonces $U\subseteq C$ y $X$ es localmente compacto en $x$.
 
-(d) Una vecindad $X^*\setminus C$ de $\infty$ corta a $X$, porque $C\neq X$ cuando $X$ no es compacto. $\blacksquare$
+(d) Una vecindad $X^*\setminus C$ de $\infty$ corta a $X$, porque $C\neq X$ cuando $X$ no es compacto.
 
 ∎
 
@@ -209,7 +209,7 @@ El hemisferio sur va al disco unidad, el ecuador queda fijo y los puntos cercano
 
 **Proposición 8.22** (la esfera es el plano más un punto). La función $\varphi:(\mathbb R^2)^*\to S^2$ dada por $\varphi=\sigma^{-1}$ en $\mathbb R^2$ y $\varphi(\infty)=N$ es un homeomorfismo.
 
-**Demostración · [Proposición 8.22](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-esfera).** $\varphi$ es biyectiva porque $\sigma$ y $\sigma^{-1}$ son inversas entre $S^2\setminus\{N\}$ y $\mathbb R^2$. En $\mathbb R^2$, que es abierto en $(\mathbb R^2)^*$, es continua por estar dada por funciones racionales con denominador positivo. En $\infty$: una vecindad de $N$ en $S^2$ contiene un casquete $\{p\in S^2: z>1-\varepsilon\}$, y como la altura de $\sigma^{-1}(w)$ es $(|w|^2-1)/(|w|^2+1)$, la preimagen del casquete es $\{\infty\}\cup\{w:|w|>R\}$ para un $R$; es $(\mathbb R^2)^*\setminus B[0,R]$, abierto porque la bola cerrada es compacta y cerrada. Entonces $\varphi$ es una biyección continua del compacto $(\mathbb R^2)^*$ en el Hausdorff $S^2$, y el [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo) termina. $\blacksquare$
+**Demostración · [Proposición 8.22](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-esfera).** $\varphi$ es biyectiva porque $\sigma$ y $\sigma^{-1}$ son inversas entre $S^2\setminus\{N\}$ y $\mathbb R^2$. En $\mathbb R^2$, que es abierto en $(\mathbb R^2)^*$, es continua por estar dada por funciones racionales con denominador positivo. En $\infty$: una vecindad de $N$ en $S^2$ contiene un casquete $\{p\in S^2: z>1-\varepsilon\}$, y como la altura de $\sigma^{-1}(w)$ es $(|w|^2-1)/(|w|^2+1)$, la preimagen del casquete es $\{\infty\}\cup\{w:|w|>R\}$ para un $R$; es $(\mathbb R^2)^*\setminus B[0,R]$, abierto porque la bola cerrada es compacta y cerrada. Entonces $\varphi$ es una biyección continua del compacto $(\mathbb R^2)^*$ en el Hausdorff $S^2$, y el [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo) termina.
 
 ∎
 

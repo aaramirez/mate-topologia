@@ -55,7 +55,7 @@ $$
 M^p\le\sum_{i=1}^n|x_i-y_i|^p\le nM^p,\qquad\text{y}\qquad M\le d_p(x,y)\le n^{1/p}M.
 $$
 
-Como $n^{1/p}=e^{(\ln n)/p}\to1$, el teorema del sándwich da $d_p(x,y)\to M$. $\blacksquare$
+Como $n^{1/p}=e^{(\ln n)/p}\to1$, el teorema del sándwich da $d_p(x,y)\to M$.
 
 ∎
 
@@ -89,7 +89,7 @@ La desigualdad triangular dice que desviarse por $y$ nunca acorta el camino. Que
 
 **Proposición 1.5** (d₁ y d∞ son métricas). $d_1$ y $d_\infty$ son métricas en $\mathbb R^n$.
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-d1-dinf).** (M1) y (M2) son inmediatas. Para (M3), en cada coordenada $|x_i-z_i|\le|x_i-y_i|+|y_i-z_i|$; sumando en $i$ sale la de $d_1$. Para $d_\infty$, cada término de la derecha es a lo sumo el máximo: $|x_i-z_i|\le d_\infty(x,y)+d_\infty(y,z)$ para todo $i$, y entonces también el máximo de la izquierda. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-d1-dinf).** (M1) y (M2) son inmediatas. Para (M3), en cada coordenada $|x_i-z_i|\le|x_i-y_i|+|y_i-z_i|$; sumando en $i$ sale la de $d_1$. Para $d_\infty$, cada término de la derecha es a lo sumo el máximo: $|x_i-z_i|\le d_\infty(x,y)+d_\infty(y,z)$ para todo $i$, y entonces también el máximo de la izquierda.
 
 ∎
 
@@ -161,7 +161,7 @@ La función $x\mapsto d(x,A)$ no cambia más rápido que la distancia. Vuelve en
 
 **Proposición 1.16** (la distancia a un conjunto cambia despacio). Para todo $A\ne\varnothing$ y todos $x,y\in X$, $|d(x,A)-d(y,A)|\le d(x,y)$.
 
-**Demostración · [Proposición 1.16](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-dist-lip).** Para cada $a\in A$, la desigualdad triangular da $d(x,A)\le d(x,a)\le d(x,y)+d(y,a)$. Así $d(x,A)-d(x,y)$ es una cota inferior de los números $d(y,a)$, y por lo tanto es menor o igual que su ínfimo: $d(x,A)-d(x,y)\le d(y,A)$. Intercambiando $x$ e $y$ sale la otra desigualdad, y juntas dan la del enunciado. $\blacksquare$
+**Demostración · [Proposición 1.16](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-dist-lip).** Para cada $a\in A$, la desigualdad triangular da $d(x,A)\le d(x,a)\le d(x,y)+d(y,a)$. Así $d(x,A)-d(x,y)$ es una cota inferior de los números $d(y,a)$, y por lo tanto es menor o igual que su ínfimo: $d(x,A)-d(x,y)\le d(y,A)$. Intercambiando $x$ e $y$ sale la otra desigualdad, y juntas dan la del enunciado.
 
 ∎
 
@@ -177,7 +177,7 @@ El radio puede depender del punto: cerca del borde, más chico. Y el nombre «bo
 
 La idea: un punto $y$ de la bola está a distancia $d(x,y)<r$ del centro, y le queda un margen $r-d(x,y)$ hasta el borde.
 
-**Demostración · [Proposición 1.18](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-bola-abierta).** Sea $y\in B(x,r)$ y $s=r-d(x,y)>0$. Si $z\in B(y,s)$, la desigualdad triangular da $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, así que $z\in B(x,r)$. Luego $B(y,s)\subseteq B(x,r)$. $\blacksquare$
+**Demostración · [Proposición 1.18](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-bola-abierta).** Sea $y\in B(x,r)$ y $s=r-d(x,y)>0$. Si $z\in B(y,s)$, la desigualdad triangular da $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, así que $z\in B(x,r)$. Luego $B(y,s)\subseteq B(x,r)$.
 
 ∎
 
@@ -195,7 +195,7 @@ La idea: un punto $y$ de la bola está a distancia $d(x,y)<r$ del centro, y le q
 
 (b) Si $x\in\bigcup_iU_i$, entonces $x\in U_j$ para algún $j$, y una bola $B(x,r)\subseteq U_j$ está también en la unión.
 
-(c) Si $x\in U_1\cap\dots\cap U_m$, cada $U_k$ da un $r_k>0$ con $B(x,r_k)\subseteq U_k$. Con $r=\min(r_1,\dots,r_m)>0$, la bola $B(x,r)$ está dentro de todas. $\blacksquare$
+(c) Si $x\in U_1\cap\dots\cap U_m$, cada $U_k$ da un $r_k>0$ con $B(x,r_k)\subseteq U_k$. Con $r=\min(r_1,\dots,r_m)>0$, la bola $B(x,r)$ está dentro de todas.
 
 ∎
 
@@ -240,7 +240,7 @@ La idea: si una bola cabe en $A$, cada punto de ella tiene una bola más chica d
 
 (b) $x\notin\overline A$ quiere decir que alguna bola $B(x,r)$ no corta a $A$, es decir, que $B(x,r)\subseteq X\setminus A$: eso es $x\in(X\setminus A)^\circ$. Por (a), ese conjunto es abierto, así que $\overline A$ es cerrado. Cada $a\in A$ está en todas sus bolas, así que $A\subseteq\overline A$. Si $F\supseteq A$ es cerrado, $X\setminus F$ es un abierto contenido en $X\setminus A$; por (a), $X\setminus F\subseteq(X\setminus A)^\circ=X\setminus\overline A$, y tomando complementos, $\overline A\subseteq F$.
 
-(c) Un punto de $\overline A$ que no está en $A^\circ$ tiene todas sus bolas cortando a $A$ y ninguna contenida en $A$, así que todas cortan también a $X\setminus A$; y al revés. Luego $\partial A=\overline A\cap(X\setminus A^\circ)$, intersección de dos cerrados. $\blacksquare$
+(c) Un punto de $\overline A$ que no está en $A^\circ$ tiene todas sus bolas cortando a $A$ y ninguna contenida en $A$, así que todas cortan también a $X\setminus A$; y al revés. Luego $\partial A=\overline A\cap(X\setminus A^\circ)$, intersección de dos cerrados.
 
 ∎
 
@@ -276,7 +276,7 @@ Son **topológicamente equivalentes** (*topologically equivalent*) si tienen los
 
 **Proposición 1.26** (las equivalentes tienen los mismos abiertos). Si $d$ y $d'$ cumplen [(1.4)](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#eq:top01-equiv), entonces $B_{d'}(x,cr)\subseteq B_d(x,r)\subseteq B_{d'}(x,Cr)$ para todo $x$ y todo $r>0$, y $d$ y $d'$ tienen los mismos abiertos.
 
-**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-equiv-abiertos).** Si $d'(x,y)<cr$, entonces $d(x,y)\le d'(x,y)/c<r$: es la primera inclusión. Si $d(x,y)<r$, entonces $d'(x,y)\le C\,d(x,y)<Cr$: es la segunda. Sea $U$ abierto para $d$ y $x\in U$: hay $B_d(x,r)\subseteq U$, y entonces $B_{d'}(x,cr)\subseteq U$, así que $U$ es abierto para $d'$. Con los papeles cambiados (de [(1.4)](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#eq:top01-equiv) sale $\tfrac1C d'\le d\le\tfrac1c d'$), todo abierto para $d'$ lo es para $d$. $\blacksquare$
+**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-equiv-abiertos).** Si $d'(x,y)<cr$, entonces $d(x,y)\le d'(x,y)/c<r$: es la primera inclusión. Si $d(x,y)<r$, entonces $d'(x,y)\le C\,d(x,y)<Cr$: es la segunda. Sea $U$ abierto para $d$ y $x\in U$: hay $B_d(x,r)\subseteq U$, y entonces $B_{d'}(x,cr)\subseteq U$, así que $U$ es abierto para $d'$. Con los papeles cambiados (de [(1.4)](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#eq:top01-equiv) sale $\tfrac1C d'\le d\le\tfrac1c d'$), todo abierto para $d'$ lo es para $d$.
 
 ∎
 
@@ -288,7 +288,7 @@ $$
 
 En particular, $d_1$, $d_2$ y $d_\infty$ son equivalentes, y también lo son todas las $d_p$, porque $d_\infty\le d_p\le n^{1/p}d_\infty$.
 
-**Demostración · [Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv).** Sean $a_i=|x_i-y_i|$ y $M=\max_ia_i$. Como la suma de los $a_i^2$ contiene a $M^2$, $d_2\ge M=d_\infty$. Como $\bigl(\sum a_i\bigr)^2=\sum a_i^2+\sum_{i\ne j}a_ia_j\ge\sum a_i^2$, $d_1\ge d_2$. Como cada $a_i\le M$, $d_1=\sum a_i\le nM$ y $d_2=\bigl(\sum a_i^2\bigr)^{1/2}\le(nM^2)^{1/2}=\sqrt n\,M$. La afirmación sobre $d_p$ es la desigualdad de la demostración de la [Proposición 1.2](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-p-infinito). $\blacksquare$
+**Demostración · [Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv).** Sean $a_i=|x_i-y_i|$ y $M=\max_ia_i$. Como la suma de los $a_i^2$ contiene a $M^2$, $d_2\ge M=d_\infty$. Como $\bigl(\sum a_i\bigr)^2=\sum a_i^2+\sum_{i\ne j}a_ia_j\ge\sum a_i^2$, $d_1\ge d_2$. Como cada $a_i\le M$, $d_1=\sum a_i\le nM$ y $d_2=\bigl(\sum a_i^2\bigr)^{1/2}\le(nM^2)^{1/2}=\sqrt n\,M$. La afirmación sobre $d_p$ es la desigualdad de la demostración de la [Proposición 1.2](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-p-infinito).
 
 ∎
 
@@ -395,7 +395,7 @@ Los racionales no llenan la recta, pero están en todas partes. Esa propiedad ti
 
 La idea: una bola de $d_\infty$ es un producto de intervalos, y en cada intervalo hay un racional.
 
-**Demostración · [Proposición 1.31](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-separable).** Como las métricas de $\mathbb R^n$ son equivalentes ([Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv)), basta probarlo con $d_\infty$. La bola $B_\infty(x,r)$ es el producto $\prod_i(x_i-r,\,x_i+r)$. Por la densidad de $\mathbb Q$ en $\mathbb R$ ([Análisis real, cap. 1](https://aaramirez.github.io/mate-analisis-real/01-completitud.html)), cada intervalo contiene un racional $q_i$, y $q=(q_1,\dots,q_n)\in\mathbb Q^n$ está en la bola. Y $\mathbb Q^n$ es numerable porque un producto finito de conjuntos numerables lo es ([Análisis real, cap. 2](https://aaramirez.github.io/mate-analisis-real/02-numerabilidad.html)). $\blacksquare$
+**Demostración · [Proposición 1.31](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-separable).** Como las métricas de $\mathbb R^n$ son equivalentes ([Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv)), basta probarlo con $d_\infty$. La bola $B_\infty(x,r)$ es el producto $\prod_i(x_i-r,\,x_i+r)$. Por la densidad de $\mathbb Q$ en $\mathbb R$ ([Análisis real, cap. 1](https://aaramirez.github.io/mate-analisis-real/01-completitud.html)), cada intervalo contiene un racional $q_i$, y $q=(q_1,\dots,q_n)\in\mathbb Q^n$ está en la bola. Y $\mathbb Q^n$ es numerable porque un producto finito de conjuntos numerables lo es ([Análisis real, cap. 2](https://aaramirez.github.io/mate-analisis-real/02-numerabilidad.html)).
 
 ∎
 
@@ -407,7 +407,7 @@ No todo espacio es separable, y las dos maneras de fallar son instructivas.
 
 **Proposición 1.33** (las sucesiones acotadas no forman un espacio separable). El espacio $B(\mathbb N)$ de las sucesiones acotadas, con la métrica del supremo, no es separable.
 
-**Demostración · [Proposición 1.33](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-linf).** Para cada $S\subseteq\mathbb N$, sea $\chi_S$ la sucesión que vale 1 en los índices de $S$ y 0 en los demás. Si $S\ne T$, hay un índice en uno y no en el otro, así que $d_\infty(\chi_S,\chi_T)=1$. Las bolas $B(\chi_S,1/2)$ son entonces disjuntas dos a dos: un punto común estaría a menos de $1/2$ de las dos, y ellas a menos de 1. Si $D$ es denso, contiene un punto en cada una de esas bolas, puntos distintos para bolas distintas, así que $D$ tiene al menos tantos elementos como subconjuntos tiene $\mathbb N$. Por el teorema de Cantor ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)) esa cantidad no es numerable. $\blacksquare$
+**Demostración · [Proposición 1.33](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-linf).** Para cada $S\subseteq\mathbb N$, sea $\chi_S$ la sucesión que vale 1 en los índices de $S$ y 0 en los demás. Si $S\ne T$, hay un índice en uno y no en el otro, así que $d_\infty(\chi_S,\chi_T)=1$. Las bolas $B(\chi_S,1/2)$ son entonces disjuntas dos a dos: un punto común estaría a menos de $1/2$ de las dos, y ellas a menos de 1. Si $D$ es denso, contiene un punto en cada una de esas bolas, puntos distintos para bolas distintas, así que $D$ tiene al menos tantos elementos como subconjuntos tiene $\mathbb N$. Por el teorema de Cantor ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)) esa cantidad no es numerable.
 
 ∎
 
@@ -439,13 +439,13 @@ $$
 0\le\langle u+tv,\,u+tv\rangle=\|u\|^2+2t\langle u,v\rangle+t^2\|v\|^2 .
 $$
 
-Un polinomio $at^2+bt+c$ con $a>0$ que nunca es negativo tiene discriminante $b^2-4ac\le0$. Aquí eso es $4\langle u,v\rangle^2-4\|u\|^2\|v\|^2\le0$, que es la desigualdad. $\blacksquare$
+Un polinomio $at^2+bt+c$ con $a>0$ que nunca es negativo tiene discriminante $b^2-4ac\le0$. Aquí eso es $4\langle u,v\rangle^2-4\|u\|^2\|v\|^2\le0$, que es la desigualdad.
 
 ∎
 
 **Corolario 1.36** (la norma de un producto interno cumple la desigualdad triangular). $\|u+v\|\le\|u\|+\|v\|$, y por lo tanto $d(u,v)=\|u-v\|$ es una métrica. En particular, $d_2$ es una métrica en $\mathbb R^n$.
 
-**Demostración · [Corolario 1.36](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-triangular-norma).** $\|u+v\|^2=\|u\|^2+2\langle u,v\rangle+\|v\|^2\le\|u\|^2+2\|u\|\|v\|+\|v\|^2=(\|u\|+\|v\|)^2$, por [Teorema 1.35](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-cs). Con $u=x-y$ y $v=y-z$ sale $d(x,z)\le d(x,y)+d(y,z)$; (M1) es que el producto sea definido positivo y (M2) que $\|-v\|=\|v\|$. $\blacksquare$
+**Demostración · [Corolario 1.36](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-triangular-norma).** $\|u+v\|^2=\|u\|^2+2\langle u,v\rangle+\|v\|^2\le\|u\|^2+2\|u\|\|v\|+\|v\|^2=(\|u\|+\|v\|)^2$, por [Teorema 1.35](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-cs). Con $u=x-y$ y $v=y-z$ sale $d(x,z)\le d(x,y)+d(y,z)$; (M1) es que el producto sea definido positivo y (M2) que $\|-v\|=\|v\|$.
 
 ∎
 
@@ -453,7 +453,7 @@ Las métricas que vienen de una norma son invariantes por traslación y homogén
 
 **Proposición 1.37** (la ley del paralelogramo). Si la norma viene de un producto interno, $\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2$ para todos $u,v$.
 
-**Demostración · [Proposición 1.37](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-paralelogramo).** Al desarrollar, $\|u\pm v\|^2=\|u\|^2\pm2\langle u,v\rangle+\|v\|^2$. Al sumar, los términos con $\langle u,v\rangle$ se cancelan. $\blacksquare$
+**Demostración · [Proposición 1.37](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-paralelogramo).** Al desarrollar, $\|u\pm v\|^2=\|u\|^2\pm2\langle u,v\rangle+\|v\|^2$. Al sumar, los términos con $\langle u,v\rangle$ se cancelan.
 
 ∎
 

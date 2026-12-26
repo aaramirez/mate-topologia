@@ -328,7 +328,7 @@ $$
 M^p\le\sum_{i=1}^n|x_i-y_i|^p\le nM^p,\qquad\text{y}\qquad M\le d_p(x,y)\le n^{1/p}M.
 $$
 
-Como $n^{1/p}=e^{(\ln n)/p}\to1$, el teorema del sándwich da $d_p(x,y)\to M$. $\blacksquare$
+Como $n^{1/p}=e^{(\ln n)/p}\to1$, el teorema del sándwich da $d_p(x,y)\to M$.
 
 ∎
 
@@ -362,7 +362,7 @@ La desigualdad triangular dice que desviarse por $y$ nunca acorta el camino. Que
 
 **Proposición 1.5** (d₁ y d∞ son métricas). $d_1$ y $d_\infty$ son métricas en $\mathbb R^n$.
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-d1-dinf).** (M1) y (M2) son inmediatas. Para (M3), en cada coordenada $|x_i-z_i|\le|x_i-y_i|+|y_i-z_i|$; sumando en $i$ sale la de $d_1$. Para $d_\infty$, cada término de la derecha es a lo sumo el máximo: $|x_i-z_i|\le d_\infty(x,y)+d_\infty(y,z)$ para todo $i$, y entonces también el máximo de la izquierda. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-d1-dinf).** (M1) y (M2) son inmediatas. Para (M3), en cada coordenada $|x_i-z_i|\le|x_i-y_i|+|y_i-z_i|$; sumando en $i$ sale la de $d_1$. Para $d_\infty$, cada término de la derecha es a lo sumo el máximo: $|x_i-z_i|\le d_\infty(x,y)+d_\infty(y,z)$ para todo $i$, y entonces también el máximo de la izquierda.
 
 ∎
 
@@ -434,7 +434,7 @@ La función $x\mapsto d(x,A)$ no cambia más rápido que la distancia. Vuelve en
 
 **Proposición 1.16** (la distancia a un conjunto cambia despacio). Para todo $A\ne\varnothing$ y todos $x,y\in X$, $|d(x,A)-d(y,A)|\le d(x,y)$.
 
-**Demostración · [Proposición 1.16](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-dist-lip).** Para cada $a\in A$, la desigualdad triangular da $d(x,A)\le d(x,a)\le d(x,y)+d(y,a)$. Así $d(x,A)-d(x,y)$ es una cota inferior de los números $d(y,a)$, y por lo tanto es menor o igual que su ínfimo: $d(x,A)-d(x,y)\le d(y,A)$. Intercambiando $x$ e $y$ sale la otra desigualdad, y juntas dan la del enunciado. $\blacksquare$
+**Demostración · [Proposición 1.16](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-dist-lip).** Para cada $a\in A$, la desigualdad triangular da $d(x,A)\le d(x,a)\le d(x,y)+d(y,a)$. Así $d(x,A)-d(x,y)$ es una cota inferior de los números $d(y,a)$, y por lo tanto es menor o igual que su ínfimo: $d(x,A)-d(x,y)\le d(y,A)$. Intercambiando $x$ e $y$ sale la otra desigualdad, y juntas dan la del enunciado.
 
 ∎
 
@@ -450,7 +450,7 @@ El radio puede depender del punto: cerca del borde, más chico. Y el nombre «bo
 
 La idea: un punto $y$ de la bola está a distancia $d(x,y)<r$ del centro, y le queda un margen $r-d(x,y)$ hasta el borde.
 
-**Demostración · [Proposición 1.18](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-bola-abierta).** Sea $y\in B(x,r)$ y $s=r-d(x,y)>0$. Si $z\in B(y,s)$, la desigualdad triangular da $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, así que $z\in B(x,r)$. Luego $B(y,s)\subseteq B(x,r)$. $\blacksquare$
+**Demostración · [Proposición 1.18](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-bola-abierta).** Sea $y\in B(x,r)$ y $s=r-d(x,y)>0$. Si $z\in B(y,s)$, la desigualdad triangular da $d(x,z)\le d(x,y)+d(y,z)<d(x,y)+s=r$, así que $z\in B(x,r)$. Luego $B(y,s)\subseteq B(x,r)$.
 
 ∎
 
@@ -468,7 +468,7 @@ La idea: un punto $y$ de la bola está a distancia $d(x,y)<r$ del centro, y le q
 
 (b) Si $x\in\bigcup_iU_i$, entonces $x\in U_j$ para algún $j$, y una bola $B(x,r)\subseteq U_j$ está también en la unión.
 
-(c) Si $x\in U_1\cap\dots\cap U_m$, cada $U_k$ da un $r_k>0$ con $B(x,r_k)\subseteq U_k$. Con $r=\min(r_1,\dots,r_m)>0$, la bola $B(x,r)$ está dentro de todas. $\blacksquare$
+(c) Si $x\in U_1\cap\dots\cap U_m$, cada $U_k$ da un $r_k>0$ con $B(x,r_k)\subseteq U_k$. Con $r=\min(r_1,\dots,r_m)>0$, la bola $B(x,r)$ está dentro de todas.
 
 ∎
 
@@ -513,7 +513,7 @@ La idea: si una bola cabe en $A$, cada punto de ella tiene una bola más chica d
 
 (b) $x\notin\overline A$ quiere decir que alguna bola $B(x,r)$ no corta a $A$, es decir, que $B(x,r)\subseteq X\setminus A$: eso es $x\in(X\setminus A)^\circ$. Por (a), ese conjunto es abierto, así que $\overline A$ es cerrado. Cada $a\in A$ está en todas sus bolas, así que $A\subseteq\overline A$. Si $F\supseteq A$ es cerrado, $X\setminus F$ es un abierto contenido en $X\setminus A$; por (a), $X\setminus F\subseteq(X\setminus A)^\circ=X\setminus\overline A$, y tomando complementos, $\overline A\subseteq F$.
 
-(c) Un punto de $\overline A$ que no está en $A^\circ$ tiene todas sus bolas cortando a $A$ y ninguna contenida en $A$, así que todas cortan también a $X\setminus A$; y al revés. Luego $\partial A=\overline A\cap(X\setminus A^\circ)$, intersección de dos cerrados. $\blacksquare$
+(c) Un punto de $\overline A$ que no está en $A^\circ$ tiene todas sus bolas cortando a $A$ y ninguna contenida en $A$, así que todas cortan también a $X\setminus A$; y al revés. Luego $\partial A=\overline A\cap(X\setminus A^\circ)$, intersección de dos cerrados.
 
 ∎
 
@@ -549,7 +549,7 @@ Son **topológicamente equivalentes** (*topologically equivalent*) si tienen los
 
 **Proposición 1.26** (las equivalentes tienen los mismos abiertos). Si $d$ y $d'$ cumplen [(1.4)](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#eq:top01-equiv), entonces $B_{d'}(x,cr)\subseteq B_d(x,r)\subseteq B_{d'}(x,Cr)$ para todo $x$ y todo $r>0$, y $d$ y $d'$ tienen los mismos abiertos.
 
-**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-equiv-abiertos).** Si $d'(x,y)<cr$, entonces $d(x,y)\le d'(x,y)/c<r$: es la primera inclusión. Si $d(x,y)<r$, entonces $d'(x,y)\le C\,d(x,y)<Cr$: es la segunda. Sea $U$ abierto para $d$ y $x\in U$: hay $B_d(x,r)\subseteq U$, y entonces $B_{d'}(x,cr)\subseteq U$, así que $U$ es abierto para $d'$. Con los papeles cambiados (de [(1.4)](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#eq:top01-equiv) sale $\tfrac1C d'\le d\le\tfrac1c d'$), todo abierto para $d'$ lo es para $d$. $\blacksquare$
+**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-equiv-abiertos).** Si $d'(x,y)<cr$, entonces $d(x,y)\le d'(x,y)/c<r$: es la primera inclusión. Si $d(x,y)<r$, entonces $d'(x,y)\le C\,d(x,y)<Cr$: es la segunda. Sea $U$ abierto para $d$ y $x\in U$: hay $B_d(x,r)\subseteq U$, y entonces $B_{d'}(x,cr)\subseteq U$, así que $U$ es abierto para $d'$. Con los papeles cambiados (de [(1.4)](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#eq:top01-equiv) sale $\tfrac1C d'\le d\le\tfrac1c d'$), todo abierto para $d'$ lo es para $d$.
 
 ∎
 
@@ -561,7 +561,7 @@ $$
 
 En particular, $d_1$, $d_2$ y $d_\infty$ son equivalentes, y también lo son todas las $d_p$, porque $d_\infty\le d_p\le n^{1/p}d_\infty$.
 
-**Demostración · [Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv).** Sean $a_i=|x_i-y_i|$ y $M=\max_ia_i$. Como la suma de los $a_i^2$ contiene a $M^2$, $d_2\ge M=d_\infty$. Como $\bigl(\sum a_i\bigr)^2=\sum a_i^2+\sum_{i\ne j}a_ia_j\ge\sum a_i^2$, $d_1\ge d_2$. Como cada $a_i\le M$, $d_1=\sum a_i\le nM$ y $d_2=\bigl(\sum a_i^2\bigr)^{1/2}\le(nM^2)^{1/2}=\sqrt n\,M$. La afirmación sobre $d_p$ es la desigualdad de la demostración de la [Proposición 1.2](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-p-infinito). $\blacksquare$
+**Demostración · [Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv).** Sean $a_i=|x_i-y_i|$ y $M=\max_ia_i$. Como la suma de los $a_i^2$ contiene a $M^2$, $d_2\ge M=d_\infty$. Como $\bigl(\sum a_i\bigr)^2=\sum a_i^2+\sum_{i\ne j}a_ia_j\ge\sum a_i^2$, $d_1\ge d_2$. Como cada $a_i\le M$, $d_1=\sum a_i\le nM$ y $d_2=\bigl(\sum a_i^2\bigr)^{1/2}\le(nM^2)^{1/2}=\sqrt n\,M$. La afirmación sobre $d_p$ es la desigualdad de la demostración de la [Proposición 1.2](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-p-infinito).
 
 ∎
 
@@ -668,7 +668,7 @@ Los racionales no llenan la recta, pero están en todas partes. Esa propiedad ti
 
 La idea: una bola de $d_\infty$ es un producto de intervalos, y en cada intervalo hay un racional.
 
-**Demostración · [Proposición 1.31](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-separable).** Como las métricas de $\mathbb R^n$ son equivalentes ([Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv)), basta probarlo con $d_\infty$. La bola $B_\infty(x,r)$ es el producto $\prod_i(x_i-r,\,x_i+r)$. Por la densidad de $\mathbb Q$ en $\mathbb R$ ([Análisis real, cap. 1](https://aaramirez.github.io/mate-analisis-real/01-completitud.html)), cada intervalo contiene un racional $q_i$, y $q=(q_1,\dots,q_n)\in\mathbb Q^n$ está en la bola. Y $\mathbb Q^n$ es numerable porque un producto finito de conjuntos numerables lo es ([Análisis real, cap. 2](https://aaramirez.github.io/mate-analisis-real/02-numerabilidad.html)). $\blacksquare$
+**Demostración · [Proposición 1.31](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-separable).** Como las métricas de $\mathbb R^n$ son equivalentes ([Teorema 1.27](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-rn-equiv)), basta probarlo con $d_\infty$. La bola $B_\infty(x,r)$ es el producto $\prod_i(x_i-r,\,x_i+r)$. Por la densidad de $\mathbb Q$ en $\mathbb R$ ([Análisis real, cap. 1](https://aaramirez.github.io/mate-analisis-real/01-completitud.html)), cada intervalo contiene un racional $q_i$, y $q=(q_1,\dots,q_n)\in\mathbb Q^n$ está en la bola. Y $\mathbb Q^n$ es numerable porque un producto finito de conjuntos numerables lo es ([Análisis real, cap. 2](https://aaramirez.github.io/mate-analisis-real/02-numerabilidad.html)).
 
 ∎
 
@@ -680,7 +680,7 @@ No todo espacio es separable, y las dos maneras de fallar son instructivas.
 
 **Proposición 1.33** (las sucesiones acotadas no forman un espacio separable). El espacio $B(\mathbb N)$ de las sucesiones acotadas, con la métrica del supremo, no es separable.
 
-**Demostración · [Proposición 1.33](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-linf).** Para cada $S\subseteq\mathbb N$, sea $\chi_S$ la sucesión que vale 1 en los índices de $S$ y 0 en los demás. Si $S\ne T$, hay un índice en uno y no en el otro, así que $d_\infty(\chi_S,\chi_T)=1$. Las bolas $B(\chi_S,1/2)$ son entonces disjuntas dos a dos: un punto común estaría a menos de $1/2$ de las dos, y ellas a menos de 1. Si $D$ es denso, contiene un punto en cada una de esas bolas, puntos distintos para bolas distintas, así que $D$ tiene al menos tantos elementos como subconjuntos tiene $\mathbb N$. Por el teorema de Cantor ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)) esa cantidad no es numerable. $\blacksquare$
+**Demostración · [Proposición 1.33](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-linf).** Para cada $S\subseteq\mathbb N$, sea $\chi_S$ la sucesión que vale 1 en los índices de $S$ y 0 en los demás. Si $S\ne T$, hay un índice en uno y no en el otro, así que $d_\infty(\chi_S,\chi_T)=1$. Las bolas $B(\chi_S,1/2)$ son entonces disjuntas dos a dos: un punto común estaría a menos de $1/2$ de las dos, y ellas a menos de 1. Si $D$ es denso, contiene un punto en cada una de esas bolas, puntos distintos para bolas distintas, así que $D$ tiene al menos tantos elementos como subconjuntos tiene $\mathbb N$. Por el teorema de Cantor ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)) esa cantidad no es numerable.
 
 ∎
 
@@ -712,13 +712,13 @@ $$
 0\le\langle u+tv,\,u+tv\rangle=\|u\|^2+2t\langle u,v\rangle+t^2\|v\|^2 .
 $$
 
-Un polinomio $at^2+bt+c$ con $a>0$ que nunca es negativo tiene discriminante $b^2-4ac\le0$. Aquí eso es $4\langle u,v\rangle^2-4\|u\|^2\|v\|^2\le0$, que es la desigualdad. $\blacksquare$
+Un polinomio $at^2+bt+c$ con $a>0$ que nunca es negativo tiene discriminante $b^2-4ac\le0$. Aquí eso es $4\langle u,v\rangle^2-4\|u\|^2\|v\|^2\le0$, que es la desigualdad.
 
 ∎
 
 **Corolario 1.36** (la norma de un producto interno cumple la desigualdad triangular). $\|u+v\|\le\|u\|+\|v\|$, y por lo tanto $d(u,v)=\|u-v\|$ es una métrica. En particular, $d_2$ es una métrica en $\mathbb R^n$.
 
-**Demostración · [Corolario 1.36](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-triangular-norma).** $\|u+v\|^2=\|u\|^2+2\langle u,v\rangle+\|v\|^2\le\|u\|^2+2\|u\|\|v\|+\|v\|^2=(\|u\|+\|v\|)^2$, por [Teorema 1.35](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-cs). Con $u=x-y$ y $v=y-z$ sale $d(x,z)\le d(x,y)+d(y,z)$; (M1) es que el producto sea definido positivo y (M2) que $\|-v\|=\|v\|$. $\blacksquare$
+**Demostración · [Corolario 1.36](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-triangular-norma).** $\|u+v\|^2=\|u\|^2+2\langle u,v\rangle+\|v\|^2\le\|u\|^2+2\|u\|\|v\|+\|v\|^2=(\|u\|+\|v\|)^2$, por [Teorema 1.35](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-cs). Con $u=x-y$ y $v=y-z$ sale $d(x,z)\le d(x,y)+d(y,z)$; (M1) es que el producto sea definido positivo y (M2) que $\|-v\|=\|v\|$.
 
 ∎
 
@@ -726,7 +726,7 @@ Las métricas que vienen de una norma son invariantes por traslación y homogén
 
 **Proposición 1.37** (la ley del paralelogramo). Si la norma viene de un producto interno, $\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2$ para todos $u,v$.
 
-**Demostración · [Proposición 1.37](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-paralelogramo).** Al desarrollar, $\|u\pm v\|^2=\|u\|^2\pm2\langle u,v\rangle+\|v\|^2$. Al sumar, los términos con $\langle u,v\rangle$ se cancelan. $\blacksquare$
+**Demostración · [Proposición 1.37](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html#top01-paralelogramo).** Al desarrollar, $\|u\pm v\|^2=\|u\|^2\pm2\langle u,v\rangle+\|v\|^2$. Al sumar, los términos con $\langle u,v\rangle$ se cancelan.
 
 ∎
 
@@ -873,7 +873,7 @@ Como en la recta, el límite es único; en el [cap. 6](https://aaramirez.github.
 
 **Proposición 2.2** (el límite es único). Si $x_n\to x$ y $x_n\to y$, entonces $x=y$.
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unico).** Para cada $n$, $d(x,y)\le d(x,x_n)+d(x_n,y)$, y los dos términos de la derecha tienden a $0$. Un número fijo $d(x,y)\ge0$ que es menor que cualquier número positivo vale $0$, y por (M1) $x=y$. $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unico).** Para cada $n$, $d(x,y)\le d(x,x_n)+d(x_n,y)$, y los dos términos de la derecha tienden a $0$. Un número fijo $d(x,y)\ge0$ que es menor que cualquier número positivo vale $0$, y por (M1) $x=y$.
 
 ∎
 
@@ -887,7 +887,7 @@ Las sucesiones dan una tercera manera de describir la clausura, además de las b
 
 **Proposición 2.4** (clausura y cerrados con sucesiones). Sea $A\subseteq X$. Un punto $x$ está en $\overline A$ si y solo si hay una sucesión de puntos de $A$ que converge a $x$. En consecuencia, $A$ es cerrado si y solo si contiene los límites de todas sus sucesiones convergentes.
 
-**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc).** Si $x\in\overline A$, cada bola $B(x,1/n)$ corta a $A$; elige $a_n$ en esa intersección. Entonces $d(a_n,x)<1/n$, y $a_n\to x$. Al revés, si $a_n\in A$ y $a_n\to x$, cada bola $B(x,\varepsilon)$ contiene algún $a_n$, así que corta a $A$, y $x\in\overline A$. Para la segunda parte: $A$ es cerrado si y solo si $\overline A=A$, porque la clausura es el menor cerrado que contiene a $A$; y la primera parte dice que $\overline A$ es el conjunto de los límites de sucesiones de $A$. $\blacksquare$
+**Demostración · [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc).** Si $x\in\overline A$, cada bola $B(x,1/n)$ corta a $A$; elige $a_n$ en esa intersección. Entonces $d(a_n,x)<1/n$, y $a_n\to x$. Al revés, si $a_n\in A$ y $a_n\to x$, cada bola $B(x,\varepsilon)$ contiene algún $a_n$, así que corta a $A$, y $x\in\overline A$. Para la segunda parte: $A$ es cerrado si y solo si $\overline A=A$, porque la clausura es el menor cerrado que contiene a $A$; y la primera parte dice que $\overline A$ es el conjunto de los límites de sucesiones de $A$.
 
 ∎
 
@@ -917,7 +917,7 @@ Al revés, supón que $f$ no es continua en $x$: hay un $\varepsilon>0$ para el 
 
 Al revés, sea $x\in X$ y $\varepsilon>0$. La bola $B(f(x),\varepsilon)$ es abierta ([cap. 1](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html)), así que $U=f^{-1}\bigl(B(f(x),\varepsilon)\bigr)$ es abierto, y contiene a $x$. Hay entonces $\delta$ con $B(x,\delta)\subseteq U$, es decir, $f(B(x,\delta))\subseteq B(f(x),\varepsilon)$.
 
-(c) Las preimágenes respetan complementos: $f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$. Así, las preimágenes de los cerrados son cerradas si y solo si las de los abiertos son abiertas, y (c) sale de (b). $\blacksquare$
+(c) Las preimágenes respetan complementos: $f^{-1}(Y\setminus F)=X\setminus f^{-1}(F)$. Así, las preimágenes de los cerrados son cerradas si y solo si las de los abiertos son abiertas, y (c) sale de (b).
 
 ∎
 
@@ -939,7 +939,7 @@ En la definición de continuidad, el $\delta$ se elige después del punto: puede
 
 **Proposición 2.9** (Lipschitz implica uniformemente continua). Toda función de Lipschitz es uniformemente continua, y toda función uniformemente continua es continua.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-lip-unif).** Si $f$ es de Lipschitz con $L>0$, dado $\varepsilon$ sirve $\delta=\varepsilon/L$ en todas partes: $d(x,y)<\varepsilon/L$ implica $\rho(f(x),f(y))\le L\,d(x,y)<\varepsilon$ (si $L=0$, $f$ es constante y cualquier $\delta$ sirve). La segunda afirmación es inmediata. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-lip-unif).** Si $f$ es de Lipschitz con $L>0$, dado $\varepsilon$ sirve $\delta=\varepsilon/L$ en todas partes: $d(x,y)<\varepsilon/L$ implica $\rho(f(x),f(y))\le L\,d(x,y)<\varepsilon$ (si $L=0$, $f$ es constante y cualquier $\delta$ sirve). La segunda afirmación es inmediata.
 
 ∎
 
@@ -975,13 +975,13 @@ La definición de Cauchy no menciona ningún límite: solo compara los términos
 
 **Proposición 2.13** (toda convergente es de Cauchy). Si $x_n\to x$, la sucesión $(x_n)$ es de Cauchy. Toda sucesión de Cauchy es acotada.
 
-**Demostración · [Proposición 2.13](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-conv-cauchy).** Dado $\varepsilon$, sea $N$ con $d(x_n,x)<\varepsilon/2$ para $n\ge N$. Para $n,m\ge N$, $d(x_n,x_m)\le d(x_n,x)+d(x,x_m)<\varepsilon$. Si $(x_n)$ es de Cauchy, con $\varepsilon=1$ hay $N$ tal que todos los $x_n$ con $n\ge N$ están en $B(x_N,1)$; los finitos términos anteriores están a distancia finita de $x_N$, y todos caben en una bola de radio $1+\max_{n<N}d(x_n,x_N)$. $\blacksquare$
+**Demostración · [Proposición 2.13](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-conv-cauchy).** Dado $\varepsilon$, sea $N$ con $d(x_n,x)<\varepsilon/2$ para $n\ge N$. Para $n,m\ge N$, $d(x_n,x_m)\le d(x_n,x)+d(x,x_m)<\varepsilon$. Si $(x_n)$ es de Cauchy, con $\varepsilon=1$ hay $N$ tal que todos los $x_n$ con $n\ge N$ están en $B(x_N,1)$; los finitos términos anteriores están a distancia finita de $x_N$, y todos caben en una bola de radio $1+\max_{n<N}d(x_n,x_N)$.
 
 ∎
 
 **Teorema 2.14** (ℝⁿ es completo). $\mathbb R^n$, con cualquiera de las métricas $d_1$, $d_2$ o $d_\infty$, es completo.
 
-**Demostración · [Teorema 2.14](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-rn-completo).** Sea $(x_k)$ de Cauchy en $\mathbb R^n$. Como $|x_{k,i}-x_{m,i}|\le d_\infty(x_k,x_m)\le d_2(x_k,x_m)\le d_1(x_k,x_m)$, cada coordenada $(x_{k,i})_k$ es de Cauchy en $\mathbb R$, y converge a un $x_i$ por la completitud de la recta ([Sucesiones y series, cap. 3](https://aaramirez.github.io/mate-sucesiones-y-series/03-cauchy-y-limites-superiores.html)). Por el ejemplo de la primera sección, convergencia en cada coordenada es convergencia en $\mathbb R^n$: $x_k\to(x_1,\dots,x_n)$. $\blacksquare$
+**Demostración · [Teorema 2.14](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-rn-completo).** Sea $(x_k)$ de Cauchy en $\mathbb R^n$. Como $|x_{k,i}-x_{m,i}|\le d_\infty(x_k,x_m)\le d_2(x_k,x_m)\le d_1(x_k,x_m)$, cada coordenada $(x_{k,i})_k$ es de Cauchy en $\mathbb R$, y converge a un $x_i$ por la completitud de la recta ([Sucesiones y series, cap. 3](https://aaramirez.github.io/mate-sucesiones-y-series/03-cauchy-y-limites-superiores.html)). Por el ejemplo de la primera sección, convergencia en cada coordenada es convergencia en $\mathbb R^n$: $x_k\to(x_1,\dots,x_n)$.
 
 ∎
 
@@ -1015,7 +1015,7 @@ Que la imagen de una sucesión de Cauchy sea de Cauchy no lo garantiza la contin
 
 **Proposición 2.17** (las uniformemente continuas respetan Cauchy). Si $f$ es uniformemente continua y $(x_n)$ es de Cauchy, entonces $(f(x_n))$ es de Cauchy.
 
-**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unif-cauchy).** Dado $\varepsilon$, sea $\delta$ el de la continuidad uniforme y $N$ con $d(x_n,x_m)<\delta$ para $n,m\ge N$. Entonces $\rho(f(x_n),f(x_m))<\varepsilon$ para $n,m\ge N$. $\blacksquare$
+**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-unif-cauchy).** Dado $\varepsilon$, sea $\delta$ el de la continuidad uniforme y $N$ con $d(x_n,x_m)<\delta$ para $n,m\ge N$. Entonces $\rho(f(x_n),f(x_m))<\varepsilon$ para $n,m\ge N$.
 
 ∎
 
@@ -1035,7 +1035,7 @@ La idea: una sucesión de $A$ que converge en $X$ es de Cauchy en $A$; si $A$ es
 
 **Demostración · [Teorema 2.18](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-cerrado-completo).** (a) Sea $x\in\overline A$. Por la [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc), hay $a_n\in A$ con $a_n\to x$. La sucesión es de Cauchy ([Proposición 2.13](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-conv-cauchy)), y como las distancias en $A$ son las de $X$, también lo es en $A$. Por ser $A$ completo, converge a un $a\in A$. Por la unicidad del límite en $X$, $x=a\in A$. Luego $\overline A=A$.
 
-(b) Sea $(a_n)$ de Cauchy en $A$. Es de Cauchy en $X$, que es completo, así que $a_n\to x$ para algún $x\in X$. Como $A$ es cerrado, la [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc) da $x\in A$, y la sucesión converge en $A$. $\blacksquare$
+(b) Sea $(a_n)$ de Cauchy en $A$. Es de Cauchy en $X$, que es completo, así que $a_n\to x$ para algún $x\in X$. Como $A$ es cerrado, la [Proposición 2.4](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-clausura-suc) da $x\in A$, y la sucesión converge en $A$.
 
 ∎
 
@@ -1081,7 +1081,7 @@ $$
 
 así que $(z_k)$ es de Cauchy en $X$. Sea $\xi=[z_k]\in\widehat X$. Por el paso 4, $\iota(z_k)\to\xi$, y entonces $\hat d(\xi_k,\xi)\le\hat d(\xi_k,\iota(z_k))+\hat d(\iota(z_k),\xi)<\tfrac1k+\hat d(\iota(z_k),\xi)\to0$.
 
-**Paso 6: unicidad.** Sea $(Y,j)$ otra completación y $\xi\in\widehat X$. Elige $x_n\in X$ con $\iota(x_n)\to\xi$. Las $j(x_n)$ forman una sucesión de Cauchy en $Y$, porque $\rho(j(x_n),j(x_m))=d(x_n,x_m)=\hat d(\iota(x_n),\iota(x_m))$, y convergen, porque $Y$ es completo; sea $\varphi(\xi)$ su límite. No depende de la sucesión elegida: si también $\iota(x_n')\to\xi$, entonces $\rho(j(x_n),j(x_n'))=\hat d(\iota(x_n),\iota(x_n'))\to0$. Pasando al límite en $\rho(j(x_n),j(y_n))=\hat d(\iota(x_n),\iota(y_n))$ sale que $\varphi$ es una isometría, y con sucesiones constantes, que $\varphi\circ\iota=j$. Su imagen es completa (una isometría lleva sucesiones de Cauchy en sucesiones de Cauchy y límites en límites), luego cerrada en $Y$ por el [Teorema 2.18](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-cerrado-completo), y contiene al denso $j(X)$: es todo $Y$. $\blacksquare$
+**Paso 6: unicidad.** Sea $(Y,j)$ otra completación y $\xi\in\widehat X$. Elige $x_n\in X$ con $\iota(x_n)\to\xi$. Las $j(x_n)$ forman una sucesión de Cauchy en $Y$, porque $\rho(j(x_n),j(x_m))=d(x_n,x_m)=\hat d(\iota(x_n),\iota(x_m))$, y convergen, porque $Y$ es completo; sea $\varphi(\xi)$ su límite. No depende de la sucesión elegida: si también $\iota(x_n')\to\xi$, entonces $\rho(j(x_n),j(x_n'))=\hat d(\iota(x_n),\iota(x_n'))\to0$. Pasando al límite en $\rho(j(x_n),j(y_n))=\hat d(\iota(x_n),\iota(y_n))$ sale que $\varphi$ es una isometría, y con sucesiones constantes, que $\varphi\circ\iota=j$. Su imagen es completa (una isometría lleva sucesiones de Cauchy en sucesiones de Cauchy y límites en límites), luego cerrada en $Y$ por el [Teorema 2.18](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-cerrado-completo), y contiene al denso $j(X)$: es todo $Y$.
 
 ∎
 
@@ -1121,7 +1121,7 @@ que tiende a $0$ cuando $n\to\infty$. Así $(x_n)$ es de Cauchy.
 
 **El límite es fijo.** Como $X$ es completo, $x_n\to x^*$ para algún $x^*$. Una contracción es continua ([Proposición 2.9](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-lip-unif)), así que $f(x_n)\to f(x^*)$ por el [Teorema 2.6](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#top02-continuidad). Pero $f(x_n)=x_{n+1}\to x^*$, y por la unicidad del límite, $f(x^*)=x^*$.
 
-**Las cotas.** En $d(x_n,x_m)\le\frac{k^n}{1-k}d(x_0,x_1)$, haz $m\to\infty$: como $d(x_n,\cdot)$ es continua, sale la primera cota de [(2.2)](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#eq:top02-cotas). La segunda es la primera aplicada a la órbita que empieza en $x_{n-1}$, con un paso: $d(x_n,x^*)\le\frac{k}{1-k}d(x_{n-1},x_n)$. $\blacksquare$
+**Las cotas.** En $d(x_n,x_m)\le\frac{k^n}{1-k}d(x_0,x_1)$, haz $m\to\infty$: como $d(x_n,\cdot)$ es continua, sale la primera cota de [(2.2)](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html#eq:top02-cotas). La segunda es la primera aplicada a la órbita que empieza en $x_{n-1}$, con un paso: $d(x_n,x^*)\le\frac{k}{1-k}d(x_{n-1},x_n)$.
 
 ∎
 
@@ -1378,7 +1378,7 @@ La idea: bolas que crecen obligan a $K$ a caber en una sola, y abiertos que se a
 
 **Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado).** **Acotado.** Si $K=\varnothing$ no hay nada que probar. Si no, fija $x_0\in X$. Las bolas $B(x_0,n)$, $n\in\mathbb N$, cubren $X$ y por tanto a $K$. Un subcubrimiento finito tiene un índice mayor $N$, y como las bolas crecen, $K\subseteq B(x_0,N)$.
 
-**Cerrado.** Sea $x\notin K$. Para cada $n$, el conjunto $U_n=X\setminus B[x,1/n]$ es abierto, porque la bola cerrada es cerrada ([cap. 1](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html)). Si $y\in K$, entonces $d(y,x)>0$ y $y\in U_n$ para $n>1/d(y,x)$: los $U_n$ cubren $K$. Un subcubrimiento finito tiene un índice mayor $N$, y como los $U_n$ crecen, $K\subseteq U_N$. Entonces $B(x,1/N)\subseteq B[x,1/N]$ no toca a $K$: el complemento de $K$ es abierto. $\blacksquare$
+**Cerrado.** Sea $x\notin K$. Para cada $n$, el conjunto $U_n=X\setminus B[x,1/n]$ es abierto, porque la bola cerrada es cerrada ([cap. 1](https://aaramirez.github.io/mate-topologia/01-espacios-metricos.html)). Si $y\in K$, entonces $d(y,x)>0$ y $y\in U_n$ para $n>1/d(y,x)$: los $U_n$ cubren $K$. Un subcubrimiento finito tiene un índice mayor $N$, y como los $U_n$ crecen, $K\subseteq U_N$. Entonces $B(x,1/N)\subseteq B[x,1/N]$ no toca a $K$: el complemento de $K$ es abierto.
 
 ∎
 
@@ -1406,7 +1406,7 @@ Si $Q_k=\prod_i[a_i^{(k)},b_i^{(k)}]$ no se cubre con finitos conjuntos de $\mat
 
 Para cada coordenada $i$, los intervalos $[a_i^{(k)},b_i^{(k)}]$ son cerrados, encajados y de largo $(b_i-a_i)/2^k$. Por el principio de los intervalos encajados de la recta ([Análisis real, cap. 1](https://aaramirez.github.io/mate-analisis-real/01-completitud.html)) tienen un punto común $c_i$. El punto $c=(c_1,\dots,c_n)$ está en todas las $Q_k$.
 
-Como $c\in Q$, hay un $U\in\mathcal U$ con $c\in U$, y como $U$ es abierto, $B(c,\varepsilon)\subseteq U$ para algún $\varepsilon>0$. Elige $k$ con $\delta/2^k<\varepsilon$. Si $x\in Q_k$, entonces $d(x,c)\le\operatorname{diam}Q_k<\varepsilon$, porque $c$ también está en $Q_k$. Así $Q_k\subseteq B(c,\varepsilon)\subseteq U$, y el solo conjunto $U$ cubre a $Q_k$. Contradicción. $\blacksquare$
+Como $c\in Q$, hay un $U\in\mathcal U$ con $c\in U$, y como $U$ es abierto, $B(c,\varepsilon)\subseteq U$ para algún $\varepsilon>0$. Elige $k$ con $\delta/2^k<\varepsilon$. Si $x\in Q_k$, entonces $d(x,c)\le\operatorname{diam}Q_k<\varepsilon$, porque $c$ también está en $Q_k$. Así $Q_k\subseteq B(c,\varepsilon)\subseteq U$, y el solo conjunto $U$ cubre a $Q_k$. Contradicción.
 
 ∎
 
@@ -1414,11 +1414,11 @@ Como $c\in Q$, hay un $U\in\mathcal U$ con $c\in U$, y como $U$ es abierto, $B(c
 
 **Lema 3.9** (cerrado dentro de compacto). Si $K\subseteq X$ es compacto y $F\subseteq K$ es cerrado en $X$, entonces $F$ es compacto.
 
-**Demostración · [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $F$. Como $X\setminus F$ es abierto, $\mathcal U\cup\{X\setminus F\}$ es un cubrimiento abierto de $K$. Finitos de sus conjuntos cubren $K$; al quitar $X\setminus F$, que no tiene puntos de $F$, los que quedan son finitos conjuntos de $\mathcal U$ que cubren $F$. $\blacksquare$
+**Demostración · [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $F$. Como $X\setminus F$ es abierto, $\mathcal U\cup\{X\setminus F\}$ es un cubrimiento abierto de $K$. Finitos de sus conjuntos cubren $K$; al quitar $X\setminus F$, que no tiene puntos de $F$, los que quedan son finitos conjuntos de $\mathcal U$ que cubren $F$.
 
 ∎
 
-**Demostración · [Teorema 3.7](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-heine-borel).** Si $K$ es compacto, es cerrado y acotado por [Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado). Si $K$ es cerrado y acotado, está dentro de una bola $B(0,M)$ y por tanto dentro de la caja $[-M,M]^n$, que es compacta por [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja). Como $K$ es cerrado en $\mathbb R^n$, el [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto) dice que es compacto. $\blacksquare$
+**Demostración · [Teorema 3.7](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-heine-borel).** Si $K$ es compacto, es cerrado y acotado por [Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado). Si $K$ es cerrado y acotado, está dentro de una bola $B(0,M)$ y por tanto dentro de la caja $[-M,M]^n$, que es compacta por [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja). Como $K$ es cerrado en $\mathbb R^n$, el [Lema 3.9](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-en-compacto) dice que es compacto.
 
 ∎
 
@@ -1440,7 +1440,7 @@ En $\mathbb R^n$, la herramienta es el teorema de Bolzano-Weierstrass, que en la
 
 **Demostración · [Teorema 3.12](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-bw).** Sea $(x_m)$ acotada, dentro de una caja $Q_0$. Llama $N_0=\mathbb N$. Si $N_k$ es un conjunto infinito de índices con $x_m\in Q_k$ para $m\in N_k$, parte $Q_k$ en $2^n$ subcajas cerradas: como los índices de $N_k$ son infinitos y las subcajas finitas, alguna subcaja contiene a $x_m$ para infinitos $m\in N_k$. Esa subcaja es $Q_{k+1}$ y esos índices forman $N_{k+1}$.
 
-Elige $m_1\in N_1$ y, ya elegido $m_k$, un $m_{k+1}\in N_{k+1}$ con $m_{k+1}>m_k$: existe porque $N_{k+1}$ es infinito. Como en [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja), las cajas encajadas tienen un punto común $c$, y $d(x_{m_k},c)\le\operatorname{diam}Q_k=\operatorname{diam}Q_0/2^k\to0$. Así $x_{m_k}\to c$. $\blacksquare$
+Elige $m_1\in N_1$ y, ya elegido $m_k$, un $m_{k+1}\in N_{k+1}$ con $m_{k+1}>m_k$: existe porque $N_{k+1}$ es infinito. Como en [Lema 3.8](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caja), las cajas encajadas tienen un punto común $c$, y $d(x_{m_k},c)\le\operatorname{diam}Q_k=\operatorname{diam}Q_0/2^k\to0$. Así $x_{m_k}\to c$.
 
 ∎
 
@@ -1538,7 +1538,7 @@ La idea: si una sucesión no tuviera subsucesiones que convergen en $K$, cada pu
 
 **Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-secuencial).** Sea $(x_m)$ una sucesión en $K$ sin subsucesiones que convergen a puntos de $K$. Fija $y\in K$. Si toda bola $B(y,1/k)$ contuviera $x_m$ para infinitos $m$, se podrían elegir $m_1<m_2<\cdots$ con $x_{m_k}\in B(y,1/k)$, y esa subsucesión convergería a $y$. Así que hay un $r_y>0$ tal que $\{m: x_m\in B(y,r_y)\}$ es finito.
 
-Las bolas $B(y,r_y)$, $y\in K$, cubren $K$. Finitas de ellas, $B(y_1,r_{y_1}),\dots,B(y_p,r_{y_p})$, bastan. Cada índice $m$ cumple $x_m\in K$, luego $x_m$ está en alguna de esas $p$ bolas. Entonces $\mathbb N$ es una unión de $p$ conjuntos finitos, lo cual es absurdo. $\blacksquare$
+Las bolas $B(y,r_y)$, $y\in K$, cubren $K$. Finitas de ellas, $B(y_1,r_{y_1}),\dots,B(y_p,r_{y_p})$, bastan. Cada índice $m$ cumple $x_m\in K$, luego $x_m$ está en alguna de esas $p$ bolas. Entonces $\mathbb N$ es una unión de $p$ conjuntos finitos, lo cual es absurdo.
 
 ∎
 
@@ -1570,13 +1570,13 @@ Aplicado al subespacio $K$ con la métrica restringida, el teorema caracteriza l
 
 **(c) ⇒ (b).** Sea $(x_m)$ una sucesión en $X$. Cubre $X$ con finitas bolas de radio $1$: alguna contiene a $x_m$ para un conjunto infinito de índices $N_1$. Cubre $X$ con finitas bolas de radio $\tfrac12$: alguna contiene a $x_m$ para infinitos $m\in N_1$; llama $N_2$ a esos índices. En general, $N_{k+1}\subseteq N_k$ es infinito y todos los $x_m$ con $m\in N_k$ están en una misma bola de radio $1/k$. Elige $m_1<m_2<\cdots$ con $m_k\in N_k$. Si $j,k\ge p$, entonces $m_j,m_k\in N_p$, así que $x_{m_j}$ y $x_{m_k}$ están en una bola de radio $1/p$ y $d(x_{m_j},x_{m_k})<2/p$. La subsucesión es de Cauchy y, como $X$ es completo, converge.
 
-**(b) ⇒ (a)** se demuestra en la sección siguiente, después de [Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue). $\blacksquare$
+**(b) ⇒ (a)** se demuestra en la sección siguiente, después de [Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue).
 
 ∎
 
 **Corolario 3.17** (en un completo, compacto es cerrado y totalmente acotado). Si $(X,d)$ es completo, un subconjunto $K$ es compacto si y solo si es cerrado y totalmente acotado.
 
-**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-completo).** Un subconjunto cerrado de un completo es completo ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y un compacto es cerrado ([Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado)) y completo. Así, para $K$ cerrado, «completo y totalmente acotado» es lo mismo que «totalmente acotado», y el teorema concluye. Heine-Borel en $\mathbb R^n$ es el caso en que, además, acotado equivale a totalmente acotado. $\blacksquare$
+**Demostración · [Corolario 3.17](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-cerrado-completo).** Un subconjunto cerrado de un completo es completo ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y un compacto es cerrado ([Proposición 3.5](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-compacto-cerrado-acotado)) y completo. Así, para $K$ cerrado, «completo y totalmente acotado» es lo mismo que «totalmente acotado», y el teorema concluye. Heine-Borel en $\mathbb R^n$ es el caso en que, además, acotado equivale a totalmente acotado.
 
 ∎
 
@@ -1612,7 +1612,7 @@ $$
 d(y,x)\le d(y,x_{m_k})+d(x_{m_k},x)<\tfrac1{m_k}+\tfrac\varepsilon2<\varepsilon ,\tag{3.2}
 $$
 
-así que $A_{m_k}\subseteq B(x,\varepsilon)\subseteq U$. Contradicción. $\blacksquare$
+así que $A_{m_k}\subseteq B(x,\varepsilon)\subseteq U$. Contradicción.
 
 ∎
 
@@ -1632,7 +1632,7 @@ Con el lema se cierra el ciclo de la caracterización.
 
 **Proposición 3.20** (secuencialmente compacto implica compacto). Todo espacio métrico secuencialmente compacto es compacto.
 
-**Demostración · [Proposición 3.20](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-secuencial-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $X$ y $\delta$ un número de Lebesgue ([Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue)). Por la parte (b) ⇒ (c) del [Teorema 3.16](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caracterizacion), $X$ es totalmente acotado: hay $x_1,\dots,x_m$ con $X=\bigcup_jB(x_j,\delta/3)$. Cada $B(x_j,\delta/3)$ tiene diámetro a lo sumo $2\delta/3<\delta$, así que está dentro de algún $U_j\in\mathcal U$. Entonces $U_1,\dots,U_m$ cubren $X$. $\blacksquare$
+**Demostración · [Proposición 3.20](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-secuencial-compacto).** Sea $\mathcal U$ un cubrimiento abierto de $X$ y $\delta$ un número de Lebesgue ([Lema 3.19](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-lebesgue)). Por la parte (b) ⇒ (c) del [Teorema 3.16](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-caracterizacion), $X$ es totalmente acotado: hay $x_1,\dots,x_m$ con $X=\bigcup_jB(x_j,\delta/3)$. Cada $B(x_j,\delta/3)$ tiene diámetro a lo sumo $2\delta/3<\delta$, así que está dentro de algún $U_j\in\mathcal U$. Entonces $U_1,\dots,U_m$ cubren $X$.
 
 ∎
 
@@ -1646,13 +1646,13 @@ La compacidad pasa a través de las funciones continuas, y de ahí salen dos teo
 
 **Teorema 3.21** (la imagen continua de un compacto es compacta). Si $f:(X,d)\to(Y,\rho)$ es continua y $K\subseteq X$ es compacto, entonces $f(K)$ es compacto.
 
-**Demostración · [Teorema 3.21](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-imagen-compacta).** Sea $\{V_i\}$ un cubrimiento abierto de $f(K)$. Como $f$ es continua, cada $f^{-1}(V_i)$ es abierto ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y estos conjuntos cubren $K$: si $x\in K$, $f(x)$ está en algún $V_i$. Finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_p})$, cubren $K$, y entonces $V_{i_1},\dots,V_{i_p}$ cubren $f(K)$. $\blacksquare$
+**Demostración · [Teorema 3.21](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-imagen-compacta).** Sea $\{V_i\}$ un cubrimiento abierto de $f(K)$. Como $f$ es continua, cada $f^{-1}(V_i)$ es abierto ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)), y estos conjuntos cubren $K$: si $x\in K$, $f(x)$ está en algún $V_i$. Finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_p})$, cubren $K$, y entonces $V_{i_1},\dots,V_{i_p}$ cubren $f(K)$.
 
 ∎
 
 **Corolario 3.22** (valores extremos). Si $K$ es compacto y no vacío y $f:K\to\mathbb R$ es continua, $f$ alcanza un máximo y un mínimo en $K$.
 
-**Demostración · [Corolario 3.22](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-weierstrass).** $f(K)$ es un compacto no vacío de $\mathbb R$: por Heine-Borel es cerrado y acotado, así que $s=\sup f(K)$ existe y es límite de puntos de $f(K)$; como $f(K)$ es cerrado, $s\in f(K)$, es decir, $s=f(x^*)$ para algún $x^*\in K$. El mínimo es igual con el ínfimo. $\blacksquare$
+**Demostración · [Corolario 3.22](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html#top03-weierstrass).** $f(K)$ es un compacto no vacío de $\mathbb R$: por Heine-Borel es cerrado y acotado, así que $s=\sup f(K)$ existe y es límite de puntos de $f(K)$; como $f(K)$ es cerrado, $s\in f(K)$, es decir, $s=f(x^*)$ para algún $x^*\in K$. El mínimo es igual con el ínfimo.
 
 ∎
 
@@ -1676,7 +1676,7 @@ $$
 \rho(f(y),f(z))\le\rho(f(y),f(x))+\rho(f(x),f(z))<\varepsilon .\tag{3.3}
 $$
 
-El mismo $\delta$ sirve para todos los puntos. $\blacksquare$
+El mismo $\delta$ sirve para todos los puntos.
 
 ∎
 
@@ -1846,7 +1846,7 @@ Son los axiomas que usan las demostraciones del análisis. La unión arbitraria 
 
 **Proposición 4.2** (la topología de una métrica). Si $(X,d)$ es un espacio métrico, la familia $\mathcal T_d$ de los $U\subseteq X$ tales que para cada $x\in U$ hay $r>0$ con $B(x,r)\subseteq U$ es una topología, la **topología métrica** (*metric topology*).
 
-**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-metrica).** $\varnothing$ cumple la condición porque no tiene puntos, y $X$ porque toda bola está en $X$. Si $x\in\bigcup_iU_i$, entonces $x\in U_j$ para algún $j$ y hay $B(x,r)\subseteq U_j\subseteq\bigcup_iU_i$. Si $x\in U\cap V$, hay $B(x,r_1)\subseteq U$ y $B(x,r_2)\subseteq V$, y con $r=\min(r_1,r_2)$ se tiene $B(x,r)\subseteq U\cap V$. $\blacksquare$
+**Demostración · [Proposición 4.2](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-metrica).** $\varnothing$ cumple la condición porque no tiene puntos, y $X$ porque toda bola está en $X$. Si $x\in\bigcup_iU_i$, entonces $x\in U_j$ para algún $j$ y hay $B(x,r)\subseteq U_j\subseteq\bigcup_iU_i$. Si $x\in U\cap V$, hay $B(x,r_1)\subseteq U$ y $B(x,r_2)\subseteq V$, y con $r=\min(r_1,r_2)$ se tiene $B(x,r)\subseteq U\cap V$.
 
 ∎
 
@@ -1882,7 +1882,7 @@ Es una topología: las uniones de dos abiertos que no dan uno de los dos son $\{
 
 **Proposición 4.8** (la topología cofinita). Sobre un conjunto $X$, la familia $\mathcal T_{cf}=\{\varnothing\}\cup\{U\subseteq X:\ X\setminus U\text{ es finito}\}$ es una topología, la **topología cofinita** (*cofinite topology*). Sus cerrados son $X$ y los conjuntos finitos.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-cofinita).** $X\setminus X=\varnothing$ es finito. Si algún $U_j\ne\varnothing$, entonces $X\setminus\bigcup_iU_i\subseteq X\setminus U_j$ es finito (si todos son vacíos, la unión es $\varnothing$). Si $U,V\in\mathcal T_{cf}$ y uno es vacío, $U\cap V=\varnothing$; si no, $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ es unión de dos finitos, finito. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-cofinita).** $X\setminus X=\varnothing$ es finito. Si algún $U_j\ne\varnothing$, entonces $X\setminus\bigcup_iU_i\subseteq X\setminus U_j$ es finito (si todos son vacíos, la unión es $\varnothing$). Si $U,V\in\mathcal T_{cf}$ y uno es vacío, $U\cap V=\varnothing$; si no, $X\setminus(U\cap V)=(X\setminus U)\cup(X\setminus V)$ es unión de dos finitos, finito.
 
 ∎
 
@@ -1906,7 +1906,7 @@ $$
 (-\infty,a)\cup[b,\infty)=\bigcup_{n\ge1}[a-n,\ a-n+1)\ \cup\ \bigcup_{n\ge0}[b+n,\ b+n+1),
 $$
 
-una unión de abiertos de $\mathbb R_\ell$; así $[a,b)$ es cerrado. $\blacksquare$
+una unión de abiertos de $\mathbb R_\ell$; así $[a,b)$ es cerrado.
 
 ∎
 
@@ -1920,7 +1920,7 @@ Es una topología: $Z(\{1\})=\varnothing$, $Z(\{0\})=\mathbb R^n$, $\bigcap_iZ(S
 
 **Proposición 4.14** (Zariski en ℝ y en ℝ²). En $\mathbb R$ la topología de Zariski coincide con la cofinita. En $\mathbb R^2$ no: hay cerrados de Zariski infinitos y distintos de $\mathbb R^2$.
 
-**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-zariski-r).** En $\mathbb R$, un polinomio no nulo de grado $m$ tiene a lo sumo $m$ raíces. Si $S$ tiene algún polinomio no nulo, $Z(S)$ está dentro de sus raíces y es finito; si no, $Z(S)=\mathbb R$. Recíprocamente, un finito $\{a_1,\dots,a_k\}$ es $Z(\{(x-a_1)\cdots(x-a_k)\})$, y $\varnothing=Z(\{1\})$. Los cerrados de Zariski son, entonces, $\mathbb R$ y los finitos: los de la cofinita. En $\mathbb R^2$, el eje $\{y=0\}=Z(\{y\})$ es cerrado de Zariski, infinito y distinto de $\mathbb R^2$; en la cofinita de $\mathbb R^2$ no sería cerrado. $\blacksquare$
+**Demostración · [Proposición 4.14](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-zariski-r).** En $\mathbb R$, un polinomio no nulo de grado $m$ tiene a lo sumo $m$ raíces. Si $S$ tiene algún polinomio no nulo, $Z(S)$ está dentro de sus raíces y es finito; si no, $Z(S)=\mathbb R$. Recíprocamente, un finito $\{a_1,\dots,a_k\}$ es $Z(\{(x-a_1)\cdots(x-a_k)\})$, y $\varnothing=Z(\{1\})$. Los cerrados de Zariski son, entonces, $\mathbb R$ y los finitos: los de la cofinita. En $\mathbb R^2$, el eje $\{y=0\}=Z(\{y\})$ es cerrado de Zariski, infinito y distinto de $\mathbb R^2$; en la cofinita de $\mathbb R^2$ no sería cerrado.
 
 ∎
 
@@ -1952,7 +1952,7 @@ $A^\circ$ es el mayor abierto dentro de $A$, y $\overline A$, el menor cerrado q
 
 (2) Si $x\in\overline A\setminus A$, toda vecindad de $x$ corta a $A$ por (1), y el punto de corte no es $x$, porque $x\notin A$: $x\in A'$. Así $\overline A\subseteq A\cup A'$. Al revés, $A\subseteq\overline A$, y si $x\in A'$ toda vecindad corta a $A$, así que $x\in\overline A$ por (1). Entonces $A$ es cerrado si y solo si $A=\overline A=A\cup A'$, es decir, si $A'\subseteq A$.
 
-(3) $x\in A^\circ$ si y solo si alguna vecindad de $x$ está dentro de $A$, es decir, alguna vecindad no corta a $X\setminus A$, que por (1) es $x\notin\overline{X\setminus A}$. Luego $\partial A=\overline A\setminus A^\circ=\overline A\cap\overline{X\setminus A}$. $\blacksquare$
+(3) $x\in A^\circ$ si y solo si alguna vecindad de $x$ está dentro de $A$, es decir, alguna vecindad no corta a $X\setminus A$, que por (1) es $x\notin\overline{X\setminus A}$. Luego $\partial A=\overline A\setminus A^\circ=\overline A\cap\overline{X\setminus A}$.
 
 ∎
 
@@ -1979,7 +1979,7 @@ Una topología también se puede dar por su operador de clausura, como observó 
 
 **Demostración · [Teorema 4.19](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-kuratowski-1).** (K1) $\varnothing$ es cerrado, porque su complemento $X$ es abierto, y es el menor cerrado que contiene a $\varnothing$. (K2) $\overline A$ es intersección de conjuntos que contienen a $A$. (K3) $\overline A$ es cerrado, así que es el menor cerrado que lo contiene: $\overline{\overline A}=\overline A$.
 
-(K4) Si $A\subseteq B$, todo cerrado que contiene a $B$ contiene a $A$, así que $\overline A\subseteq\overline B$: la clausura es monótona. Como $A$ y $B$ están en $A\cup B$, la monotonía da $\overline A\cup\overline B\subseteq\overline{A\cup B}$. Al revés, $\overline A\cup\overline B$ es cerrado (unión de dos cerrados: su complemento es la intersección de dos abiertos) y contiene a $A\cup B$; como $\overline{A\cup B}$ es el menor cerrado con esa propiedad, $\overline{A\cup B}\subseteq\overline A\cup\overline B$. $\blacksquare$
+(K4) Si $A\subseteq B$, todo cerrado que contiene a $B$ contiene a $A$, así que $\overline A\subseteq\overline B$: la clausura es monótona. Como $A$ y $B$ están en $A\cup B$, la monotonía da $\overline A\cup\overline B\subseteq\overline{A\cup B}$. Al revés, $\overline A\cup\overline B$ es cerrado (unión de dos cerrados: su complemento es la intersección de dos abiertos) y contiene a $A\cup B$; como $\overline{A\cup B}$ es el menor cerrado con esa propiedad, $\overline{A\cup B}\subseteq\overline A\cup\overline B$.
 
 ∎
 
@@ -2009,7 +2009,7 @@ La idea: los conjuntos con $c(A)=A$ hacen de cerrados; K4 da las uniones finitas
 
 *La clausura es $c$.* Por (K3), $c(A)$ es $c$-cerrado, y por (K2) contiene a $A$: es un cerrado de $\mathcal T_c$ que contiene a $A$, así que $\overline A\subseteq c(A)$. Si $F$ es cualquier cerrado de $\mathcal T_c$ con $A\subseteq F$, la monotonía da $c(A)\subseteq c(F)=F$. Luego $c(A)$ está en todos los cerrados que contienen a $A$, y $c(A)\subseteq\overline A$.
 
-*De ida y vuelta.* Si $c$ es la clausura de $\mathcal T$, los $c$-cerrados son los $A$ con $\overline A=A$, que son exactamente los cerrados de $\mathcal T$ por la [Proposición 4.17](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-clausura-vecindades). Sus complementos son los abiertos de $\mathcal T$: $\mathcal T_c=\mathcal T$. $\blacksquare$
+*De ida y vuelta.* Si $c$ es la clausura de $\mathcal T$, los $c$-cerrados son los $A$ con $\overline A=A$, que son exactamente los cerrados de $\mathcal T$ por la [Proposición 4.17](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-clausura-vecindades). Sus complementos son los abiertos de $\mathcal T$: $\mathcal T_c=\mathcal T$.
 
 ∎
 
@@ -2034,7 +2034,7 @@ No toda familia es base de alguna topología: los $(n,n+2)$ con $n$ entero cubre
 
 Entonces la familia $\mathcal T_{\mathcal B}$ de las uniones de elementos de $\mathcal B$ (incluida la unión vacía) es una topología, y $\mathcal B$ es una base de ella. Es la menor topología que contiene a $\mathcal B$.
 
-**Demostración · [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base).** La unión vacía da $\varnothing\in\mathcal T_{\mathcal B}$, y por (B1) $X$ es la unión de todos los básicos. Una unión de uniones de básicos es una unión de básicos. Queda la intersección: sean $U=\bigcup_iB_i$ y $V=\bigcup_jB'_j$ en $\mathcal T_{\mathcal B}$ y $x\in U\cap V$. Entonces $x\in B_i\cap B'_j$ para algún $i$ y algún $j$, y (B2) da un $B_x\in\mathcal B$ con $x\in B_x\subseteq B_i\cap B'_j\subseteq U\cap V$. Así $U\cap V=\bigcup_{x\in U\cap V}B_x$ es una unión de básicos. Por último, toda topología que contiene a $\mathcal B$ contiene sus uniones, es decir, contiene a $\mathcal T_{\mathcal B}$. $\blacksquare$
+**Demostración · [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base).** La unión vacía da $\varnothing\in\mathcal T_{\mathcal B}$, y por (B1) $X$ es la unión de todos los básicos. Una unión de uniones de básicos es una unión de básicos. Queda la intersección: sean $U=\bigcup_iB_i$ y $V=\bigcup_jB'_j$ en $\mathcal T_{\mathcal B}$ y $x\in U\cap V$. Entonces $x\in B_i\cap B'_j$ para algún $i$ y algún $j$, y (B2) da un $B_x\in\mathcal B$ con $x\in B_x\subseteq B_i\cap B'_j\subseteq U\cap V$. Así $U\cap V=\bigcup_{x\in U\cap V}B_x$ es una unión de básicos. Por último, toda topología que contiene a $\mathcal B$ contiene sus uniones, es decir, contiene a $\mathcal T_{\mathcal B}$.
 
 ∎
 
@@ -2044,7 +2044,7 @@ Entonces la familia $\mathcal T_{\mathcal B}$ de las uniones de elementos de $\m
 
 **Proposición 4.25** (comparar topologías con bases). Sean $\mathcal B$ y $\mathcal B'$ bases de $\mathcal T$ y $\mathcal T'$ sobre $X$. Entonces $\mathcal T\subseteq\mathcal T'$ si y solo si para cada $B\in\mathcal B$ y cada $x\in B$ hay un $B'\in\mathcal B'$ con $x\in B'\subseteq B$.
 
-**Demostración · [Proposición 4.25](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-comparar).** Si $\mathcal T\subseteq\mathcal T'$, cada $B\in\mathcal B$ es abierto de $\mathcal T'$, y como $\mathcal B'$ es base de $\mathcal T'$, hay $B'$ con $x\in B'\subseteq B$. Recíprocamente, si $U\in\mathcal T$ y $x\in U$, hay $B\in\mathcal B$ con $x\in B\subseteq U$ y, por hipótesis, $B'\in\mathcal B'$ con $x\in B'\subseteq B\subseteq U$. Entonces $U$ es unión de elementos de $\mathcal B'$ y está en $\mathcal T'$. $\blacksquare$
+**Demostración · [Proposición 4.25](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-comparar).** Si $\mathcal T\subseteq\mathcal T'$, cada $B\in\mathcal B$ es abierto de $\mathcal T'$, y como $\mathcal B'$ es base de $\mathcal T'$, hay $B'$ con $x\in B'\subseteq B$. Recíprocamente, si $U\in\mathcal T$ y $x\in U$, hay $B\in\mathcal B$ con $x\in B\subseteq U$ y, por hipótesis, $B'\in\mathcal B'$ con $x\in B'\subseteq B\subseteq U$. Entonces $U$ es unión de elementos de $\mathcal B'$ y está en $\mathcal T'$.
 
 ∎
 
@@ -2054,7 +2054,7 @@ Con ella, la [Proposición 4.11](https://aaramirez.github.io/mate-topologia/04-e
 
 **Proposición 4.27** (de la subbase a la base). Si $\mathcal S$ es una subbase, la familia $\mathcal B$ de las intersecciones finitas $S_1\cap\cdots\cap S_k$ de elementos de $\mathcal S$ es base de una topología, la menor que contiene a $\mathcal S$.
 
-**Demostración · [Proposición 4.27](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-subbase-base).** (B1): todo $x$ está en algún $S\in\mathcal S$, que es una intersección de un solo elemento. (B2): la intersección de dos intersecciones finitas, $(S_1\cap\cdots\cap S_k)\cap(S'_1\cap\cdots\cap S'_m)$, es otra intersección finita, así que se puede tomar $B_3=B_1\cap B_2$. Por el [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base), las uniones de elementos de $\mathcal B$ forman una topología. Toda topología que contiene a $\mathcal S$ contiene sus intersecciones finitas y las uniones de estas: es la menor. $\blacksquare$
+**Demostración · [Proposición 4.27](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-subbase-base).** (B1): todo $x$ está en algún $S\in\mathcal S$, que es una intersección de un solo elemento. (B2): la intersección de dos intersecciones finitas, $(S_1\cap\cdots\cap S_k)\cap(S'_1\cap\cdots\cap S'_m)$, es otra intersección finita, así que se puede tomar $B_3=B_1\cap B_2$. Por el [Teorema 4.23](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-criterio-base), las uniones de elementos de $\mathcal B$ forman una topología. Toda topología que contiene a $\mathcal S$ contiene sus intersecciones finitas y las uniones de estas: es la menor.
 
 ∎
 
@@ -2090,7 +2090,7 @@ Con ella, $Y$ es un **subespacio** (*subspace*) de $X$.
 
 (2) $A\subseteq Y$ es cerrado en $Y$ si y solo si $Y\setminus A=U\cap Y$ con $U$ abierto en $X$, si y solo si $A=Y\setminus(U\cap Y)=(X\setminus U)\cap Y$, con $X\setminus U$ cerrado en $X$.
 
-(3) Si $Y$ es abierto, $U\cap Y$ es intersección de dos abiertos de $X$. Si $Y$ es cerrado, $F\cap Y$ es intersección de dos cerrados de $X$. $\blacksquare$
+(3) Si $Y$ es abierto, $U\cap Y$ es intersección de dos abiertos de $X$. Si $Y$ es cerrado, $F\cap Y$ es intersección de dos cerrados de $X$.
 
 ∎
 
@@ -2125,7 +2125,7 @@ La idea: (1) y (2) se pasan por complementos; (3) dice que los puntos pegados a 
 
 (1 ⇒ 4) Dados $x$ y una vecindad $V$ de $f(x)$, el conjunto $U=f^{-1}(V)$ es abierto por (1), contiene a $x$ y cumple $f(U)\subseteq V$.
 
-(4 ⇒ 1) Sea $V$ abierto en $Y$. Para cada $x\in f^{-1}(V)$, $V$ es vecindad de $f(x)$, y (4) da una vecindad $U_x$ de $x$ con $f(U_x)\subseteq V$, es decir, $U_x\subseteq f^{-1}(V)$. Entonces $f^{-1}(V)=\bigcup_xU_x$ es abierto. $\blacksquare$
+(4 ⇒ 1) Sea $V$ abierto en $Y$. Para cada $x\in f^{-1}(V)$, $V$ es vecindad de $f(x)$, y (4) da una vecindad $U_x$ de $x$ con $f(U_x)\subseteq V$, es decir, $U_x\subseteq f^{-1}(V)$. Entonces $f^{-1}(V)=\bigcup_xU_x$ es abierto.
 
 ∎
 
@@ -2133,7 +2133,7 @@ La idea: (1) y (2) se pasan por complementos; (3) dice que los puntos pegados a 
 
 **Corolario 4.33** (composición). Si $f:X\to Y$ y $g:Y\to Z$ son continuas, $g\circ f$ es continua; y la restricción de una continua a un subespacio, con la topología relativa, es continua.
 
-**Demostración · [Corolario 4.33](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-composicion).** $(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$ es abierto si $W$ lo es. Para $Y'\subseteq X$, $(f|_{Y'})^{-1}(V)=f^{-1}(V)\cap Y'$, abierto en $Y'$ por [(4.4)](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#eq:top04-relativa). $\blacksquare$
+**Demostración · [Corolario 4.33](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-composicion).** $(g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))$ es abierto si $W$ lo es. Para $Y'\subseteq X$, $(f|_{Y'})^{-1}(V)=f^{-1}(V)\cap Y'$, abierto en $Y'$ por [(4.4)](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#eq:top04-relativa).
 
 ∎
 
@@ -2153,7 +2153,7 @@ Un homeomorfismo lleva abiertos en abiertos, $U\mapsto f(U)$: dos espacios homeo
 
 **Proposición 4.35** (biyección continua y abierta). Para una biyección continua $f:X\to Y$ son equivalentes: $f$ es homeomorfismo; $f$ es abierta; $f$ es cerrada.
 
-**Demostración · [Proposición 4.35](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-homeo-abierta).** Sea $g=f^{-1}$. Para todo $U\subseteq X$, como $f$ es biyectiva, $g^{-1}(U)=f(U)$. Entonces $g$ es continua si y solo si $f(U)$ es abierto para todo abierto $U$, es decir, si $f$ es abierta. Con cerrados es igual, usando la [Teorema 4.32](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-continuidad-equiv). $\blacksquare$
+**Demostración · [Proposición 4.35](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-homeo-abierta).** Sea $g=f^{-1}$. Para todo $U\subseteq X$, como $f$ es biyectiva, $g^{-1}(U)=f(U)$. Entonces $g$ es continua si y solo si $f(U)$ es abierto para todo abierto $U$, es decir, si $f$ es abierta. Con cerrados es igual, usando la [Teorema 4.32](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html#top04-continuidad-equiv).
 
 ∎
 
@@ -2397,7 +2397,7 @@ Un elemento de la subbase restringe **una** coordenada; una intersección finita
 
 **Proposición 5.4** (la base de la topología producto). Los conjuntos $\prod_\alpha U_\alpha$ con $U_\alpha$ abierto en $X_\alpha$ y $U_\alpha=X_\alpha$ salvo para finitos índices forman una base de la topología producto. En particular, si $J$ es finito, la topología producto y la de cajas coinciden, y siempre la de cajas es más fina que la producto.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-base-producto).** Por el [cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html), las intersecciones finitas de elementos de la subbase forman una base. Una intersección finita $\pi_{\beta_1}^{-1}(U_1)\cap\cdots\cap\pi_{\beta_n}^{-1}(U_n)$ es el conjunto de las $x$ con $x_{\beta_i}\in U_i$ para cada $i$, es decir $\prod_\alpha V_\alpha$, donde $V_\alpha$ es la intersección de los $U_i$ con $\beta_i=\alpha$ (abierto, por ser una intersección finita) y $V_\alpha=X_\alpha$ si $\alpha$ no es ningún $\beta_i$. Al revés, si $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_n$, entonces $\prod U_\alpha=\bigcap_{i}\pi_{\alpha_i}^{-1}(U_{\alpha_i})$. Con $J$ finito toda caja tiene finitas coordenadas restringidas, así que las dos bases coinciden. Y como todo abierto básico de la producto es una caja, todo abierto de la producto lo es de la de cajas. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-base-producto).** Por el [cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html), las intersecciones finitas de elementos de la subbase forman una base. Una intersección finita $\pi_{\beta_1}^{-1}(U_1)\cap\cdots\cap\pi_{\beta_n}^{-1}(U_n)$ es el conjunto de las $x$ con $x_{\beta_i}\in U_i$ para cada $i$, es decir $\prod_\alpha V_\alpha$, donde $V_\alpha$ es la intersección de los $U_i$ con $\beta_i=\alpha$ (abierto, por ser una intersección finita) y $V_\alpha=X_\alpha$ si $\alpha$ no es ningún $\beta_i$. Al revés, si $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_n$, entonces $\prod U_\alpha=\bigcap_{i}\pi_{\alpha_i}^{-1}(U_{\alpha_i})$. Con $J$ finito toda caja tiene finitas coordenadas restringidas, así que las dos bases coinciden. Y como todo abierto básico de la producto es una caja, todo abierto de la producto lo es de la de cajas.
 
 ∎
 
@@ -2409,7 +2409,7 @@ La diferencia se ve en $\mathbb R^\omega=\prod_{n\in\mathbb N}\mathbb R$, el esp
 
 **Demostración · [Proposición 5.5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-convergencia-coordenadas).** (⇒) Cada $\pi_\alpha$ es continua, porque la preimagen de un abierto $U_\alpha$ es un elemento de la subbase, y una función continua lleva sucesiones convergentes en convergentes: si $W$ es un abierto que contiene a $\pi_\alpha(x)$, entonces $\pi_\alpha^{-1}(W)$ es un abierto que contiene a $x$, la cola de la sucesión está en él, y la cola de las imágenes está en $W$.
 
-(⇐) Sea $B=\prod U_\alpha$ un abierto básico que contiene a $x$, con $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_k$. Para cada $i$ hay un $N_i$ tal que $x^{(n)}_{\alpha_i}\in U_{\alpha_i}$ si $n\ge N_i$. Con $N=\max N_i$, para $n\ge N$ todas las coordenadas restringidas de $x^{(n)}$ están donde deben y las demás no tienen restricción: $x^{(n)}\in B$. Como todo abierto que contiene a $x$ contiene un básico, $x^{(n)}\to x$. $\blacksquare$
+(⇐) Sea $B=\prod U_\alpha$ un abierto básico que contiene a $x$, con $U_\alpha=X_\alpha$ salvo para $\alpha_1,\dots,\alpha_k$. Para cada $i$ hay un $N_i$ tal que $x^{(n)}_{\alpha_i}\in U_{\alpha_i}$ si $n\ge N_i$. Con $N=\max N_i$, para $n\ge N$ todas las coordenadas restringidas de $x^{(n)}$ están donde deben y las demás no tienen restricción: $x^{(n)}\in B$. Como todo abierto que contiene a $x$ contiene un básico, $x^{(n)}\to x$.
 
 ∎
 
@@ -2443,7 +2443,7 @@ $$
 
 que es abierto porque $f_\beta$ es continua.
 
-Para la última frase: si una topología $\mathcal T'$ en $\prod X_\alpha$ hace continuas a todas las $\pi_\beta$, contiene a cada $\pi_\beta^{-1}(U)$, es decir a la subbase $\mathcal S$, y por lo tanto a la topología que $\mathcal S$ genera. $\blacksquare$
+Para la última frase: si una topología $\mathcal T'$ en $\prod X_\alpha$ hace continuas a todas las $\pi_\beta$, contiene a cada $\pi_\beta^{-1}(U)$, es decir a la subbase $\mathcal S$, y por lo tanto a la topología que $\mathcal S$ genera.
 
 ∎
 
@@ -2453,7 +2453,7 @@ Para la última frase: si una topología $\mathcal T'$ en $\prod X_\alpha$ hace 
 
 **Corolario 5.10** (sumas y productos de funciones continuas). Si $f,g:Z\to\mathbb R$ son continuas, también lo son $f+g$, $fg$ y, donde $g\neq0$, $f/g$. Una función $Z\to\mathbb R^n$ es continua si y solo si lo son sus $n$ componentes.
 
-**Demostración · [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones).** La segunda frase es el [Teorema 5.8](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal) con $\mathbb R^n=\mathbb R\times\cdots\times\mathbb R$ (por el [Ejemplo 5.2](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-ej-r2), la producto es la euclídea). Para la primera, $z\mapsto(f(z),g(z))$ es continua de $Z$ en $\mathbb R^2$ por la propiedad universal, y $f+g$ es su composición con la suma $(a,b)\mapsto a+b$, que es continua en $\mathbb R^2$ (es de Lipschitz, [cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)). Lo mismo con el producto $(a,b)\mapsto ab$ y el cociente $(a,b)\mapsto a/b$ en el abierto $b\neq0$, continuos por el álgebra de límites de sucesiones. $\blacksquare$
+**Demostración · [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones).** La segunda frase es el [Teorema 5.8](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal) con $\mathbb R^n=\mathbb R\times\cdots\times\mathbb R$ (por el [Ejemplo 5.2](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-ej-r2), la producto es la euclídea). Para la primera, $z\mapsto(f(z),g(z))$ es continua de $Z$ en $\mathbb R^2$ por la propiedad universal, y $f+g$ es su composición con la suma $(a,b)\mapsto a+b$, que es continua en $\mathbb R^2$ (es de Lipschitz, [cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)). Lo mismo con el producto $(a,b)\mapsto ab$ y el cociente $(a,b)\mapsto a/b$ en el abierto $b\neq0$, continuos por el álgebra de límites de sucesiones.
 
 ∎
 
@@ -2479,7 +2479,7 @@ $\mathcal T_q$ es una topología porque la preimagen respeta uniones e intersecc
 
 **Teorema 5.13** (propiedad universal del cociente). Sea $X/{\sim}$ con la topología cociente y $g:X/{\sim}\to Y$. Entonces $g$ es continua si y solo si $g\circ q$ es continua. En particular, toda función continua $h:X\to Y$ constante en cada clase induce una función continua $\hat h:X/{\sim}\to Y$ con $\hat h\circ q=h$.
 
-**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente).** (⇒) Composición de continuas. (⇐) Si $V$ es abierto en $Y$, entonces $q^{-1}(g^{-1}(V))=(g\circ q)^{-1}(V)$ es abierto en $X$, y por la definición de $\mathcal T_q$, $g^{-1}(V)$ es abierto en $X/{\sim}$. Para la segunda frase, $\hat h([x])=h(x)$ está bien definida porque $h$ es constante en las clases, y $\hat h\circ q=h$ es continua. $\blacksquare$
+**Demostración · [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente).** (⇒) Composición de continuas. (⇐) Si $V$ es abierto en $Y$, entonces $q^{-1}(g^{-1}(V))=(g\circ q)^{-1}(V)$ es abierto en $X$, y por la definición de $\mathcal T_q$, $g^{-1}(V)$ es abierto en $X/{\sim}$. Para la segunda frase, $\hat h([x])=h(x)$ está bien definida porque $h$ es constante en las clases, y $\hat h\circ q=h$ es continua.
 
 ∎
 
@@ -2487,7 +2487,7 @@ Para ver que un cociente **es** un espacio conocido, la propiedad universal da l
 
 **Proposición 5.14** (el segmento pegado es el círculo). El cociente $[0,1]/(0\sim1)$ es homeomorfo al círculo $S^1$.
 
-**Demostración · [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo).** Sea $h(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$. Es continua (sus componentes lo son, [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones)), sobreyectiva sobre $S^1$ y $h(t)=h(s)$ con $t\neq s$ solo si $\{t,s\}=\{0,1\}$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente) induce $\hat h:[0,1]/{\sim}\to S^1$ continua y biyectiva. Falta ver que $\hat h^{-1}$ es continua, o sea, que $\hat h$ lleva cerrados en cerrados. Si $C$ es cerrado en el cociente, $q^{-1}(C)$ es cerrado en $[0,1]$ (su complemento es $q^{-1}$ del complemento de $C$), luego compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). Entonces $\hat h(C)=h(q^{-1}(C))$ es la imagen continua de un compacto, que es compacta, y un compacto de un espacio métrico es cerrado ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). $\blacksquare$
+**Demostración · [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo).** Sea $h(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$. Es continua (sus componentes lo son, [Corolario 5.10](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-operaciones)), sobreyectiva sobre $S^1$ y $h(t)=h(s)$ con $t\neq s$ solo si $\{t,s\}=\{0,1\}$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente) induce $\hat h:[0,1]/{\sim}\to S^1$ continua y biyectiva. Falta ver que $\hat h^{-1}$ es continua, o sea, que $\hat h$ lleva cerrados en cerrados. Si $C$ es cerrado en el cociente, $q^{-1}(C)$ es cerrado en $[0,1]$ (su complemento es $q^{-1}$ del complemento de $C$), luego compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). Entonces $\hat h(C)=h(q^{-1}(C))$ es la imagen continua de un compacto, que es compacta, y un compacto de un espacio métrico es cerrado ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)).
 
 ∎
 
@@ -2523,7 +2523,7 @@ $$
 \Phi(x,y)=\bigl((R+r\cos2\pi y)\cos2\pi x,\ (R+r\cos2\pi y)\operatorname{sen}2\pi x,\ r\operatorname{sen}2\pi y\bigr),\qquad 0<r<R.\tag{5.5}
 $$
 
-**Demostración · [Proposición 5.17](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-toro).** Sea $e(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$ y $h(x,y)=(e(x),e(y))\in S^1\times S^1$. Por la propiedad universal del producto, $h$ es continua. Es sobreyectiva, y como $e(t)=e(s)$ con $t,s\in[0,1]$ solo si $t=s$ o $\{t,s\}=\{0,1\}$, se tiene $h(x,y)=h(x',y')$ exactamente cuando $(x,y)\sim(x',y')$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente), $h$ induce una biyección continua $\hat h:T\to S^1\times S^1$. Es cerrada por el mismo argumento de la [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo): un cerrado $C$ de $T$ tiene preimagen cerrada en $I^2$, compacta por Heine-Borel en $\mathbb R^2$, y su imagen por $h$ es compacta y por lo tanto cerrada en $S^1\times S^1\subseteq\mathbb R^4$. Para $\Phi$ es igual: es continua, $\Phi(x,y)=\Phi(x',y')$ exactamente cuando $(x,y)\sim(x',y')$ (porque $R+r\cos2\pi y>0$ determina $e(x)$, y la altura y el radio determinan $e(y)$), e induce una biyección continua y cerrada del toro en su imagen. $\blacksquare$
+**Demostración · [Proposición 5.17](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-toro).** Sea $e(t)=(\cos2\pi t,\operatorname{sen}2\pi t)$ y $h(x,y)=(e(x),e(y))\in S^1\times S^1$. Por la propiedad universal del producto, $h$ es continua. Es sobreyectiva, y como $e(t)=e(s)$ con $t,s\in[0,1]$ solo si $t=s$ o $\{t,s\}=\{0,1\}$, se tiene $h(x,y)=h(x',y')$ exactamente cuando $(x,y)\sim(x',y')$. Por el [Teorema 5.13](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-universal-cociente), $h$ induce una biyección continua $\hat h:T\to S^1\times S^1$. Es cerrada por el mismo argumento de la [Proposición 5.14](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-circulo): un cerrado $C$ de $T$ tiene preimagen cerrada en $I^2$, compacta por Heine-Borel en $\mathbb R^2$, y su imagen por $h$ es compacta y por lo tanto cerrada en $S^1\times S^1\subseteq\mathbb R^4$. Para $\Phi$ es igual: es continua, $\Phi(x,y)=\Phi(x',y')$ exactamente cuando $(x,y)\sim(x',y')$ (porque $R+r\cos2\pi y>0$ determina $e(x)$, y la altura y el radio determinan $e(y)$), e induce una biyección continua y cerrada del toro en su imagen.
 
 ∎
 
@@ -2649,7 +2649,7 @@ El primer axioma es el que hace que las sucesiones basten para describir la topo
 
 **Demostración · [Proposición 5.19](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-sucesiones-bastan).** (⇐) Vale en cualquier espacio: si $a_n\to x$ con $a_n\in A$, todo abierto que contiene a $x$ contiene la cola de la sucesión, y por lo tanto puntos de $A$; eso es $x\in\overline A$ ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)).
 
-(⇒) Sea $\{B_1,B_2,\dots\}$ una base local numerable en $x$ y $V_n=B_1\cap\cdots\cap B_n$, que son abiertos, contienen a $x$ y están encajados. Como $x\in\overline A$, cada $V_n$ corta a $A$: elige $a_n\in V_n\cap A$. Si $U$ es un abierto con $x\in U$, hay un $k$ con $B_k\subseteq U$, y para $n\ge k$ se tiene $a_n\in V_n\subseteq V_k\subseteq B_k\subseteq U$. Así $a_n\to x$. $\blacksquare$
+(⇒) Sea $\{B_1,B_2,\dots\}$ una base local numerable en $x$ y $V_n=B_1\cap\cdots\cap B_n$, que son abiertos, contienen a $x$ y están encajados. Como $x\in\overline A$, cada $V_n$ corta a $A$: elige $a_n\in V_n\cap A$. Si $U$ es un abierto con $x\in U$, hay un $k$ con $B_k\subseteq U$, y para $n\ge k$ se tiene $a_n\in V_n\subseteq V_k\subseteq B_k\subseteq U$. Así $a_n\to x$.
 
 ∎
 
@@ -2669,7 +2669,7 @@ Sin el primer axioma esto puede fallar. Lo que da el segundo:
 
 (b) Sea $\mathcal U$ un cubrimiento por abiertos. Sea $N$ el conjunto de los $n$ tales que $B_n$ está dentro de algún elemento de $\mathcal U$, y para cada $n\in N$ elige uno, $U_n\supseteq B_n$. La familia $\{U_n\}_{n\in N}$ es numerable y cubre: si $x\in X$, está en algún $U\in\mathcal U$ y hay un $B_n$ con $x\in B_n\subseteq U$; entonces $n\in N$ y $x\in B_n\subseteq U_n$.
 
-(c) Si $A\subseteq X$, los conjuntos $B_n\cap A$ son abiertos de la topología relativa y forman una base de ella: un abierto relativo es $U\cap A$ con $U$ abierto, $U=\bigcup_{n\in N'}B_n$, y $U\cap A=\bigcup_{n\in N'}(B_n\cap A)$. $\blacksquare$
+(c) Si $A\subseteq X$, los conjuntos $B_n\cap A$ son abiertos de la topología relativa y forman una base de ella: un abierto relativo es $U\cap A$ con $U$ abierto, $U=\bigcup_{n\in N'}B_n$, y $U\cap A=\bigcup_{n\in N'}(B_n\cap A)$.
 
 ∎
 
@@ -2705,7 +2705,7 @@ $$
 d(y,x)\le d(y,d_k)+d(d_k,x)<\tfrac1m+\tfrac1m=\tfrac2m,\tag{5.7}
 $$
 
-así que $B(d_k,\tfrac1m)\subseteq B(x,\tfrac2m)\subseteq U$. $\blacksquare$
+así que $B(d_k,\tfrac1m)\subseteq B(x,\tfrac2m)\subseteq U$.
 
 ∎
 
@@ -2713,7 +2713,7 @@ así que $B(d_k,\tfrac1m)\subseteq B(x,\tfrac2m)\subseteq U$. $\blacksquare$
 
 **Corolario 5.24** (la recta de Sorgenfrey no es metrizable). No hay ninguna métrica en $\mathbb R$ cuya topología sea la de $\mathbb R_\ell$.
 
-**Demostración · [Corolario 5.24](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-sorgenfrey-no-metrizable).** $\mathbb R_\ell$ es separable y no es segundo numerable ([Observación 5.22](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-zoo-sorgenfrey)). Si viniera de una métrica, el [Teorema 5.23](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-metrico-separable) lo haría segundo numerable. $\blacksquare$
+**Demostración · [Corolario 5.24](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-sorgenfrey-no-metrizable).** $\mathbb R_\ell$ es separable y no es segundo numerable ([Observación 5.22](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-zoo-sorgenfrey)). Si viniera de una métrica, el [Teorema 5.23](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html#top05-metrico-separable) lo haría segundo numerable.
 
 ∎
 
@@ -2857,13 +2857,13 @@ Cada propiedad implica la anterior. Felix Hausdorff puso la tercera entre los ax
 
 **Proposición 6.2** (T₁ es tener los puntos cerrados). $X$ es T₁ si y solo si cada conjunto $\{x\}$ es cerrado.
 
-**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-t1-cerrados).** (⇒) Si $y\neq x$, hay un abierto $U_y$ con $y\in U_y$ y $x\notin U_y$. Entonces $X\setminus\{x\}=\bigcup_{y\neq x}U_y$ es abierto. (⇐) Si $\{y\}$ es cerrado, $X\setminus\{y\}$ es un abierto que contiene a $x$ y no a $y$. $\blacksquare$
+**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-t1-cerrados).** (⇒) Si $y\neq x$, hay un abierto $U_y$ con $y\in U_y$ y $x\notin U_y$. Entonces $X\setminus\{x\}=\bigcup_{y\neq x}U_y$ es abierto. (⇐) Si $\{y\}$ es cerrado, $X\setminus\{y\}$ es un abierto que contiene a $x$ y no a $y$.
 
 ∎
 
 **Proposición 6.3** (subespacios y productos de Hausdorff). Todo subespacio de un Hausdorff es Hausdorff, y un producto de espacios de Hausdorff, con la topología producto, es Hausdorff.
 
-**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-hausdorff-hereda).** Si $A\subseteq X$ y $x\neq y$ están en $A$, los abiertos disjuntos $U$, $V$ de $X$ dan los abiertos relativos disjuntos $U\cap A$, $V\cap A$. En un producto, si $x\neq y$, difieren en alguna coordenada $\beta$: $x_\beta\neq y_\beta$. Si $U$, $V$ son abiertos disjuntos de $X_\beta$ con $x_\beta\in U$ e $y_\beta\in V$, entonces $\pi_\beta^{-1}(U)$ y $\pi_\beta^{-1}(V)$ son abiertos disjuntos del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) que separan a $x$ y a $y$. $\blacksquare$
+**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-hausdorff-hereda).** Si $A\subseteq X$ y $x\neq y$ están en $A$, los abiertos disjuntos $U$, $V$ de $X$ dan los abiertos relativos disjuntos $U\cap A$, $V\cap A$. En un producto, si $x\neq y$, difieren en alguna coordenada $\beta$: $x_\beta\neq y_\beta$. Si $U$, $V$ son abiertos disjuntos de $X_\beta$ con $x_\beta\in U$ e $y_\beta\in V$, entonces $\pi_\beta^{-1}(U)$ y $\pi_\beta^{-1}(V)$ son abiertos disjuntos del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) que separan a $x$ y a $y$.
 
 ∎
 
@@ -2882,7 +2882,7 @@ En la recta, una sucesión no puede acercarse a dos números a la vez, porque a 
 
 **Teorema 6.5** (unicidad de los límites). En un espacio de Hausdorff, una sucesión converge a lo sumo a un punto.
 
-**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limites-unicos).** Supón $x_n\to x$ y $x_n\to y$ con $x\neq y$. Sean $U\ni x$ y $V\ni y$ abiertos disjuntos. Hay un $N_1$ con $x_n\in U$ para $n\ge N_1$ y un $N_2$ con $x_n\in V$ para $n\ge N_2$. Para $n\ge\max(N_1,N_2)$, $x_n\in U\cap V=\varnothing$: imposible. $\blacksquare$
+**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limites-unicos).** Supón $x_n\to x$ y $x_n\to y$ con $x\neq y$. Sean $U\ni x$ y $V\ni y$ abiertos disjuntos. Hay un $N_1$ con $x_n\in U$ para $n\ge N_1$ y un $N_2$ con $x_n\in V$ para $n\ge N_2$. Para $n\ge\max(N_1,N_2)$, $x_n\in U\cap V=\varnothing$: imposible.
 
 ∎
 
@@ -2927,7 +2927,7 @@ Lo mismo con «regular», cambiando $A$ por un punto.
 
 **Demostración · [Lema 6.9](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-reformulacion).** (⇒) $A$ y $B=X\setminus U$ son cerrados disjuntos. Sean $V\supseteq A$ y $W\supseteq B$ abiertos disjuntos. Como $V\subseteq X\setminus W$, que es cerrado, $\overline V\subseteq X\setminus W\subseteq X\setminus B=U$.
 
-(⇐) Si $A$, $B$ son cerrados disjuntos, $U=X\setminus B$ es un abierto que contiene a $A$. Con $V$ como en [(6.1)](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#eq:top06-encaje), $V$ y $X\setminus\overline V$ son abiertos disjuntos, $A\subseteq V$ y $B=X\setminus U\subseteq X\setminus\overline V$. Para «regular» la prueba es la misma con $A=\{x\}$. $\blacksquare$
+(⇐) Si $A$, $B$ son cerrados disjuntos, $U=X\setminus B$ es un abierto que contiene a $A$. Con $V$ como en [(6.1)](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#eq:top06-encaje), $V$ y $X\setminus\overline V$ son abiertos disjuntos, $A\subseteq V$ y $B=X\setminus U\subseteq X\setminus\overline V$. Para «regular» la prueba es la misma con $A=\{x\}$.
 
 ∎
 
@@ -2957,7 +2957,7 @@ $$
 U=\{x:\ d(x,A)<d(x,B)\},\qquad V=\{x:\ d(x,B)<d(x,A)\}.\tag{6.2}
 $$
 
-Son abiertos, porque $x\mapsto d(x,A)-d(x,B)$ es continua y $U$, $V$ son las preimágenes de $(-\infty,0)$ y $(0,\infty)$. Son disjuntos por definición. Si $a\in A$, entonces $d(a,A)=0$, y $d(a,B)>0$ porque $a\notin B=\overline B$: así $a\in U$. Del mismo modo $B\subseteq V$. $\blacksquare$
+Son abiertos, porque $x\mapsto d(x,A)-d(x,B)$ es continua y $U$, $V$ son las preimágenes de $(-\infty,0)$ y $(0,\infty)$. Son disjuntos por definición. Si $a\in A$, entonces $d(a,A)=0$, y $d(a,B)>0$ porque $a\notin B=\overline B$: así $a\in U$. Del mismo modo $B\subseteq V$.
 
 ∎
 
@@ -2965,7 +2965,7 @@ Son abiertos, porque $x\mapsto d(x,A)-d(x,B)$ es continua y $U$, $V$ son las pre
 
 **Corolario 6.12** (tres espacios que no vienen de ninguna métrica). La topología cofinita de $\mathbb R$, la recta con dos orígenes y el espacio de Sierpinski no son metrizables.
 
-**Demostración · [Corolario 6.12](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-no-metrizables).** Todo métrico es normal y por lo tanto Hausdorff, y ninguno de los tres lo es. $\blacksquare$
+**Demostración · [Corolario 6.12](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-no-metrizables).** Todo métrico es normal y por lo tanto Hausdorff, y ninguno de los tres lo es.
 
 ∎
 
@@ -3003,7 +3003,7 @@ $$
 
 **Dos observaciones.** (i) Si $x\in\overline{U_r}$, entonces $f(x)\le r$: para todo diádico $s>r$, $x\in\overline{U_r}\subseteq U_s$, y los diádicos mayores que $r$ se acercan a $r$ tanto como se quiera. (ii) Si $x\notin U_r$, entonces $f(x)\ge r$: para $s<r$, $U_s\subseteq U_r$, así que $x\notin U_s$, y los niveles en que $x$ está son todos $\ge r$.
 
-**Continuidad.** Sea $x_0\in X$ y $(c,d)$ un intervalo que contiene a $f(x_0)$. Elige diádicos $p$, $q$ con $c<p<f(x_0)<q<d$ y sea $W=U_q\setminus\overline{U_p}$, abierto. Por (ii), $f(x_0)<q$ da $x_0\in U_q$; por (i), $f(x_0)>p$ da $x_0\notin\overline{U_p}$: así $x_0\in W$. Si $x\in W$, entonces $x\in U_q\subseteq\overline{U_q}$ y por (i) $f(x)\le q$; y $x\notin\overline{U_p}\supseteq U_p$, así que por (ii) $f(x)\ge p$. Luego $f(W)\subseteq[p,q]\subseteq(c,d)$, y $f$ es continua en $x_0$. $\blacksquare$
+**Continuidad.** Sea $x_0\in X$ y $(c,d)$ un intervalo que contiene a $f(x_0)$. Elige diádicos $p$, $q$ con $c<p<f(x_0)<q<d$ y sea $W=U_q\setminus\overline{U_p}$, abierto. Por (ii), $f(x_0)<q$ da $x_0\in U_q$; por (i), $f(x_0)>p$ da $x_0\notin\overline{U_p}$: así $x_0\in W$. Si $x\in W$, entonces $x\in U_q\subseteq\overline{U_q}$ y por (i) $f(x)\le q$; y $x\notin\overline{U_p}\supseteq U_p$, así que por (ii) $f(x)\ge p$. Luego $f(W)\subseteq[p,q]\subseteq(c,d)$, y $f$ es continua en $x_0$.
 
 ∎
 
@@ -3096,13 +3096,13 @@ Heinrich Tietze lo demostró en 1915 para espacios métricos, y la versión para
 
 **Lema 6.16** (un paso de Tietze). Si $X$ es normal, $A$ es cerrado y $h:A\to[-r,r]$ es continua, hay $g:X\to[-\tfrac r3,\tfrac r3]$ continua con $|h-g|\le\tfrac{2r}3$ en $A$.
 
-**Demostración · [Lema 6.16](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-tietze-paso).** Los conjuntos $A_-=h^{-1}([-r,-\tfrac r3])$ y $A_+=h^{-1}([\tfrac r3,r])$ son cerrados en $A$, luego en $X$ (porque $A$ es cerrado), y disjuntos. Por el lema de Urysohn hay $\varphi:X\to[0,1]$ continua con $\varphi=0$ en $A_-$ y $\varphi=1$ en $A_+$ (si uno es vacío, sirve una constante). Sea $g=\tfrac r3(2\varphi-1)$, con valores en $[-\tfrac r3,\tfrac r3]$. En $A_-$, $g=-\tfrac r3$ y $h\in[-r,-\tfrac r3]$; en $A_+$, $g=\tfrac r3$ y $h\in[\tfrac r3,r]$; en el resto de $A$, $h$ y $g$ están en $[-\tfrac r3,\tfrac r3]$. En los tres casos $|h-g|\le\tfrac{2r}3$. $\blacksquare$
+**Demostración · [Lema 6.16](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-tietze-paso).** Los conjuntos $A_-=h^{-1}([-r,-\tfrac r3])$ y $A_+=h^{-1}([\tfrac r3,r])$ son cerrados en $A$, luego en $X$ (porque $A$ es cerrado), y disjuntos. Por el lema de Urysohn hay $\varphi:X\to[0,1]$ continua con $\varphi=0$ en $A_-$ y $\varphi=1$ en $A_+$ (si uno es vacío, sirve una constante). Sea $g=\tfrac r3(2\varphi-1)$, con valores en $[-\tfrac r3,\tfrac r3]$. En $A_-$, $g=-\tfrac r3$ y $h\in[-r,-\tfrac r3]$; en $A_+$, $g=\tfrac r3$ y $h\in[\tfrac r3,r]$; en el resto de $A$, $h$ y $g$ están en $[-\tfrac r3,\tfrac r3]$. En los tres casos $|h-g|\le\tfrac{2r}3$.
 
 ∎
 
 **Lema 6.17** (el límite uniforme de continuas es continuo). Si $F_n:X\to\mathbb R$ son continuas y $\sup_X|F_n-F|\to0$, entonces $F$ es continua.
 
-**Demostración · [Lema 6.17](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limite-uniforme).** Sea $x_0\in X$ y $\varepsilon>0$. Elige $n$ con $|F_n-F|<\varepsilon/3$ en todo $X$, y un abierto $W\ni x_0$ con $|F_n(x)-F_n(x_0)|<\varepsilon/3$ para $x\in W$. Para $x\in W$, $|F(x)-F(x_0)|\le|F(x)-F_n(x)|+|F_n(x)-F_n(x_0)|+|F_n(x_0)-F(x_0)|<\varepsilon$. $\blacksquare$
+**Demostración · [Lema 6.17](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limite-uniforme).** Sea $x_0\in X$ y $\varepsilon>0$. Elige $n$ con $|F_n-F|<\varepsilon/3$ en todo $X$, y un abierto $W\ni x_0$ con $|F_n(x)-F_n(x_0)|<\varepsilon/3$ para $x\in W$. Para $x\in W$, $|F(x)-F(x_0)|\le|F(x)-F_n(x)|+|F_n(x)-F_n(x_0)|+|F_n(x_0)-F(x_0)|<\varepsilon$.
 
 ∎
 
@@ -3116,7 +3116,7 @@ $$
 
 La serie $F=\sum_kg_k$ converge en cada punto, y uniformemente: la cola desde $n+1$ está acotada por $\sum_{k>n}\tfrac13(\tfrac23)^{k-1}=(\tfrac23)^n$. Por el [Lema 6.17](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#top06-limite-uniforme), $F$ es continua. Además $|F|\le\sum_k\tfrac13(\tfrac23)^{k-1}=1$, y en $A$, haciendo $n\to\infty$ en [(6.5)](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html#eq:top06-tietze), $F=f$.
 
-**El caso $\mathbb R$.** Sea $\eta(t)=t/(1+|t|)$, un homeomorfismo de $\mathbb R$ en $(-1,1)$. Por el caso anterior, $\eta\circ f$ tiene una extensión continua $G:X\to[-1,1]$. El conjunto $C=G^{-1}(\{-1,1\})$ es cerrado y no corta a $A$, donde $G=\eta\circ f$ toma valores en $(-1,1)$. Por Urysohn hay $\varphi:X\to[0,1]$ con $\varphi=1$ en $A$ y $\varphi=0$ en $C$. La función $\varphi G$ es continua, vale $\eta\circ f$ en $A$ y toma valores en $(-1,1)$: en $C$ vale $0$, y fuera de $C$ es $|\varphi G|\le|G|<1$. Entonces $F=\eta^{-1}\circ(\varphi G)$ es la extensión buscada. $\blacksquare$
+**El caso $\mathbb R$.** Sea $\eta(t)=t/(1+|t|)$, un homeomorfismo de $\mathbb R$ en $(-1,1)$. Por el caso anterior, $\eta\circ f$ tiene una extensión continua $G:X\to[-1,1]$. El conjunto $C=G^{-1}(\{-1,1\})$ es cerrado y no corta a $A$, donde $G=\eta\circ f$ toma valores en $(-1,1)$. Por Urysohn hay $\varphi:X\to[0,1]$ con $\varphi=1$ en $A$ y $\varphi=0$ en $C$. La función $\varphi G$ es continua, vale $\eta\circ f$ en $A$ y toma valores en $(-1,1)$: en $C$ vale $0$, y fuera de $C$ es $|\varphi G|\le|G|<1$. Entonces $F=\eta^{-1}\circ(\varphi G)$ es la extensión buscada.
 
 ∎
 
@@ -3302,7 +3302,7 @@ La definición dice «no existe», lo que es difícil de verificar directamente.
 
 (b ⇒ c) Si $f:X\to\{0,1\}$ es continua, $f^{-1}(\{0\})$ es abierto, porque $\{0\}$ es abierto en la discreta, y cerrado, porque $\{0\}$ también es cerrado. Por (b) es $\varnothing$ o $X$, y $f$ vale constantemente $1$ o $0$.
 
-(c ⇒ a) Si $U$, $V$ fueran una separación, la función que vale $0$ en $U$ y $1$ en $V$ sería continua (las preimágenes de $\varnothing$, $\{0\}$, $\{1\}$ y $\{0,1\}$ son $\varnothing$, $U$, $V$ y $X$, abiertos) y no constante. $\blacksquare$
+(c ⇒ a) Si $U$, $V$ fueran una separación, la función que vale $0$ en $U$ y $1$ en $V$ sería continua (las preimágenes de $\varnothing$, $\{0\}$, $\{1\}$ y $\{0,1\}$ son $\varnothing$, $U$, $V$ y $X$, abiertos) y no constante.
 
 ∎
 
@@ -3332,7 +3332,7 @@ $$
 
 *$s\in A$.* $A$ es cerrado en $I$, así que $A=F\cap I$ con $F$ cerrado en $\mathbb R$, y $A\cap[a,b]=F\cap[a,b]$ es cerrado en $\mathbb R$; un cerrado acotado y no vacío contiene su supremo. Por eso $s\in A$, y $s<b$ porque $b\notin A$.
 
-*Contradicción.* $A$ es abierto en $I$: hay $\delta>0$ con $(s-\delta,s+\delta)\cap I\subseteq A$. Si $0<t<\min(\delta,\,b-s)$, el punto $s+t$ está en $[a,b]\subseteq I$, luego en $A\cap[a,b]$, y es mayor que $s$. Esto contradice que $s$ sea el supremo. Entonces $B=\varnothing$, $A=I$, y por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias) $I$ es conexo. $\blacksquare$
+*Contradicción.* $A$ es abierto en $I$: hay $\delta>0$ con $(s-\delta,s+\delta)\cap I\subseteq A$. Si $0<t<\min(\delta,\,b-s)$, el punto $s+t$ está en $[a,b]\subseteq I$, luego en $A\cap[a,b]$, y es mayor que $s$. Esto contradice que $s$ sea el supremo. Entonces $B=\varnothing$, $A=I$, y por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias) $I$ es conexo.
 
 ∎
 
@@ -3356,13 +3356,13 @@ $$
 
 **Teorema 7.10** (imagen continua de un conexo). Si $X$ es conexo y $f:X\to Y$ es continua, entonces $f(X)$ es conexo.
 
-**Demostración · [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen).** La función $f$, vista como $X\to f(X)$ con la topología relativa, es continua y sobreyectiva ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)). Sea $g:f(X)\to\{0,1\}$ continua. La composición $g\circ f:X\to\{0,1\}$ es continua y, como $X$ es conexo, constante. Como todo punto de $f(X)$ es de la forma $f(x)$, $g$ es constante. Por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias), $f(X)$ es conexo. $\blacksquare$
+**Demostración · [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen).** La función $f$, vista como $X\to f(X)$ con la topología relativa, es continua y sobreyectiva ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)). Sea $g:f(X)\to\{0,1\}$ continua. La composición $g\circ f:X\to\{0,1\}$ es continua y, como $X$ es conexo, constante. Como todo punto de $f(X)$ es de la forma $f(x)$, $g$ es constante. Por la [Proposición 7.2](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-equivalencias), $f(X)$ es conexo.
 
 ∎
 
 **Corolario 7.11** (valor intermedio generalizado). Si $X$ es conexo, $f:X\to\mathbb R$ es continua, $a,b\in X$ y $f(a)<r<f(b)$, entonces existe $c\in X$ con $f(c)=r$.
 
-**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi).** $f(X)$ es conexo en $\mathbb R$, luego es un intervalo por el [Teorema 7.6](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-intervalos); contiene a $f(a)$ y a $f(b)$, así que contiene a $r$. $\blacksquare$
+**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi).** $f(X)$ es conexo en $\mathbb R$, luego es un intervalo por el [Teorema 7.6](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-intervalos); contiene a $f(a)$ y a $f(b)$, así que contiene a $r$.
 
 ∎
 
@@ -3372,7 +3372,7 @@ Tres consecuencias inmediatas. La conexidad es una **propiedad topológica**: un
 
 **Corolario 7.12** (punto fijo en el intervalo). Toda función continua $f:[0,1]\to[0,1]$ tiene un punto fijo.
 
-**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-punto-fijo).** Sea $g(x)=f(x)-x$, continua. Como $f$ toma valores en $[0,1]$, $g(0)=f(0)\ge0$ y $g(1)=f(1)-1\le0$. Si alguno es $0$, ya está; si no, $g(0)>0>g(1)$ y el [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi) da $c$ con $g(c)=0$, es decir, $f(c)=c$. $\blacksquare$
+**Demostración · [Corolario 7.12](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-punto-fijo).** Sea $g(x)=f(x)-x$, continua. Como $f$ toma valores en $[0,1]$, $g(0)=f(0)\ge0$ y $g(1)=f(1)-1\le0$. Si alguno es $0$, ya está; si no, $g(0)>0>g(1)$ y el [Corolario 7.11](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-tvi) da $c$ con $g(c)=0$, es decir, $f(c)=c$.
 
 ∎
 
@@ -3466,13 +3466,13 @@ f(x) = 0,5 + 0,45 sen(10x):  g(0) = +0.5000   g(1) = -0.7448
 
 **Lema 7.13** (unión de conexos con un punto común). Si $\{A_\alpha\}$ es una familia de subconjuntos conexos de $X$ y todos contienen un punto $p$, entonces $\bigcup_\alpha A_\alpha$ es conexo.
 
-**Demostración · [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union).** Sea $f:\bigcup_\alpha A_\alpha\to\{0,1\}$ continua. Su restricción a cada $A_\alpha$ es continua y, como $A_\alpha$ es conexo, constante; como $p\in A_\alpha$, esa constante es $f(p)$. Entonces $f\equiv f(p)$ en toda la unión. $\blacksquare$
+**Demostración · [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union).** Sea $f:\bigcup_\alpha A_\alpha\to\{0,1\}$ continua. Su restricción a cada $A_\alpha$ es continua y, como $A_\alpha$ es conexo, constante; como $p\in A_\alpha$, esa constante es $f(p)$. Entonces $f\equiv f(p)$ en toda la unión.
 
 ∎
 
 **Lema 7.14** (entre un conexo y su clausura). Si $A\subseteq X$ es conexo y $A\subseteq B\subseteq\overline A$, entonces $B$ es conexo. En particular, $\overline A$ es conexo.
 
-**Demostración · [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura).** Sea $f:B\to\{0,1\}$ continua. En $A$ es constante, digamos igual a $c$. El conjunto $f^{-1}(c)$ es cerrado en $B$ y contiene a $A$, así que contiene a la clausura de $A$ en $B$, que es $\overline A\cap B=B$. Luego $f\equiv c$. $\blacksquare$
+**Demostración · [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura).** Sea $f:B\to\{0,1\}$ continua. En $A$ es constante, digamos igual a $c$. El conjunto $f^{-1}(c)$ es cerrado en $B$ y contiene a $A$, así que contiene a la clausura de $A$ en $B$, que es $\overline A\cap B=B$. Luego $f\equiv c$.
 
 ∎
 
@@ -3480,7 +3480,7 @@ Diremos que $x\sim y$ si hay un conexo que contiene a los dos. La relación es r
 
 **Teorema 7.15** (las componentes). Sea $C(x)$ la componente de $x$. Entonces $C(x)$ es la unión de todos los conexos que contienen a $x$; es conexa y es el conexo más grande que contiene a $x$; es cerrada; y las componentes forman una partición de $X$ en la que cada conexo cae dentro de una sola.
 
-**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes).** Por definición, $y\in C(x)$ si y solo si algún conexo contiene a $x$ y a $y$, es decir, si $y$ está en la unión de los conexos que contienen a $x$. Esa unión es conexa por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union) (todos contienen a $x$) y contiene a cualquier otro conexo que contenga a $x$: es el más grande. Por el [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura), $\overline{C(x)}$ es conexo y contiene a $x$, así que $\overline{C(x)}\subseteq C(x)$: es cerrada. Las clases de una equivalencia forman una partición, y un conexo $D$ con un punto $x$ queda dentro de $C(x)$. $\blacksquare$
+**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes).** Por definición, $y\in C(x)$ si y solo si algún conexo contiene a $x$ y a $y$, es decir, si $y$ está en la unión de los conexos que contienen a $x$. Esa unión es conexa por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union) (todos contienen a $x$) y contiene a cualquier otro conexo que contenga a $x$: es el más grande. Por el [Lema 7.14](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-clausura), $\overline{C(x)}$ es conexo y contiene a $x$, así que $\overline{C(x)}\subseteq C(x)$: es cerrada. Las clases de una equivalencia forman una partición, y un conexo $D$ con un punto $x$ queda dentro de $C(x)$.
 
 ∎
 
@@ -3502,7 +3502,7 @@ Un homeomorfismo lleva componentes en componentes, así que **el número de comp
 
 **Proposición 7.17** (por caminos implica conexo). Todo espacio conexo por caminos es conexo.
 
-**Demostración · [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo).** Fija $p\in X$ (si $X$ es vacío no hay nada que probar). Para cada $x$ elige un camino $\gamma_x$ de $p$ a $x$. Su imagen $\gamma_x([0,1])$ es conexa por el [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen) y contiene a $p$ y a $x$. Entonces $X=\bigcup_x\gamma_x([0,1])$ es conexo por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union). $\blacksquare$
+**Demostración · [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo).** Fija $p\in X$ (si $X$ es vacío no hay nada que probar). Para cada $x$ elige un camino $\gamma_x$ de $p$ a $x$. Su imagen $\gamma_x([0,1])$ es conexa por el [Teorema 7.10](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-imagen) y contiene a $p$ y a $x$. Entonces $X=\bigcup_x\gamma_x([0,1])$ es conexo por el [Lema 7.13](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-union).
 
 ∎
 
@@ -3528,7 +3528,7 @@ La idea: $S$ está entre $G$ y su clausura, así que es conexo; un camino que ll
 
 *No conexo por caminos.* Supón que $\gamma=(x,y):[0,1]\to S$ es un camino con $\gamma(0)\in L$ y $\gamma(1)=(1,\operatorname{sen}1)$. El conjunto $L=S\cap(\{0\}\times\mathbb R)$ es cerrado en $S$, así que $\gamma^{-1}(L)$ es cerrado en $[0,1]$ y contiene su supremo $t_0$: $\gamma(t_0)\in L$, $t_0<1$ y, para $t>t_0$, $\gamma(t)\in G$, es decir, $x(t)>0$ e $y(t)=\operatorname{sen}(1/x(t))$.
 
-Por la continuidad de $y$ en $t_0$ hay $\delta>0$ tal que $|y(t)-y(t_0)|<\tfrac12$ para $t_0\le t\le t_0+\delta$. Fija $u\in(t_0,t_0+\delta]$, con $u\le1$. La función $x$ es continua en $[t_0,u]$, vale $0$ en $t_0$ y $x(u)>0$; por el valor intermedio toma todos los valores de $[0,x(u)]$. Elige $n$ tan grande que $p=1/(\pi/2+2\pi n)$ y $m=1/(3\pi/2+2\pi n)$ estén en $(0,x(u))$. Hay $s_1,s_2\in(t_0,u]$ con $x(s_1)=p$ y $x(s_2)=m$, y entonces $y(s_1)=1$ e $y(s_2)=-1$. Pero los dos valores están a menos de $\tfrac12$ de $y(t_0)$, así que $2=|y(s_1)-y(s_2)|<1$. Contradicción. $\blacksquare$
+Por la continuidad de $y$ en $t_0$ hay $\delta>0$ tal que $|y(t)-y(t_0)|<\tfrac12$ para $t_0\le t\le t_0+\delta$. Fija $u\in(t_0,t_0+\delta]$, con $u\le1$. La función $x$ es continua en $[t_0,u]$, vale $0$ en $t_0$ y $x(u)>0$; por el valor intermedio toma todos los valores de $[0,x(u)]$. Elige $n$ tan grande que $p=1/(\pi/2+2\pi n)$ y $m=1/(3\pi/2+2\pi n)$ estén en $(0,x(u))$. Hay $s_1,s_2\in(t_0,u]$ con $x(s_1)=p$ y $x(s_2)=m$, y entonces $y(s_1)=1$ e $y(s_2)=-1$. Pero los dos valores están a menos de $\tfrac12$ de $y(t_0)$, así que $2=|y(s_1)-y(s_2)|<1$. Contradicción.
 
 ∎
 
@@ -3560,7 +3560,7 @@ Es conexo por caminos: de $(1/n,y)$ se baja a $(1/n,0)$, se va por la base hasta
 
 **Proposición 7.22** (el peine falla cerca del diente del cero). Si $0<y\le1$, el peine $P$ no es localmente conexo en $(0,y)$.
 
-**Demostración · [Proposición 7.22](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-peine-local).** Sea $W=P\cap B((0,y),y/2)$, una vecindad abierta de $(0,y)$ en $P$. Todos sus puntos tienen altura mayor que $y/2>0$, así que no toca la base: $W$ solo tiene puntos de los dientes $x=0$ y $x=1/n$. Sea $V\subseteq W$ una vecindad abierta de $(0,y)$. Como $(1/n,y)\to(0,y)$, hay un $n$ con $(1/n,y)\in V$. Elige $c$ con $1/(n+1)<c<1/n$: ningún punto de $W$ tiene abscisa $c$. Entonces $V\cap\{x<c\}$ y $V\cap\{x>c\}$ son abiertos en $V$, disjuntos, cubren $V$ y contienen a $(0,y)$ y a $(1/n,y)$. $V$ no es conexo. $\blacksquare$
+**Demostración · [Proposición 7.22](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-peine-local).** Sea $W=P\cap B((0,y),y/2)$, una vecindad abierta de $(0,y)$ en $P$. Todos sus puntos tienen altura mayor que $y/2>0$, así que no toca la base: $W$ solo tiene puntos de los dientes $x=0$ y $x=1/n$. Sea $V\subseteq W$ una vecindad abierta de $(0,y)$. Como $(1/n,y)\to(0,y)$, hay un $n$ con $(1/n,y)\in V$. Elige $c$ con $1/(n+1)<c<1/n$: ningún punto de $W$ tiene abscisa $c$. Entonces $V\cap\{x<c\}$ y $V\cap\{x>c\}$ son abiertos en $V$, disjuntos, cubren $V$ y contienen a $(0,y)$ y a $(1/n,y)$. $V$ no es conexo.
 
 ∎
 
@@ -3578,7 +3578,7 @@ Es conexo por caminos: de $(1/n,y)$ se baja a $(1/n,0)$, se va por la base hasta
 
 **Demostración · [Teorema 7.23](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes-abiertas).** Sea $x\in C$, una componente. Por la conexidad local hay una vecindad abierta conexa $V$ de $x$, que está en $C$ por el [Teorema 7.15](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-componentes). Luego $C$ es abierta.
 
-Si $X$ es localmente conexo por caminos, el mismo argumento con una vecindad conexa por caminos muestra que cada componente por caminos $P(x)$ es abierta. Su complemento es la unión de las otras componentes por caminos, también abierto, así que $P(x)$ es abierta y cerrada. Por la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo), $P(x)$ es conexa y $P(x)\subseteq C(x)$; y $P(x)\cap C(x)=P(x)$ es abierto y cerrado en el conexo $C(x)$ y no vacío, así que es todo $C(x)$. $\blacksquare$
+Si $X$ es localmente conexo por caminos, el mismo argumento con una vecindad conexa por caminos muestra que cada componente por caminos $P(x)$ es abierta. Su complemento es la unión de las otras componentes por caminos, también abierto, así que $P(x)$ es abierta y cerrada. Por la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo), $P(x)$ es conexa y $P(x)\subseteq C(x)$; y $P(x)\cap C(x)=P(x)$ es abierto y cerrado en el conexo $C(x)$ y no vacío, así que es todo $C(x)$.
 
 ∎
 
@@ -3594,13 +3594,13 @@ Un homeomorfismo $h:X\to Y$ se restringe a un homeomorfismo $X\setminus\{p\}\to 
 
 **Lema 7.25** (el plano sin un punto). Para todo $p\in\mathbb R^2$, el conjunto $\mathbb R^2\setminus\{p\}$ es conexo por caminos.
 
-**Demostración · [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto).** Sean $x$, $y$ distintos de $p$. Si el segmento $[x,y]$ no pasa por $p$, sirve. Si pasa, $x$, $y$ y $p$ están en una recta $\ell$; elige $q\notin\ell$. El segmento $[x,q]$ corta a $\ell$ solo en $x\neq p$, y $[q,y]$ solo en $y\neq p$, así que el camino que recorre $[x,q]$ y luego $[q,y]$ evita a $p$. $\blacksquare$
+**Demostración · [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto).** Sean $x$, $y$ distintos de $p$. Si el segmento $[x,y]$ no pasa por $p$, sirve. Si pasa, $x$, $y$ y $p$ están en una recta $\ell$; elige $q\notin\ell$. El segmento $[x,q]$ corta a $\ell$ solo en $x\neq p$, y $[q,y]$ solo en $y\neq p$, así que el camino que recorre $[x,q]$ y luego $[q,y]$ evita a $p$.
 
 ∎
 
 **Teorema 7.26** (ℝ y ℝ² no son homeomorfos). No existe un homeomorfismo entre $\mathbb R$ y $\mathbb R^2$.
 
-**Demostración · [Teorema 7.26](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-r-r2).** Si $h:\mathbb R\to\mathbb R^2$ fuera un homeomorfismo, también lo sería su restricción $\mathbb R\setminus\{0\}\to\mathbb R^2\setminus\{h(0)\}$. El segundo es conexo por el [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto) y la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo); el primero no, porque $(-\infty,0)$ y $(0,\infty)$ lo separan. La conexidad es una propiedad topológica: contradicción. $\blacksquare$
+**Demostración · [Teorema 7.26](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-r-r2).** Si $h:\mathbb R\to\mathbb R^2$ fuera un homeomorfismo, también lo sería su restricción $\mathbb R\setminus\{0\}\to\mathbb R^2\setminus\{h(0)\}$. El segundo es conexo por el [Lema 7.25](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-plano-sin-punto) y la [Proposición 7.17](https://aaramirez.github.io/mate-topologia/07-conexidad.html#top07-caminos-conexo); el primero no, porque $(-\infty,0)$ y $(0,\infty)$ lo separan. La conexidad es una propiedad topológica: contradicción.
 
 ∎
 
@@ -3761,7 +3761,7 @@ La idea: los complementos de un cubrimiento son cerrados con intersección vací
 
 (⇒) Sea $\{F_i\}$ con la PIF y supón $\bigcap_iF_i=\varnothing$. Entonces $\{U_i\}$ es un cubrimiento abierto, y por la compacidad hay $U_{i_1},\dots,U_{i_n}$ que cubren; es decir, $F_{i_1}\cap\cdots\cap F_{i_n}=\varnothing$, contra la PIF.
 
-(⇐) Sea $\{U_i\}$ un cubrimiento abierto sin subcubrimiento finito. Los cerrados $F_i=X\setminus U_i$ tienen la PIF (ninguna subfamilia finita de los $U_i$ cubre) e intersección vacía (los $U_i$ cubren), contra la hipótesis. $\blacksquare$
+(⇐) Sea $\{U_i\}$ un cubrimiento abierto sin subcubrimiento finito. Los cerrados $F_i=X\setminus U_i$ tienen la PIF (ninguna subfamilia finita de los $U_i$ cubre) e intersección vacía (los $U_i$ cubren), contra la hipótesis.
 
 ∎
 
@@ -3781,7 +3781,7 @@ En $(0,1)$ los cerrados relativos $(0,1/n]$ están encajados y su intersección 
 
 **Teorema 8.7** (imagen continua de un compacto). Si $X$ es compacto y $f:X\to Y$ es continua, entonces $f(X)$ es compacto.
 
-**Demostración · [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen).** Sea $\{V_i\}$ una familia de abiertos de $Y$ cuya unión contiene a $f(X)$. Los $f^{-1}(V_i)$ son abiertos y cubren $X$; finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_n})$, bastan. Entonces $f(X)\subseteq V_{i_1}\cup\cdots\cup V_{i_n}$. $\blacksquare$
+**Demostración · [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen).** Sea $\{V_i\}$ una familia de abiertos de $Y$ cuya unión contiene a $f(X)$. Los $f^{-1}(V_i)$ son abiertos y cubren $X$; finitos de ellos, $f^{-1}(V_{i_1}),\dots,f^{-1}(V_{i_n})$, bastan. Entonces $f(X)\subseteq V_{i_1}\cup\cdots\cup V_{i_n}$.
 
 ∎
 
@@ -3793,7 +3793,7 @@ Con $Y=\mathbb R$, $f(X)$ es un compacto de la recta, cerrado y acotado por el [
 
 **Proposición 8.9** (cerrado dentro de compacto). Todo cerrado $F$ de un espacio compacto $X$ es compacto.
 
-**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado).** Sea $\{U_i\}$ una familia de abiertos de $X$ que cubre $F$. Añadiendo el abierto $X\setminus F$ se obtiene un cubrimiento de $X$, que tiene un subcubrimiento finito. Quitando $X\setminus F$, que no tiene puntos de $F$, quedan finitos $U_i$ que cubren $F$. $\blacksquare$
+**Demostración · [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado).** Sea $\{U_i\}$ una familia de abiertos de $X$ que cubre $F$. Añadiendo el abierto $X\setminus F$ se obtiene un cubrimiento de $X$, que tiene un subcubrimiento finito. Quitando $X\setminus F$, que no tiene puntos de $F$, quedan finitos $U_i$ que cubren $F$.
 
 ∎
 
@@ -3801,13 +3801,13 @@ Con $Y=\mathbb R$, $f(X)$ es un compacto de la recta, cerrado y acotado por el [
 
 La idea: Hausdorff separa a $x$ de cada punto de $K$; la compacidad deja quedarse con finitos de esos pares, y finitos abiertos se pueden intersecar.
 
-**Demostración · [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar).** Para cada $y\in K$, como $y\neq x$, hay abiertos disjuntos $U_y\ni x$ y $V_y\ni y$. Los $V_y$ cubren $K$, así que finitos $V_{y_1},\dots,V_{y_n}$ bastan. Sean $U=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto por ser intersección finita, y $V=V_{y_1}\cup\cdots\cup V_{y_n}\supseteq K$. Si un punto estuviera en $U$ y en $V$, estaría en algún $V_{y_j}$ y en $U_{y_j}$, que son disjuntos. $\blacksquare$
+**Demostración · [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar).** Para cada $y\in K$, como $y\neq x$, hay abiertos disjuntos $U_y\ni x$ y $V_y\ni y$. Los $V_y$ cubren $K$, así que finitos $V_{y_1},\dots,V_{y_n}$ bastan. Sean $U=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto por ser intersección finita, y $V=V_{y_1}\cup\cdots\cup V_{y_n}\supseteq K$. Si un punto estuviera en $U$ y en $V$, estaría en algún $V_{y_j}$ y en $U_{y_j}$, que son disjuntos.
 
 ∎
 
 **Teorema 8.11** (compacto en Hausdorff es cerrado). En un espacio de Hausdorff, todo compacto es cerrado.
 
-**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado).** Si $x\notin K$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da un abierto $U\ni x$ disjunto de $V\supseteq K$, así que $U\subseteq X\setminus K$. Entonces $X\setminus K$ es abierto. $\blacksquare$
+**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado).** Si $x\notin K$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da un abierto $U\ni x$ disjunto de $V\supseteq K$, así que $U\subseteq X\setminus K$. Entonces $X\setminus K$ es abierto.
 
 ∎
 
@@ -3817,7 +3817,7 @@ La hipótesis de Hausdorff hace falta: en la cofinita de $\mathbb R$ todo subcon
 
 **Corolario 8.12** (compacto Hausdorff es normal). Todo espacio compacto de Hausdorff es regular y normal.
 
-**Demostración · [Corolario 8.12](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-normal).** Sean $A$, $B$ cerrados disjuntos, compactos por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado). Para cada $a\in A$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da abiertos disjuntos $U_a\ni a$ y $V_a\supseteq B$. Finitos $U_{a_1},\dots,U_{a_m}$ cubren $A$; $U=\bigcup_jU_{a_j}$ y $V=\bigcap_jV_{a_j}$ son abiertos disjuntos con $A\subseteq U$ y $B\subseteq V$. Con $A=\{x\}$ sale la regularidad. $\blacksquare$
+**Demostración · [Corolario 8.12](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-normal).** Sean $A$, $B$ cerrados disjuntos, compactos por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado). Para cada $a\in A$, el [Lema 8.10](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-separar) da abiertos disjuntos $U_a\ni a$ y $V_a\supseteq B$. Finitos $U_{a_1},\dots,U_{a_m}$ cubren $A$; $U=\bigcup_jU_{a_j}$ y $V=\bigcap_jV_{a_j}$ son abiertos disjuntos con $A\subseteq U$ y $B\subseteq V$. Con $A=\{x\}$ sale la regularidad.
 
 ∎
 
@@ -3829,7 +3829,7 @@ Para probar que una biyección es un homeomorfismo hay que revisar la continuida
 
 **Teorema 8.13** (biyección continua de compacto en Hausdorff). Si $X$ es compacto, $Y$ es Hausdorff y $f:X\to Y$ es continua y biyectiva, entonces $f$ es un homeomorfismo.
 
-**Demostración · [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo).** Basta ver que $f$ lleva cerrados en cerrados, porque $(f^{-1})^{-1}(C)=f(C)$. Si $C\subseteq X$ es cerrado, es compacto por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado); $f(C)$ es compacto por el [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen), y cerrado en $Y$ por el [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado). $\blacksquare$
+**Demostración · [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo).** Basta ver que $f$ lleva cerrados en cerrados, porque $(f^{-1})^{-1}(C)=f(C)$. Si $C\subseteq X$ es cerrado, es compacto por la [Proposición 8.9](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-cerrado); $f(C)$ es compacto por el [Teorema 8.7](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-imagen), y cerrado en $Y$ por el [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado).
 
 ∎
 
@@ -3855,7 +3855,7 @@ El mismo teorema da, gratis, que el toro como cociente del cuadrado es homeomorf
 
 La idea: cada punto de la fibra tiene una caja dentro de $N$; la fibra es compacta, así que bastan finitas cajas, y la intersección de sus anchos sigue siendo un abierto.
 
-**Demostración · [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo).** Para cada $y\in Y$, $(x_0,y)\in N$, y por la definición de la topología producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) hay abiertos $U_y\ni x_0$ y $V_y\ni y$ con $U_y\times V_y\subseteq N$. Los $V_y$ cubren $Y$, que es compacto: bastan $V_{y_1},\dots,V_{y_n}$. Sea $W=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto y con $x_0\in W$. Si $(x,y)\in W\times Y$, entonces $y\in V_{y_j}$ para algún $j$ y $x\in U_{y_j}$, así que $(x,y)\in U_{y_j}\times V_{y_j}\subseteq N$. $\blacksquare$
+**Demostración · [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo).** Para cada $y\in Y$, $(x_0,y)\in N$, y por la definición de la topología producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)) hay abiertos $U_y\ni x_0$ y $V_y\ni y$ con $U_y\times V_y\subseteq N$. Los $V_y$ cubren $Y$, que es compacto: bastan $V_{y_1},\dots,V_{y_n}$. Sea $W=U_{y_1}\cap\cdots\cap U_{y_n}$, abierto y con $x_0\in W$. Si $(x,y)\in W\times Y$, entonces $y\in V_{y_j}$ para algún $j$ y $x\in U_{y_j}$, así que $(x,y)\in U_{y_j}\times V_{y_j}\subseteq N$.
 
 ∎
 
@@ -3873,7 +3873,7 @@ Sin compacidad falla: $N=\{(x,y):|xy|<1\}$ es abierto en $\mathbb R\times\mathbb
 
 **Teorema 8.16** (producto de dos compactos). Si $X$ e $Y$ son compactos, $X\times Y$ es compacto.
 
-**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-producto).** Sea $\mathcal A$ un cubrimiento abierto de $X\times Y$. Para cada $x\in X$, la fibra $\{x\}\times Y$ es homeomorfa a $Y$, luego compacta, y finitos $A_1,\dots,A_m\in\mathcal A$ la cubren. Su unión $N_x$ es un abierto que contiene a la fibra, y el [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo) da un abierto $W_x\ni x$ con $W_x\times Y\subseteq N_x$: el tubo se cubre con finitos elementos de $\mathcal A$. Los $W_x$ cubren $X$, que es compacto: bastan $W_{x_1},\dots,W_{x_k}$. Entonces $X\times Y=\bigcup_jW_{x_j}\times Y$ se cubre con finitos elementos de $\mathcal A$ por cada $j$, en total finitos. $\blacksquare$
+**Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-producto).** Sea $\mathcal A$ un cubrimiento abierto de $X\times Y$. Para cada $x\in X$, la fibra $\{x\}\times Y$ es homeomorfa a $Y$, luego compacta, y finitos $A_1,\dots,A_m\in\mathcal A$ la cubren. Su unión $N_x$ es un abierto que contiene a la fibra, y el [Lema 8.15](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-tubo) da un abierto $W_x\ni x$ con $W_x\times Y\subseteq N_x$: el tubo se cubre con finitos elementos de $\mathcal A$. Los $W_x$ cubren $X$, que es compacto: bastan $W_{x_1},\dots,W_{x_k}$. Entonces $X\times Y=\bigcup_jW_{x_j}\times Y$ se cubre con finitos elementos de $\mathcal A$ por cada $j$, en total finitos.
 
 ∎
 
@@ -3911,7 +3911,7 @@ $\mathbb R^n$ lo es (las bolas cerradas son compactas) aunque no sea compacto, y
 
 (c) Si $X$ es Hausdorff y localmente compacto, dos puntos de $X$ se separan dentro de $X$. Para $x\in X$ e $\infty$: hay un compacto $C$ que contiene una vecindad abierta $U$ de $x$; $C$ es cerrado por el [Teorema 8.11](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-hausdorff-cerrado), y $U$ y $X^*\setminus C$ son abiertos disjuntos. Al revés, si $X^*$ es Hausdorff, su subespacio $X$ también, y para $x\in X$ hay abiertos disjuntos $U\ni x$ y $X^*\setminus C\ni\infty$; entonces $U\subseteq C$ y $X$ es localmente compacto en $x$.
 
-(d) Una vecindad $X^*\setminus C$ de $\infty$ corta a $X$, porque $C\neq X$ cuando $X$ no es compacto. $\blacksquare$
+(d) Una vecindad $X^*\setminus C$ de $\infty$ corta a $X$, porque $C\neq X$ cuando $X$ no es compacto.
 
 ∎
 
@@ -3927,7 +3927,7 @@ El hemisferio sur va al disco unidad, el ecuador queda fijo y los puntos cercano
 
 **Proposición 8.22** (la esfera es el plano más un punto). La función $\varphi:(\mathbb R^2)^*\to S^2$ dada por $\varphi=\sigma^{-1}$ en $\mathbb R^2$ y $\varphi(\infty)=N$ es un homeomorfismo.
 
-**Demostración · [Proposición 8.22](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-esfera).** $\varphi$ es biyectiva porque $\sigma$ y $\sigma^{-1}$ son inversas entre $S^2\setminus\{N\}$ y $\mathbb R^2$. En $\mathbb R^2$, que es abierto en $(\mathbb R^2)^*$, es continua por estar dada por funciones racionales con denominador positivo. En $\infty$: una vecindad de $N$ en $S^2$ contiene un casquete $\{p\in S^2: z>1-\varepsilon\}$, y como la altura de $\sigma^{-1}(w)$ es $(|w|^2-1)/(|w|^2+1)$, la preimagen del casquete es $\{\infty\}\cup\{w:|w|>R\}$ para un $R$; es $(\mathbb R^2)^*\setminus B[0,R]$, abierto porque la bola cerrada es compacta y cerrada. Entonces $\varphi$ es una biyección continua del compacto $(\mathbb R^2)^*$ en el Hausdorff $S^2$, y el [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo) termina. $\blacksquare$
+**Demostración · [Proposición 8.22](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-esfera).** $\varphi$ es biyectiva porque $\sigma$ y $\sigma^{-1}$ son inversas entre $S^2\setminus\{N\}$ y $\mathbb R^2$. En $\mathbb R^2$, que es abierto en $(\mathbb R^2)^*$, es continua por estar dada por funciones racionales con denominador positivo. En $\infty$: una vecindad de $N$ en $S^2$ contiene un casquete $\{p\in S^2: z>1-\varepsilon\}$, y como la altura de $\sigma^{-1}(w)$ es $(|w|^2-1)/(|w|^2+1)$, la preimagen del casquete es $\{\infty\}\cup\{w:|w|>R\}$ para un $R$; es $(\mathbb R^2)^*\setminus B[0,R]$, abierto porque la bola cerrada es compacta y cerrada. Entonces $\varphi$ es una biyección continua del compacto $(\mathbb R^2)^*$ en el Hausdorff $S^2$, y el [Teorema 8.13](https://aaramirez.github.io/mate-topologia/08-compacidad.html#top08-homeo) termina.
 
 ∎
 
@@ -4213,7 +4213,7 @@ La función $e^{i\alpha}\mapsto R(\alpha)$ es un homomorfismo biyectivo y contin
 
 **Proposición 9.8** (subgrupos y productos). Si $G$ es un grupo topológico y $H$ un subgrupo, $H$ con la topología relativa es un grupo topológico. Si $G$ y $K$ son grupos topológicos, $G\times K$ con la topología producto y el producto coordenada a coordenada también lo es.
 
-**Demostración · [Proposición 9.8](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupo-topologico).** La restricción de una función continua a un subespacio es continua, con la topología relativa ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)), y la topología relativa de $H\times H$ en $G\times G$ es la producto de las relativas. Así $m|_{H\times H}$ e $i|_H$ son continuas, y caen en $H$ porque $H$ es subgrupo. En $G\times K$, el producto $((g,k),(g',k'))\mapsto(gg',kk')$ tiene como coordenadas $m_G\circ(\pi_1,\pi_3)$ y $m_K\circ(\pi_2,\pi_4)$, composiciones de continuas; por la propiedad universal del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), una función a un producto es continua si sus coordenadas lo son. Lo mismo con la inversión. $\blacksquare$
+**Demostración · [Proposición 9.8](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupo-topologico).** La restricción de una función continua a un subespacio es continua, con la topología relativa ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)), y la topología relativa de $H\times H$ en $G\times G$ es la producto de las relativas. Así $m|_{H\times H}$ e $i|_H$ son continuas, y caen en $H$ porque $H$ es subgrupo. En $G\times K$, el producto $((g,k),(g',k'))\mapsto(gg',kk')$ tiene como coordenadas $m_G\circ(\pi_1,\pi_3)$ y $m_K\circ(\pi_2,\pi_4)$, composiciones de continuas; por la propiedad universal del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), una función a un producto es continua si sus coordenadas lo son. Lo mismo con la inversión.
 
 ∎
 
@@ -4235,7 +4235,7 @@ El determinante separa a $GL(n,\mathbb R)$ en dos mitades, las matrices con $\de
 
 **Proposición 9.10** (traslaciones). En un grupo topológico, para cada $g\in G$ la **traslación izquierda** (*left translation*) $L_g(x)=gx$, la derecha $R_g(x)=xg$ y la inversión son homeomorfismos de $G$ en sí mismo. En consecuencia, $U$ es abierto si y solo si $gU$ es abierto, y $U$ es una vecindad de $e$ si y solo si $gU$ es una vecindad de $g$.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones).** $L_g$ es la composición de $x\mapsto(g,x)$, continua de $G$ en $G\times G$ porque sus coordenadas (la constante $g$ y la identidad) lo son, con el producto $m$. Es biyectiva con inversa $L_{g^{-1}}$, continua por lo mismo. Así $L_g$ es un homeomorfismo; igual $R_g$. La inversión es continua y es su propia inversa. Un homeomorfismo lleva abiertos en abiertos, y $L_g(e)=g$. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones).** $L_g$ es la composición de $x\mapsto(g,x)$, continua de $G$ en $G\times G$ porque sus coordenadas (la constante $g$ y la identidad) lo son, con el producto $m$. Es biyectiva con inversa $L_{g^{-1}}$, continua por lo mismo. Así $L_g$ es un homeomorfismo; igual $R_g$. La inversión es continua y es su propia inversa. Un homeomorfismo lleva abiertos en abiertos, y $L_g(e)=g$.
 
 ∎
 
@@ -4255,7 +4255,7 @@ Primera consecuencia: un homomorfismo continuo en un punto es continuo en todos.
 
 **Proposición 9.11** (continuidad en el neutro). Un homomorfismo $\varphi:G\to K$ entre grupos topológicos que es continuo en $e$ es continuo.
 
-**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hom-continuo).** Sean $g\in G$ y $W$ una vecindad de $\varphi(g)$. Por la [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones), $\varphi(g)^{-1}W$ es una vecindad de $e_K=\varphi(e)$, y por la continuidad en $e$ hay una vecindad $U$ de $e$ con $\varphi(U)\subseteq\varphi(g)^{-1}W$. Entonces $gU$ es una vecindad de $g$ y $\varphi(gU)=\varphi(g)\varphi(U)\subseteq W$. $\blacksquare$
+**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hom-continuo).** Sean $g\in G$ y $W$ una vecindad de $\varphi(g)$. Por la [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones), $\varphi(g)^{-1}W$ es una vecindad de $e_K=\varphi(e)$, y por la continuidad en $e$ hay una vecindad $U$ de $e$ con $\varphi(U)\subseteq\varphi(g)^{-1}W$. Entonces $gU$ es una vecindad de $g$ y $\varphi(gU)=\varphi(g)\varphi(U)\subseteq W$.
 
 ∎
 
@@ -4263,7 +4263,7 @@ Segunda: los productos de vecindades del neutro se achican tanto como se quiera.
 
 **Lema 9.12** (vecindades simétricas). Si $U$ es una vecindad de $e$, existe una vecindad abierta $V$ de $e$ **simétrica** ($V^{-1}=V$) con $VV=\{vw:\ v,w\in V\}\subseteq U$.
 
-**Demostración · [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv).** El producto $m$ es continuo en $(e,e)$ y $m(e,e)=e$, así que $m^{-1}(U)$ es una vecindad de $(e,e)$ en $G\times G$ y contiene un abierto básico $W_1\times W_2$ con $e\in W_1\cap W_2$. Sea $W=W_1\cap W_2$, abierto, y $V=W\cap W^{-1}$, abierto porque la inversión es un homeomorfismo. Entonces $e\in V$, $V^{-1}=V$ y $VV\subseteq W_1W_2\subseteq U$. $\blacksquare$
+**Demostración · [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv).** El producto $m$ es continuo en $(e,e)$ y $m(e,e)=e$, así que $m^{-1}(U)$ es una vecindad de $(e,e)$ en $G\times G$ y contiene un abierto básico $W_1\times W_2$ con $e\in W_1\cap W_2$. Sea $W=W_1\cap W_2$, abierto, y $V=W\cap W^{-1}$, abierto porque la inversión es un homeomorfismo. Entonces $e\in V$, $V^{-1}=V$ y $VV\subseteq W_1W_2\subseteq U$.
 
 ∎
 
@@ -4273,7 +4273,7 @@ Con el lema, la separación de puntos se decide en un solo punto: el neutro.
 
 La idea: para separar $x$ de $y$ se toma una vecindad $V$ del neutro tan chica que $V^{-1}V$ no alcanza a $xy^{-1}$, y las traslaciones $Vx$ y $Vy$ no se tocan.
 
-**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hausdorff).** (c) ⇒ (b) ⇒ (a) vale en todo espacio ([cap. 6](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html)). (a) ⇒ (b): $\{g\}=L_g(\{e\})$ es cerrado porque $L_g$ es un homeomorfismo. (b) ⇒ (c): sean $x\neq y$. Entonces $xy^{-1}\neq e$, y $U=G\setminus\{xy^{-1}\}$ es una vecindad abierta de $e$. Por el [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv) hay $V$ abierta y simétrica con $VV\subseteq U$. Los conjuntos $Vx=R_x(V)$ y $Vy=R_y(V)$ son abiertos y contienen a $x$ y a $y$. Si tuvieran un punto común, $vx=wy$ con $v,w\in V$, entonces $xy^{-1}=v^{-1}w\in V^{-1}V=VV\subseteq U$, y $xy^{-1}\notin U$. Contradicción: $Vx\cap Vy=\varnothing$. $\blacksquare$
+**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hausdorff).** (c) ⇒ (b) ⇒ (a) vale en todo espacio ([cap. 6](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html)). (a) ⇒ (b): $\{g\}=L_g(\{e\})$ es cerrado porque $L_g$ es un homeomorfismo. (b) ⇒ (c): sean $x\neq y$. Entonces $xy^{-1}\neq e$, y $U=G\setminus\{xy^{-1}\}$ es una vecindad abierta de $e$. Por el [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv) hay $V$ abierta y simétrica con $VV\subseteq U$. Los conjuntos $Vx=R_x(V)$ y $Vy=R_y(V)$ son abiertos y contienen a $x$ y a $y$. Si tuvieran un punto común, $vx=wy$ con $v,w\in V$, entonces $xy^{-1}=v^{-1}w\in V^{-1}V=VV\subseteq U$, y $xy^{-1}\notin U$. Contradicción: $Vx\cap Vy=\varnothing$.
 
 ∎
 
@@ -4305,13 +4305,13 @@ La idea de (b): el complemento de $H$ es la unión de las otras clases laterales
 
 (d) $G\setminus H$ es la unión de las finitas clases $gH\neq H$, cada una cerrada por ser trasladada de $H$; una unión finita de cerrados es cerrada, así que $H$ es abierto.
 
-(e) Por (b), un subgrupo abierto es abierto y cerrado, y no vacío. En un conexo eso obliga a ser todo el espacio ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)). $\blacksquare$
+(e) Por (b), un subgrupo abierto es abierto y cerrado, y no vacío. En un conexo eso obliga a ser todo el espacio ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)).
 
 ∎
 
 **Corolario 9.15** (un conexo lo genera cualquier vecindad). Si $G$ es conexo y $U$ es una vecindad de $e$, todo elemento de $G$ es un producto finito de elementos de $U\cup U^{-1}$.
 
-**Demostración · [Corolario 9.15](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-genera).** El conjunto $H$ de esos productos finitos es un subgrupo que contiene a $U$, luego es abierto por (c), y por (e) es $G$. $\blacksquare$
+**Demostración · [Corolario 9.15](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-genera).** El conjunto $H$ de esos productos finitos es un subgrupo que contiene a $U$, luego es abierto por (c), y por (e) es $G$.
 
 ∎
 
@@ -4327,13 +4327,13 @@ La idea: se mira el ínfimo $a$ de los elementos positivos de $H$. Si $a>0$, $H$
 
 *Caso $a>0$.* Primero, $a\in H$: si no, por ser ínfimo habría $h_1,h_2\in H$ con $a<h_1<h_2<2a$, y $h_2-h_1\in H$ sería positivo y menor que $a$, contra la definición de $a$. Sea $h\in H$ y $k=\lfloor h/a\rfloor$. Entonces $h-ka\in H$ y $0\le h-ka<a$, así que $h-ka=0$ por la definición de $a$: $h=ka$. Así $H=a\mathbb Z$, cuyos puntos están separados por $a$: es discreto y cerrado (su complemento es una unión de intervalos abiertos $(ka,(k+1)a)$).
 
-*Caso $a=0$.* Sean $x\in\mathbb R$ y $\varepsilon>0$. Hay $h\in H$ con $0<h<\varepsilon$. Con $k=\lfloor x/h\rfloor$, el elemento $kh\in H$ cumple $kh\le x<kh+h$, así que $|x-kh|<h<\varepsilon$. Todo intervalo abierto tiene puntos de $H$: $H$ es denso. $\blacksquare$
+*Caso $a=0$.* Sean $x\in\mathbb R$ y $\varepsilon>0$. Hay $h\in H$ con $0<h<\varepsilon$. Con $k=\lfloor x/h\rfloor$, el elemento $kh\in H$ cumple $kh\le x<kh+h$, así que $|x-kh|<h<\varepsilon$. Todo intervalo abierto tiene puntos de $H$: $H$ es denso.
 
 ∎
 
 **Corolario 9.17** (aℤ + bℤ). Para $a,b>0$, el subgrupo $a\mathbb Z+b\mathbb Z=\{ma+nb:\ m,n\in\mathbb Z\}$ es discreto y cerrado si $a/b$ es racional, y denso si $a/b$ es irracional.
 
-**Demostración · [Corolario 9.17](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-azbz).** Si $a/b=p/q$ con $p,q$ naturales coprimos, $a=pc$ y $b=qc$ con $c=b/q$, así que $a\mathbb Z+b\mathbb Z\subseteq c\mathbb Z$; y como hay enteros con $mp+nq=1$ (Bézout), $c=ma+nb$ está en el subgrupo. Es $c\mathbb Z$, discreto. Si $a/b$ es irracional, el subgrupo no es de la forma $c\mathbb Z$: si lo fuera, $a=mc$ y $b=nc$ con $m,n$ enteros, y $a/b=m/n$ sería racional. Por el [Teorema 9.16](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupos-r), es denso. $\blacksquare$
+**Demostración · [Corolario 9.17](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-azbz).** Si $a/b=p/q$ con $p,q$ naturales coprimos, $a=pc$ y $b=qc$ con $c=b/q$, así que $a\mathbb Z+b\mathbb Z\subseteq c\mathbb Z$; y como hay enteros con $mp+nq=1$ (Bézout), $c=ma+nb$ está en el subgrupo. Es $c\mathbb Z$, discreto. Si $a/b$ es irracional, el subgrupo no es de la forma $c\mathbb Z$: si lo fuera, $a=mc$ y $b=nc$ con $m,n$ enteros, y $a/b=m/n$ sería racional. Por el [Teorema 9.16](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupos-r), es denso.
 
 ∎
 
@@ -4363,7 +4363,7 @@ La idea: las traslaciones y las conjugaciones son homeomorfismos que fijan o mue
 
 *Cerrado.* Las componentes conexas son cerradas ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)).
 
-*Componentes.* $L_g$ es un homeomorfismo, así que lleva componentes en componentes; lleva la componente de $e$ a la componente de $g$, que es entonces $gG_0$. $\blacksquare$
+*Componentes.* $L_g$ es un homeomorfismo, así que lleva componentes en componentes; lleva la componente de $e$ a la componente de $g$, que es entonces $gG_0$.
 
 ∎
 
@@ -4381,7 +4381,7 @@ El cociente $G/G_0$ cuenta las componentes. Si $G$ es localmente conexo, como to
 
 *Acotado.* Si $A^{\mathsf T}A=I$, cada columna de $A$ tiene norma 1, así que $\sum_{i,j}A_{ij}^2=n$: $O(n)$ está en la esfera de radio $\sqrt n$ de $\mathbb R^{n^2}$.
 
-Cerrado y acotado en $\mathbb R^{n^2}$, es compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). $\blacksquare$
+Cerrado y acotado en $\mathbb R^{n^2}$, es compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)).
 
 ∎
 
@@ -4391,7 +4391,7 @@ $GL(n,\mathbb R)$, en cambio, no es compacto: las matrices $kI$ con $k\in\mathbb
 
 La idea es la del método de Givens del álgebra lineal numérica: rotar en planos coordenados hasta llevar la matriz a la identidad.
 
-**Demostración · [Lema 9.22](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-givens).** Por inducción en $n$; para $n=1$, $SO(1)=\{1\}$. Sea $A\in SO(n)$ con primera columna $v$, de norma 1. Para $i=n,n-1,\dots,2$, una rotación en el plano de las coordenadas $1$ e $i$ lleva el vector $(v_1,v_i)$ a $(\sqrt{v_1^2+v_i^2},\,0)$ sin tocar las demás coordenadas. Tras $n-1$ rotaciones, el producto $P$ de ellas cumple $Pv=(1,0,\dots,0)$, porque las rotaciones conservan la norma y la primera coordenada quedó $\ge0$. Entonces $PA\in SO(n)$ tiene primera columna $e_1$; como sus filas también son ortonormales, su primera fila es $e_1^{\mathsf T}$, y $PA=\begin{pmatrix}1&0\\0&A'\end{pmatrix}$ con $A'\in O(n-1)$ y $\det A'=\det(PA)=1$. Por inducción, $A'$ es producto de rotaciones de Givens de tamaño $n-1$, que son rotaciones de Givens de tamaño $n$ que fijan $e_1$. Así $A=P^{-1}(PA)$ es un producto de rotaciones de Givens, porque $G_{ij}(\theta)^{-1}=G_{ij}(-\theta)$. $\blacksquare$
+**Demostración · [Lema 9.22](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-givens).** Por inducción en $n$; para $n=1$, $SO(1)=\{1\}$. Sea $A\in SO(n)$ con primera columna $v$, de norma 1. Para $i=n,n-1,\dots,2$, una rotación en el plano de las coordenadas $1$ e $i$ lleva el vector $(v_1,v_i)$ a $(\sqrt{v_1^2+v_i^2},\,0)$ sin tocar las demás coordenadas. Tras $n-1$ rotaciones, el producto $P$ de ellas cumple $Pv=(1,0,\dots,0)$, porque las rotaciones conservan la norma y la primera coordenada quedó $\ge0$. Entonces $PA\in SO(n)$ tiene primera columna $e_1$; como sus filas también son ortonormales, su primera fila es $e_1^{\mathsf T}$, y $PA=\begin{pmatrix}1&0\\0&A'\end{pmatrix}$ con $A'\in O(n-1)$ y $\det A'=\det(PA)=1$. Por inducción, $A'$ es producto de rotaciones de Givens de tamaño $n-1$, que son rotaciones de Givens de tamaño $n$ que fijan $e_1$. Así $A=P^{-1}(PA)$ es un producto de rotaciones de Givens, porque $G_{ij}(\theta)^{-1}=G_{ij}(-\theta)$.
 
 ∎
 
@@ -4399,7 +4399,7 @@ La idea es la del método de Givens del álgebra lineal numérica: rotar en plan
 
 **Demostración · [Teorema 9.23](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-son-conexo).** Sea $A=G_1(\theta_1)\cdots G_k(\theta_k)\in SO(n)$, por el [Lema 9.22](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-givens). El camino $\gamma(t)=G_1(t\theta_1)\cdots G_k(t\theta_k)$, $t\in[0,1]$, es continuo, porque cada factor depende continuamente de $t$ y el producto de matrices es continuo; está en $SO(n)$, $\gamma(0)=I$ y $\gamma(1)=A$. Todo punto se une a $I$: $SO(n)$ es conexo por caminos, y por lo tanto conexo ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)).
 
-Sea $D=\operatorname{diag}(-1,1,\dots,1)\in O^-(n)$. La traslación $L_D$ es un homeomorfismo de $O(n)$ que lleva $SO(n)$ sobre $O^-(n)$, así que $O^-(n)$ también es conexo. Las dos piezas son disjuntas, no vacías y abiertas en $O(n)$, porque son las preimágenes de los abiertos $(0,\infty)$ y $(-\infty,0)$ por el determinante continuo. Así $O(n)$ no es conexo, y sus componentes son $SO(n)$ y $O^-(n)$. $\blacksquare$
+Sea $D=\operatorname{diag}(-1,1,\dots,1)\in O^-(n)$. La traslación $L_D$ es un homeomorfismo de $O(n)$ que lleva $SO(n)$ sobre $O^-(n)$, así que $O^-(n)$ también es conexo. Las dos piezas son disjuntas, no vacías y abiertas en $O(n)$, porque son las preimágenes de los abiertos $(0,\infty)$ y $(-\infty,0)$ por el determinante continuo. Así $O(n)$ no es conexo, y sus componentes son $SO(n)$ y $O^-(n)$.
 
 ∎
 
@@ -4409,7 +4409,7 @@ La componente del neutro de $O(n)$ es $SO(n)$, que es normal, como dice el [Teor
 
 **Demostración · [Teorema 9.24](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-gl-componentes).** Las dos piezas son abiertas, disjuntas y no vacías, por el determinante continuo, así que $GL(n,\mathbb R)$ no es conexo. Falta ver que $GL^+$ es conexo por caminos; $GL^-=L_D(GL^+)$ lo será también.
 
-Sea $A\in GL^+$. Gram-Schmidt aplicado a sus columnas da la factorización QR (*QR decomposition*, ortogonal por triangular) $A=QR$ con $Q\in O(n)$ y $R$ triangular superior con diagonal positiva. Como $\det R>0$ y $\det A>0$, $\det Q=1$: $Q\in SO(n)$. El camino $R_t=(1-t)I+tR$ es triangular superior con diagonal $(1-t)+tR_{ii}>0$, así que $\det R_t>0$ para todo $t\in[0,1]$, y une $I$ con $R$ dentro de $GL^+$. Por el [Teorema 9.23](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-son-conexo) hay un camino $\gamma$ de $I$ a $Q$ en $SO(n)$. El camino $t\mapsto\gamma(t)R_t$ es continuo, está en $GL^+$ (producto de determinantes positivos) y va de $I$ a $QR=A$. $\blacksquare$
+Sea $A\in GL^+$. Gram-Schmidt aplicado a sus columnas da la factorización QR (*QR decomposition*, ortogonal por triangular) $A=QR$ con $Q\in O(n)$ y $R$ triangular superior con diagonal positiva. Como $\det R>0$ y $\det A>0$, $\det Q=1$: $Q\in SO(n)$. El camino $R_t=(1-t)I+tR$ es triangular superior con diagonal $(1-t)+tR_{ii}>0$, así que $\det R_t>0$ para todo $t\in[0,1]$, y une $I$ con $R$ dentro de $GL^+$. Por el [Teorema 9.23](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-son-conexo) hay un camino $\gamma$ de $I$ a $Q$ en $SO(n)$. El camino $t\mapsto\gamma(t)R_t$ es continuo, está en $GL^+$ (producto de determinantes positivos) y va de $I$ a $QR=A$.
 
 ∎
 
@@ -4489,7 +4489,7 @@ Con un subgrupo $H$, el conjunto de clases $G/H$ recibe la topología cociente d
 
 **Proposición 9.25** (la proyección es abierta). La proyección $q:G\to G/H$ es continua y **abierta** (*open map*): lleva abiertos en abiertos.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-q-abierta).** Es continua por la definición de la topología cociente. Si $U\subseteq G$ es abierto, $q^{-1}(q(U))=UH=\bigcup_{h\in H}Uh$, una unión de trasladados $R_h(U)$, abiertos. Por la definición de la topología cociente, $q(U)$ es abierto. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-q-abierta).** Es continua por la definición de la topología cociente. Si $U\subseteq G$ es abierto, $q^{-1}(q(U))=UH=\bigcup_{h\in H}Uh$, una unión de trasladados $R_h(U)$, abiertos. Por la definición de la topología cociente, $q(U)$ es abierto.
 
 ∎
 
@@ -4501,7 +4501,7 @@ La idea: si $x$ no está en la clase cerrada $yH$, una vecindad chica de $x$ no 
 
 (⇒) En un Hausdorff los puntos son cerrados, así que $H=q^{-1}(\{eH\})$ es cerrado, por la continuidad de $q$.
 
-*Grupo topológico.* Si $H$ es normal, el producto de $G/H$ cumple $\bar m\circ(q\times q)=q\circ m$. Sea $W$ abierto en $G/H$ y $(xH,yH)\in\bar m^{-1}(W)$. Entonces $xy\in q^{-1}(W)$, abierto, y por la continuidad de $m$ hay abiertos $U\ni x$ y $U'\ni y$ con $UU'\subseteq q^{-1}(W)$. El abierto $q(U)\times q(U')$ contiene a $(xH,yH)$ y su producto está en $W$. Así $\bar m$ es continuo; la inversión, igual. $\blacksquare$
+*Grupo topológico.* Si $H$ es normal, el producto de $G/H$ cumple $\bar m\circ(q\times q)=q\circ m$. Sea $W$ abierto en $G/H$ y $(xH,yH)\in\bar m^{-1}(W)$. Entonces $xy\in q^{-1}(W)$, abierto, y por la continuidad de $m$ hay abiertos $U\ni x$ y $U'\ni y$ con $UU'\subseteq q^{-1}(W)$. El abierto $q(U)\times q(U')$ contiene a $(xH,yH)$ y su producto está en $W$. Así $\bar m$ es continuo; la inversión, igual.
 
 ∎
 
@@ -4698,7 +4698,7 @@ $$
 |f(y)-f(x)|\le|f(y)-f_N(y)|+|f_N(y)-f_N(x)|+|f_N(x)-f(x)|<\tfrac\varepsilon3+\tfrac\varepsilon3+\tfrac\varepsilon3=\varepsilon .\tag{10.3}
 $$
 
-Así $f$ es continua en $x$, y $x$ es cualquiera. $\blacksquare$
+Así $f$ es continua en $x$, y $x$ es cualquiera.
 
 ∎
 
@@ -4726,7 +4726,7 @@ La idea: una sucesión de Cauchy en $d_\infty$ es de Cauchy en cada punto, y la 
 
 (b) Si $f_n\in C_b(X)$ y $f_n\to f$ en $B(X)$, la convergencia es uniforme y $f$ es continua por el [Teorema 10.3](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-limite-uniforme). Así $C_b(X)$ contiene los límites de sus sucesiones: es cerrado. Un subespacio cerrado de un completo es completo, porque una sucesión de Cauchy en él converge en el espacio grande y el límite se queda adentro ([cap. 2](https://aaramirez.github.io/mate-topologia/02-convergencia-y-completitud.html)).
 
-(c) Es (b) con $X=[a,b]$. $\blacksquare$
+(c) Es (b) con $X=[a,b]$.
 
 ∎
 
@@ -4760,7 +4760,7 @@ Un abierto básico solo pone condiciones en finitos puntos: es una franja de anc
 
 **Demostración · [Teorema 10.9](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-puntual-es-producto).** (⇒) Cada $\pi_x$ es continua, y una función continua lleva sucesiones convergentes en convergentes: $f_n(x)=\pi_x(f_n)\to\pi_x(f)=f(x)$.
 
-(⇐) Sea $W$ un abierto que contiene a $f$; contiene un básico $W(f;x_1,\dots,x_k;\varepsilon)$. Para cada $i$ hay $N_i$ con $|f_n(x_i)-f(x_i)|<\varepsilon$ si $n\ge N_i$. Con $N=\max_iN_i$, que existe porque los puntos son finitos, $f_n\in W$ para todo $n\ge N$. $\blacksquare$
+(⇐) Sea $W$ un abierto que contiene a $f$; contiene un básico $W(f;x_1,\dots,x_k;\varepsilon)$. Para cada $i$ hay $N_i$ con $|f_n(x_i)-f(x_i)|<\varepsilon$ si $n\ge N_i$. Con $N=\max_iN_i$, que existe porque los puntos son finitos, $f_n\in W$ para todo $n\ge N$.
 
 ∎
 
@@ -4780,7 +4780,7 @@ En particular, la topología producto no viene de la métrica del supremo. Si $X
 
 **Proposición 10.10** (ℝ^[0,1] no es metrizable). Si $X$ es no numerable, $\mathbb R^X$ con la topología producto no es primer numerable en ningún punto, y por lo tanto no es metrizable.
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-no-metrizable).** Basta verlo en la función $0$, porque las traslaciones $g\mapsto g+f$ son homeomorfismos. Sea $\{U_n\}$ una familia numerable de vecindades de $0$; cada $U_n$ contiene un básico $W(0;F_n;\varepsilon_n)$ con $F_n$ finito. La unión $F=\bigcup_nF_n$ es numerable, así que hay $x\in X\setminus F$. La vecindad $V=\{g:\ |g(x)|<1\}$ de $0$ no contiene a ningún $U_n$: la función que vale $2$ en $x$ y $0$ en el resto está en $W(0;F_n;\varepsilon_n)\subseteq U_n$ y no en $V$. Así ninguna familia numerable es una base de vecindades de $0$. Como todo espacio métrico es primer numerable, con las bolas $B(0,1/n)$ ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), $\mathbb R^X$ no es metrizable. $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-no-metrizable).** Basta verlo en la función $0$, porque las traslaciones $g\mapsto g+f$ son homeomorfismos. Sea $\{U_n\}$ una familia numerable de vecindades de $0$; cada $U_n$ contiene un básico $W(0;F_n;\varepsilon_n)$ con $F_n$ finito. La unión $F=\bigcup_nF_n$ es numerable, así que hay $x\in X\setminus F$. La vecindad $V=\{g:\ |g(x)|<1\}$ de $0$ no contiene a ningún $U_n$: la función que vale $2$ en $x$ y $0$ en el resto está en $W(0;F_n;\varepsilon_n)\subseteq U_n$ y no en $V$. Así ninguna familia numerable es una base de vecindades de $0$. Como todo espacio métrico es primer numerable, con las bolas $B(0,1/n)$ ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), $\mathbb R^X$ no es metrizable.
 
 ∎
 
@@ -4808,7 +4808,7 @@ un promedio de los valores $f(k/n)$ con los pesos de una binomial de parámetro 
 
 **Corolario 10.12** (C[a, b] es separable). Los polinomios con coeficientes racionales forman un subconjunto numerable y denso de $C[a,b]$.
 
-**Demostración · [Corolario 10.12](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-separable).** Son numerables: los de grado $\le n$ se identifican con $\mathbb Q^{n+1}$, numerable, y la unión numerable de numerables es numerable ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)). Densos: dados $f$ y $\varepsilon$, Weierstrass da $p=\sum_{k=0}^nc_kx^k$ con $\|f-p\|_\infty<\varepsilon/2$. Sea $M=\max(|a|,|b|,1)$; elige racionales $r_k$ con $|c_k-r_k|<\varepsilon/(2(n+1)M^n)$. Para $q=\sum r_kx^k$ y $x\in[a,b]$, $|p(x)-q(x)|\le\sum_k|c_k-r_k|M^k<\varepsilon/2$. Así $\|f-q\|_\infty<\varepsilon$. $\blacksquare$
+**Demostración · [Corolario 10.12](https://aaramirez.github.io/mate-topologia/10-espacios-de-funciones.html#top10-separable).** Son numerables: los de grado $\le n$ se identifican con $\mathbb Q^{n+1}$, numerable, y la unión numerable de numerables es numerable ([Lógica y conjuntos, cap. 9](https://aaramirez.github.io/mate-logica-y-conjuntos/09-cardinalidad.html)). Densos: dados $f$ y $\varepsilon$, Weierstrass da $p=\sum_{k=0}^nc_kx^k$ con $\|f-p\|_\infty<\varepsilon/2$. Sea $M=\max(|a|,|b|,1)$; elige racionales $r_k$ con $|c_k-r_k|<\varepsilon/(2(n+1)M^n)$. Para $q=\sum r_kx^k$ y $x\in[a,b]$, $|p(x)-q(x)|\le\sum_k|c_k-r_k|M^k<\varepsilon/2$. Así $\|f-q\|_\infty<\varepsilon$.
 
 ∎
 

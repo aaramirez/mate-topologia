@@ -61,7 +61,7 @@ La función $e^{i\alpha}\mapsto R(\alpha)$ es un homomorfismo biyectivo y contin
 
 **Proposición 9.8** (subgrupos y productos). Si $G$ es un grupo topológico y $H$ un subgrupo, $H$ con la topología relativa es un grupo topológico. Si $G$ y $K$ son grupos topológicos, $G\times K$ con la topología producto y el producto coordenada a coordenada también lo es.
 
-**Demostración · [Proposición 9.8](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupo-topologico).** La restricción de una función continua a un subespacio es continua, con la topología relativa ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)), y la topología relativa de $H\times H$ en $G\times G$ es la producto de las relativas. Así $m|_{H\times H}$ e $i|_H$ son continuas, y caen en $H$ porque $H$ es subgrupo. En $G\times K$, el producto $((g,k),(g',k'))\mapsto(gg',kk')$ tiene como coordenadas $m_G\circ(\pi_1,\pi_3)$ y $m_K\circ(\pi_2,\pi_4)$, composiciones de continuas; por la propiedad universal del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), una función a un producto es continua si sus coordenadas lo son. Lo mismo con la inversión. $\blacksquare$
+**Demostración · [Proposición 9.8](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupo-topologico).** La restricción de una función continua a un subespacio es continua, con la topología relativa ([cap. 4](https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html)), y la topología relativa de $H\times H$ en $G\times G$ es la producto de las relativas. Así $m|_{H\times H}$ e $i|_H$ son continuas, y caen en $H$ porque $H$ es subgrupo. En $G\times K$, el producto $((g,k),(g',k'))\mapsto(gg',kk')$ tiene como coordenadas $m_G\circ(\pi_1,\pi_3)$ y $m_K\circ(\pi_2,\pi_4)$, composiciones de continuas; por la propiedad universal del producto ([cap. 5](https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html)), una función a un producto es continua si sus coordenadas lo son. Lo mismo con la inversión.
 
 ∎
 
@@ -83,7 +83,7 @@ El determinante separa a $GL(n,\mathbb R)$ en dos mitades, las matrices con $\de
 
 **Proposición 9.10** (traslaciones). En un grupo topológico, para cada $g\in G$ la **traslación izquierda** (*left translation*) $L_g(x)=gx$, la derecha $R_g(x)=xg$ y la inversión son homeomorfismos de $G$ en sí mismo. En consecuencia, $U$ es abierto si y solo si $gU$ es abierto, y $U$ es una vecindad de $e$ si y solo si $gU$ es una vecindad de $g$.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones).** $L_g$ es la composición de $x\mapsto(g,x)$, continua de $G$ en $G\times G$ porque sus coordenadas (la constante $g$ y la identidad) lo son, con el producto $m$. Es biyectiva con inversa $L_{g^{-1}}$, continua por lo mismo. Así $L_g$ es un homeomorfismo; igual $R_g$. La inversión es continua y es su propia inversa. Un homeomorfismo lleva abiertos en abiertos, y $L_g(e)=g$. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones).** $L_g$ es la composición de $x\mapsto(g,x)$, continua de $G$ en $G\times G$ porque sus coordenadas (la constante $g$ y la identidad) lo son, con el producto $m$. Es biyectiva con inversa $L_{g^{-1}}$, continua por lo mismo. Así $L_g$ es un homeomorfismo; igual $R_g$. La inversión es continua y es su propia inversa. Un homeomorfismo lleva abiertos en abiertos, y $L_g(e)=g$.
 
 ∎
 
@@ -103,7 +103,7 @@ Primera consecuencia: un homomorfismo continuo en un punto es continuo en todos.
 
 **Proposición 9.11** (continuidad en el neutro). Un homomorfismo $\varphi:G\to K$ entre grupos topológicos que es continuo en $e$ es continuo.
 
-**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hom-continuo).** Sean $g\in G$ y $W$ una vecindad de $\varphi(g)$. Por la [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones), $\varphi(g)^{-1}W$ es una vecindad de $e_K=\varphi(e)$, y por la continuidad en $e$ hay una vecindad $U$ de $e$ con $\varphi(U)\subseteq\varphi(g)^{-1}W$. Entonces $gU$ es una vecindad de $g$ y $\varphi(gU)=\varphi(g)\varphi(U)\subseteq W$. $\blacksquare$
+**Demostración · [Proposición 9.11](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hom-continuo).** Sean $g\in G$ y $W$ una vecindad de $\varphi(g)$. Por la [Proposición 9.10](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-traslaciones), $\varphi(g)^{-1}W$ es una vecindad de $e_K=\varphi(e)$, y por la continuidad en $e$ hay una vecindad $U$ de $e$ con $\varphi(U)\subseteq\varphi(g)^{-1}W$. Entonces $gU$ es una vecindad de $g$ y $\varphi(gU)=\varphi(g)\varphi(U)\subseteq W$.
 
 ∎
 
@@ -111,7 +111,7 @@ Segunda: los productos de vecindades del neutro se achican tanto como se quiera.
 
 **Lema 9.12** (vecindades simétricas). Si $U$ es una vecindad de $e$, existe una vecindad abierta $V$ de $e$ **simétrica** ($V^{-1}=V$) con $VV=\{vw:\ v,w\in V\}\subseteq U$.
 
-**Demostración · [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv).** El producto $m$ es continuo en $(e,e)$ y $m(e,e)=e$, así que $m^{-1}(U)$ es una vecindad de $(e,e)$ en $G\times G$ y contiene un abierto básico $W_1\times W_2$ con $e\in W_1\cap W_2$. Sea $W=W_1\cap W_2$, abierto, y $V=W\cap W^{-1}$, abierto porque la inversión es un homeomorfismo. Entonces $e\in V$, $V^{-1}=V$ y $VV\subseteq W_1W_2\subseteq U$. $\blacksquare$
+**Demostración · [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv).** El producto $m$ es continuo en $(e,e)$ y $m(e,e)=e$, así que $m^{-1}(U)$ es una vecindad de $(e,e)$ en $G\times G$ y contiene un abierto básico $W_1\times W_2$ con $e\in W_1\cap W_2$. Sea $W=W_1\cap W_2$, abierto, y $V=W\cap W^{-1}$, abierto porque la inversión es un homeomorfismo. Entonces $e\in V$, $V^{-1}=V$ y $VV\subseteq W_1W_2\subseteq U$.
 
 ∎
 
@@ -121,7 +121,7 @@ Con el lema, la separación de puntos se decide en un solo punto: el neutro.
 
 La idea: para separar $x$ de $y$ se toma una vecindad $V$ del neutro tan chica que $V^{-1}V$ no alcanza a $xy^{-1}$, y las traslaciones $Vx$ y $Vy$ no se tocan.
 
-**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hausdorff).** (c) ⇒ (b) ⇒ (a) vale en todo espacio ([cap. 6](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html)). (a) ⇒ (b): $\{g\}=L_g(\{e\})$ es cerrado porque $L_g$ es un homeomorfismo. (b) ⇒ (c): sean $x\neq y$. Entonces $xy^{-1}\neq e$, y $U=G\setminus\{xy^{-1}\}$ es una vecindad abierta de $e$. Por el [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv) hay $V$ abierta y simétrica con $VV\subseteq U$. Los conjuntos $Vx=R_x(V)$ y $Vy=R_y(V)$ son abiertos y contienen a $x$ y a $y$. Si tuvieran un punto común, $vx=wy$ con $v,w\in V$, entonces $xy^{-1}=v^{-1}w\in V^{-1}V=VV\subseteq U$, y $xy^{-1}\notin U$. Contradicción: $Vx\cap Vy=\varnothing$. $\blacksquare$
+**Demostración · [Teorema 9.13](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-hausdorff).** (c) ⇒ (b) ⇒ (a) vale en todo espacio ([cap. 6](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html)). (a) ⇒ (b): $\{g\}=L_g(\{e\})$ es cerrado porque $L_g$ es un homeomorfismo. (b) ⇒ (c): sean $x\neq y$. Entonces $xy^{-1}\neq e$, y $U=G\setminus\{xy^{-1}\}$ es una vecindad abierta de $e$. Por el [Lema 9.12](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-vv) hay $V$ abierta y simétrica con $VV\subseteq U$. Los conjuntos $Vx=R_x(V)$ y $Vy=R_y(V)$ son abiertos y contienen a $x$ y a $y$. Si tuvieran un punto común, $vx=wy$ con $v,w\in V$, entonces $xy^{-1}=v^{-1}w\in V^{-1}V=VV\subseteq U$, y $xy^{-1}\notin U$. Contradicción: $Vx\cap Vy=\varnothing$.
 
 ∎
 
@@ -153,13 +153,13 @@ La idea de (b): el complemento de $H$ es la unión de las otras clases laterales
 
 (d) $G\setminus H$ es la unión de las finitas clases $gH\neq H$, cada una cerrada por ser trasladada de $H$; una unión finita de cerrados es cerrada, así que $H$ es abierto.
 
-(e) Por (b), un subgrupo abierto es abierto y cerrado, y no vacío. En un conexo eso obliga a ser todo el espacio ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)). $\blacksquare$
+(e) Por (b), un subgrupo abierto es abierto y cerrado, y no vacío. En un conexo eso obliga a ser todo el espacio ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)).
 
 ∎
 
 **Corolario 9.15** (un conexo lo genera cualquier vecindad). Si $G$ es conexo y $U$ es una vecindad de $e$, todo elemento de $G$ es un producto finito de elementos de $U\cup U^{-1}$.
 
-**Demostración · [Corolario 9.15](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-genera).** El conjunto $H$ de esos productos finitos es un subgrupo que contiene a $U$, luego es abierto por (c), y por (e) es $G$. $\blacksquare$
+**Demostración · [Corolario 9.15](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-genera).** El conjunto $H$ de esos productos finitos es un subgrupo que contiene a $U$, luego es abierto por (c), y por (e) es $G$.
 
 ∎
 
@@ -175,13 +175,13 @@ La idea: se mira el ínfimo $a$ de los elementos positivos de $H$. Si $a>0$, $H$
 
 *Caso $a>0$.* Primero, $a\in H$: si no, por ser ínfimo habría $h_1,h_2\in H$ con $a<h_1<h_2<2a$, y $h_2-h_1\in H$ sería positivo y menor que $a$, contra la definición de $a$. Sea $h\in H$ y $k=\lfloor h/a\rfloor$. Entonces $h-ka\in H$ y $0\le h-ka<a$, así que $h-ka=0$ por la definición de $a$: $h=ka$. Así $H=a\mathbb Z$, cuyos puntos están separados por $a$: es discreto y cerrado (su complemento es una unión de intervalos abiertos $(ka,(k+1)a)$).
 
-*Caso $a=0$.* Sean $x\in\mathbb R$ y $\varepsilon>0$. Hay $h\in H$ con $0<h<\varepsilon$. Con $k=\lfloor x/h\rfloor$, el elemento $kh\in H$ cumple $kh\le x<kh+h$, así que $|x-kh|<h<\varepsilon$. Todo intervalo abierto tiene puntos de $H$: $H$ es denso. $\blacksquare$
+*Caso $a=0$.* Sean $x\in\mathbb R$ y $\varepsilon>0$. Hay $h\in H$ con $0<h<\varepsilon$. Con $k=\lfloor x/h\rfloor$, el elemento $kh\in H$ cumple $kh\le x<kh+h$, así que $|x-kh|<h<\varepsilon$. Todo intervalo abierto tiene puntos de $H$: $H$ es denso.
 
 ∎
 
 **Corolario 9.17** (aℤ + bℤ). Para $a,b>0$, el subgrupo $a\mathbb Z+b\mathbb Z=\{ma+nb:\ m,n\in\mathbb Z\}$ es discreto y cerrado si $a/b$ es racional, y denso si $a/b$ es irracional.
 
-**Demostración · [Corolario 9.17](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-azbz).** Si $a/b=p/q$ con $p,q$ naturales coprimos, $a=pc$ y $b=qc$ con $c=b/q$, así que $a\mathbb Z+b\mathbb Z\subseteq c\mathbb Z$; y como hay enteros con $mp+nq=1$ (Bézout), $c=ma+nb$ está en el subgrupo. Es $c\mathbb Z$, discreto. Si $a/b$ es irracional, el subgrupo no es de la forma $c\mathbb Z$: si lo fuera, $a=mc$ y $b=nc$ con $m,n$ enteros, y $a/b=m/n$ sería racional. Por el [Teorema 9.16](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupos-r), es denso. $\blacksquare$
+**Demostración · [Corolario 9.17](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-azbz).** Si $a/b=p/q$ con $p,q$ naturales coprimos, $a=pc$ y $b=qc$ con $c=b/q$, así que $a\mathbb Z+b\mathbb Z\subseteq c\mathbb Z$; y como hay enteros con $mp+nq=1$ (Bézout), $c=ma+nb$ está en el subgrupo. Es $c\mathbb Z$, discreto. Si $a/b$ es irracional, el subgrupo no es de la forma $c\mathbb Z$: si lo fuera, $a=mc$ y $b=nc$ con $m,n$ enteros, y $a/b=m/n$ sería racional. Por el [Teorema 9.16](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-subgrupos-r), es denso.
 
 ∎
 
@@ -211,7 +211,7 @@ La idea: las traslaciones y las conjugaciones son homeomorfismos que fijan o mue
 
 *Cerrado.* Las componentes conexas son cerradas ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)).
 
-*Componentes.* $L_g$ es un homeomorfismo, así que lleva componentes en componentes; lleva la componente de $e$ a la componente de $g$, que es entonces $gG_0$. $\blacksquare$
+*Componentes.* $L_g$ es un homeomorfismo, así que lleva componentes en componentes; lleva la componente de $e$ a la componente de $g$, que es entonces $gG_0$.
 
 ∎
 
@@ -229,7 +229,7 @@ El cociente $G/G_0$ cuenta las componentes. Si $G$ es localmente conexo, como to
 
 *Acotado.* Si $A^{\mathsf T}A=I$, cada columna de $A$ tiene norma 1, así que $\sum_{i,j}A_{ij}^2=n$: $O(n)$ está en la esfera de radio $\sqrt n$ de $\mathbb R^{n^2}$.
 
-Cerrado y acotado en $\mathbb R^{n^2}$, es compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)). $\blacksquare$
+Cerrado y acotado en $\mathbb R^{n^2}$, es compacto por Heine-Borel ([cap. 3](https://aaramirez.github.io/mate-topologia/03-compacidad-en-rn.html)).
 
 ∎
 
@@ -239,7 +239,7 @@ $GL(n,\mathbb R)$, en cambio, no es compacto: las matrices $kI$ con $k\in\mathbb
 
 La idea es la del método de Givens del álgebra lineal numérica: rotar en planos coordenados hasta llevar la matriz a la identidad.
 
-**Demostración · [Lema 9.22](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-givens).** Por inducción en $n$; para $n=1$, $SO(1)=\{1\}$. Sea $A\in SO(n)$ con primera columna $v$, de norma 1. Para $i=n,n-1,\dots,2$, una rotación en el plano de las coordenadas $1$ e $i$ lleva el vector $(v_1,v_i)$ a $(\sqrt{v_1^2+v_i^2},\,0)$ sin tocar las demás coordenadas. Tras $n-1$ rotaciones, el producto $P$ de ellas cumple $Pv=(1,0,\dots,0)$, porque las rotaciones conservan la norma y la primera coordenada quedó $\ge0$. Entonces $PA\in SO(n)$ tiene primera columna $e_1$; como sus filas también son ortonormales, su primera fila es $e_1^{\mathsf T}$, y $PA=\begin{pmatrix}1&0\\0&A'\end{pmatrix}$ con $A'\in O(n-1)$ y $\det A'=\det(PA)=1$. Por inducción, $A'$ es producto de rotaciones de Givens de tamaño $n-1$, que son rotaciones de Givens de tamaño $n$ que fijan $e_1$. Así $A=P^{-1}(PA)$ es un producto de rotaciones de Givens, porque $G_{ij}(\theta)^{-1}=G_{ij}(-\theta)$. $\blacksquare$
+**Demostración · [Lema 9.22](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-givens).** Por inducción en $n$; para $n=1$, $SO(1)=\{1\}$. Sea $A\in SO(n)$ con primera columna $v$, de norma 1. Para $i=n,n-1,\dots,2$, una rotación en el plano de las coordenadas $1$ e $i$ lleva el vector $(v_1,v_i)$ a $(\sqrt{v_1^2+v_i^2},\,0)$ sin tocar las demás coordenadas. Tras $n-1$ rotaciones, el producto $P$ de ellas cumple $Pv=(1,0,\dots,0)$, porque las rotaciones conservan la norma y la primera coordenada quedó $\ge0$. Entonces $PA\in SO(n)$ tiene primera columna $e_1$; como sus filas también son ortonormales, su primera fila es $e_1^{\mathsf T}$, y $PA=\begin{pmatrix}1&0\\0&A'\end{pmatrix}$ con $A'\in O(n-1)$ y $\det A'=\det(PA)=1$. Por inducción, $A'$ es producto de rotaciones de Givens de tamaño $n-1$, que son rotaciones de Givens de tamaño $n$ que fijan $e_1$. Así $A=P^{-1}(PA)$ es un producto de rotaciones de Givens, porque $G_{ij}(\theta)^{-1}=G_{ij}(-\theta)$.
 
 ∎
 
@@ -247,7 +247,7 @@ La idea es la del método de Givens del álgebra lineal numérica: rotar en plan
 
 **Demostración · [Teorema 9.23](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-son-conexo).** Sea $A=G_1(\theta_1)\cdots G_k(\theta_k)\in SO(n)$, por el [Lema 9.22](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-givens). El camino $\gamma(t)=G_1(t\theta_1)\cdots G_k(t\theta_k)$, $t\in[0,1]$, es continuo, porque cada factor depende continuamente de $t$ y el producto de matrices es continuo; está en $SO(n)$, $\gamma(0)=I$ y $\gamma(1)=A$. Todo punto se une a $I$: $SO(n)$ es conexo por caminos, y por lo tanto conexo ([cap. 7](https://aaramirez.github.io/mate-topologia/07-conexidad.html)).
 
-Sea $D=\operatorname{diag}(-1,1,\dots,1)\in O^-(n)$. La traslación $L_D$ es un homeomorfismo de $O(n)$ que lleva $SO(n)$ sobre $O^-(n)$, así que $O^-(n)$ también es conexo. Las dos piezas son disjuntas, no vacías y abiertas en $O(n)$, porque son las preimágenes de los abiertos $(0,\infty)$ y $(-\infty,0)$ por el determinante continuo. Así $O(n)$ no es conexo, y sus componentes son $SO(n)$ y $O^-(n)$. $\blacksquare$
+Sea $D=\operatorname{diag}(-1,1,\dots,1)\in O^-(n)$. La traslación $L_D$ es un homeomorfismo de $O(n)$ que lleva $SO(n)$ sobre $O^-(n)$, así que $O^-(n)$ también es conexo. Las dos piezas son disjuntas, no vacías y abiertas en $O(n)$, porque son las preimágenes de los abiertos $(0,\infty)$ y $(-\infty,0)$ por el determinante continuo. Así $O(n)$ no es conexo, y sus componentes son $SO(n)$ y $O^-(n)$.
 
 ∎
 
@@ -257,7 +257,7 @@ La componente del neutro de $O(n)$ es $SO(n)$, que es normal, como dice el [Teor
 
 **Demostración · [Teorema 9.24](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-gl-componentes).** Las dos piezas son abiertas, disjuntas y no vacías, por el determinante continuo, así que $GL(n,\mathbb R)$ no es conexo. Falta ver que $GL^+$ es conexo por caminos; $GL^-=L_D(GL^+)$ lo será también.
 
-Sea $A\in GL^+$. Gram-Schmidt aplicado a sus columnas da la factorización QR (*QR decomposition*, ortogonal por triangular) $A=QR$ con $Q\in O(n)$ y $R$ triangular superior con diagonal positiva. Como $\det R>0$ y $\det A>0$, $\det Q=1$: $Q\in SO(n)$. El camino $R_t=(1-t)I+tR$ es triangular superior con diagonal $(1-t)+tR_{ii}>0$, así que $\det R_t>0$ para todo $t\in[0,1]$, y une $I$ con $R$ dentro de $GL^+$. Por el [Teorema 9.23](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-son-conexo) hay un camino $\gamma$ de $I$ a $Q$ en $SO(n)$. El camino $t\mapsto\gamma(t)R_t$ es continuo, está en $GL^+$ (producto de determinantes positivos) y va de $I$ a $QR=A$. $\blacksquare$
+Sea $A\in GL^+$. Gram-Schmidt aplicado a sus columnas da la factorización QR (*QR decomposition*, ortogonal por triangular) $A=QR$ con $Q\in O(n)$ y $R$ triangular superior con diagonal positiva. Como $\det R>0$ y $\det A>0$, $\det Q=1$: $Q\in SO(n)$. El camino $R_t=(1-t)I+tR$ es triangular superior con diagonal $(1-t)+tR_{ii}>0$, así que $\det R_t>0$ para todo $t\in[0,1]$, y une $I$ con $R$ dentro de $GL^+$. Por el [Teorema 9.23](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-son-conexo) hay un camino $\gamma$ de $I$ a $Q$ en $SO(n)$. El camino $t\mapsto\gamma(t)R_t$ es continuo, está en $GL^+$ (producto de determinantes positivos) y va de $I$ a $QR=A$.
 
 ∎
 
@@ -337,7 +337,7 @@ Con un subgrupo $H$, el conjunto de clases $G/H$ recibe la topología cociente d
 
 **Proposición 9.25** (la proyección es abierta). La proyección $q:G\to G/H$ es continua y **abierta** (*open map*): lleva abiertos en abiertos.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-q-abierta).** Es continua por la definición de la topología cociente. Si $U\subseteq G$ es abierto, $q^{-1}(q(U))=UH=\bigcup_{h\in H}Uh$, una unión de trasladados $R_h(U)$, abiertos. Por la definición de la topología cociente, $q(U)$ es abierto. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-topologia/09-grupos-topologicos.html#top09-q-abierta).** Es continua por la definición de la topología cociente. Si $U\subseteq G$ es abierto, $q^{-1}(q(U))=UH=\bigcup_{h\in H}Uh$, una unión de trasladados $R_h(U)$, abiertos. Por la definición de la topología cociente, $q(U)$ es abierto.
 
 ∎
 
@@ -349,7 +349,7 @@ La idea: si $x$ no está en la clase cerrada $yH$, una vecindad chica de $x$ no 
 
 (⇒) En un Hausdorff los puntos son cerrados, así que $H=q^{-1}(\{eH\})$ es cerrado, por la continuidad de $q$.
 
-*Grupo topológico.* Si $H$ es normal, el producto de $G/H$ cumple $\bar m\circ(q\times q)=q\circ m$. Sea $W$ abierto en $G/H$ y $(xH,yH)\in\bar m^{-1}(W)$. Entonces $xy\in q^{-1}(W)$, abierto, y por la continuidad de $m$ hay abiertos $U\ni x$ y $U'\ni y$ con $UU'\subseteq q^{-1}(W)$. El abierto $q(U)\times q(U')$ contiene a $(xH,yH)$ y su producto está en $W$. Así $\bar m$ es continuo; la inversión, igual. $\blacksquare$
+*Grupo topológico.* Si $H$ es normal, el producto de $G/H$ cumple $\bar m\circ(q\times q)=q\circ m$. Sea $W$ abierto en $G/H$ y $(xH,yH)\in\bar m^{-1}(W)$. Entonces $xy\in q^{-1}(W)$, abierto, y por la continuidad de $m$ hay abiertos $U\ni x$ y $U'\ni y$ con $UU'\subseteq q^{-1}(W)$. El abierto $q(U)\times q(U')$ contiene a $(xH,yH)$ y su producto está en $W$. Así $\bar m$ es continuo; la inversión, igual.
 
 ∎
 
